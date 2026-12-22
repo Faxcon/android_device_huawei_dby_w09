@@ -1,0 +1,5 @@
+# DBY-W09 custom hardware device types
+type imw_device, dev_type;
+type thp_device, dev_type;
+type smartpa_device, dev_type;
+type oeminfo_nvm_device, dev_type;

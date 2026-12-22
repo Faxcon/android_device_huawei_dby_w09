@@ -1,0 +1,2 @@
+# Allow system_suspend to read power_supply wakeup stats (silence noisy denials)
+allow system_suspend sysfs_power:dir { open read };

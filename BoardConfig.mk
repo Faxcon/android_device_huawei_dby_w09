@@ -90,8 +90,9 @@ DEVICE_MANIFEST_FILE += $(DEVICE_PATH)/vintf/manifest.xml
 DEVICE_MATRIX_FILE += $(DEVICE_PATH)/vintf/compatibility_matrix.xml
 ODM_MANIFEST_FILES += $(DEVICE_PATH)/vintf/odm_manifest.xml
 
-# SELinux labels for extra stock mount point directories
+# SELinux policies (private system_ext + clean source-compiled vendor policy)
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private
+BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 
 # Allow Hexagon/QDSP6 and closed-source HO4 ELF blobs in PRODUCT_COPY_FILES during bring-up
 BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true

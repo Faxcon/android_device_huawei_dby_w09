@@ -1,0 +1,54 @@
+# Clean source-compiled vendor domains for DBY-W09 init scripts and daemons.
+# Replaces raw prebuilt HO4 vendor_sepolicy.cil for official-style LineageOS builds.
+
+type aptouch_daemon, domain;
+type aptouch_daemon_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(aptouch_daemon)
+allow aptouch_daemon imw_device:chr_file rw_file_perms;
+allow aptouch_daemon thp_device:chr_file rw_file_perms;
+allow aptouch_daemon sysfs_touchscreen:dir search;
+allow aptouch_daemon sysfs_touchscreen:file rw_file_perms;
+
+type bms, domain;
+type bms_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(bms)
+
+type bsoh, domain;
+type bsoh_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(bsoh)
+
+type hisecd, domain;
+type hisecd_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hisecd)
+
+type vendor_wcnss_service, domain;
+type vendor_wcnss_service_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(vendor_wcnss_service)
+
+# Init script seclabel domains referenced by vendor/etc/init/*.rc
+type blkcginit, domain;
+type cust, domain;
+type dcpd, domain;
+type ddr_inspect, domain;
+type fmdserver, domain;
+type hal_hwfactoryinterface_default, domain;
+type hw_fsck_sbin, domain;
+type hwpged, domain;
+type libqmi_oem_main, domain;
+type logctlservice, domain;
+type mapper, domain;
+type oeminfo_nvm, domain;
+type oeminfo_nvm_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(oeminfo_nvm)
+type powerlogd, domain;
+type qti-testscripts, domain;
+type system_teecd, domain;
+type test_diag, domain;
+type thermal-daemon, domain;
+type tlogcat, domain;
+type usb_update, domain;
+type vendor-qti-testscripts, domain;
+type vendor_mmi, domain;
+type vendor_qti_init_shell, domain;
+type vendor_qti_media, domain;
+type xlogcat, domain;

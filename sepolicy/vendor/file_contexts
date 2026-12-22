@@ -1,0 +1,22 @@
+# Device nodes
+/dev/input_mt_wrapper0      u:object_r:imw_device:s0
+/dev/input_mt_wrapper       u:object_r:imw_device:s0
+/dev/thp                    u:object_r:thp_device:s0
+
+# Vendor binaries (Huawei / QCOM)
+/vendor/bin/aptouch_daemon      u:object_r:aptouch_daemon_exec:s0
+/vendor/bin/bms_alarm           u:object_r:bms_exec:s0
+/vendor/bin/bms_auth            u:object_r:bms_exec:s0
+/vendor/bin/bms_battio          u:object_r:bms_exec:s0
+/vendor/bin/bms_behavior        u:object_r:bms_exec:s0
+/vendor/bin/bms_event           u:object_r:bms_exec:s0
+/vendor/bin/bms_fw              u:object_r:bms_exec:s0
+/vendor/bin/bms_heating         u:object_r:bms_exec:s0
+/vendor/bin/bms_logcat          u:object_r:bms_exec:s0
+/vendor/bin/bms_protocol        u:object_r:bms_exec:s0
+/vendor/bin/bms_soc             u:object_r:bms_exec:s0
+/vendor/bin/bms_thermal         u:object_r:bms_exec:s0
+/vendor/bin/bsoh                u:object_r:bsoh_exec:s0
+/vendor/bin/cnss-daemon         u:object_r:vendor_wcnss_service_exec:s0
+/vendor/bin/hisecd              u:object_r:hisecd_exec:s0
+/vendor/bin/oeminfo_nvm_server  u:object_r:oeminfo_nvm_exec:s0

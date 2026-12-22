@@ -1,0 +1,4 @@
+# HarmonyOS 4.2 (DBY-W09) vendor_sepolicy.cil genfscon compatibility types
+# Required by secilc when combining LineageOS 19.1 (API 32) system with stock HO4 vendor (API 30).
+type sysfs_hwthermal, fs_type, sysfs_type;
+type sysfs_graphics_fb0_lcd_model, fs_type, sysfs_type;

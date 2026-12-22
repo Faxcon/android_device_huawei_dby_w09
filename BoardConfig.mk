@@ -62,9 +62,11 @@ BOARD_QTI_DYNAMIC_PARTITIONS_PARTITION_LIST := system vendor odm
 # Filesystems & Phase A hybrid systemimage (exact stock system slot inside super)
 BOARD_SYSTEMIMAGE_FILE_SYSTEM_TYPE := ext4
 BOARD_SYSTEMIMAGE_PARTITION_SIZE := 3581935616
-BOARD_ROOT_EXTRA_FOLDERS := cust hw_product version preload preas patch_hw
+BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := ext4
 TARGET_COPY_OUT_VENDOR := vendor
+BOARD_ODMIMAGE_FILE_SYSTEM_TYPE := ext4
 TARGET_COPY_OUT_ODM := odm
+BOARD_ROOT_EXTRA_FOLDERS := cust hw_product version preload preas preavs patch_hw metadata
 TARGET_USERIMAGES_USE_EXT4 := true
 TARGET_USERIMAGES_USE_F2FS := true
 TARGET_USERIMAGES_SPARSE_EXT_DISABLED := false
@@ -76,6 +78,16 @@ TARGET_RECOVERY_PIXEL_FORMAT := RGBX_8888
 TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/recovery.fstab
 TARGET_RECOVERY_UI_MARGIN_HEIGHT := 40
 TARGET_RECOVERY_DENSITY := xhdpi
+
+# SELinux labels for extra stock mount point directories
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private
+
+# Lineage Health Charging Control (Phase B vendor service defaults; Phase A uses system-side service.dby)
+TARGET_HEALTH_CHARGING_CONTROL_SUPPORTS_TOGGLE := true
+TARGET_HEALTH_CHARGING_CONTROL_SUPPORTS_BYPASS := false
+TARGET_HEALTH_CHARGING_CONTROL_CHARGING_PATH := /sys/class/power_supply/battery/charging_enabled
+TARGET_HEALTH_CHARGING_CONTROL_CHARGING_ENABLED := 1
+TARGET_HEALTH_CHARGING_CONTROL_CHARGING_DISABLED := 0
 
 # Initial bring-up: keep permissive only while debugging recovery/first boot if needed
 # (remove once sepolicy is complete)

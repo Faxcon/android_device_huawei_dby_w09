@@ -114,6 +114,8 @@ public class PencilService extends Service {
     private BluetoothGattCharacteristic mHppWriteChar;
     private boolean mHppReady = false;
     private int mRetryCount = 0;
+    private int mBatteryPct = -1;
+    private boolean mCharging = false;
 
     private TpEvent mLastTpParam;
     private final Map<Integer, TpEvent> mLastFreq = new HashMap<>();
@@ -361,6 +363,8 @@ public class PencilService extends Service {
         boolean wasReady = mHppReady;
         mHppReady = false;
         mHppWriteChar = null;
+        mBatteryPct = -1;
+        mCharging = false;
         if (mGatt != null) {
             Log.i(TAG, "Closing GATT (" + reason + ")");
             try { mGatt.disconnect(); } catch (Throwable ignored) {}
@@ -421,23 +425,45 @@ public class PencilService extends Service {
         }
     }
 
-    private void updateBattery(BluetoothDevice dev, byte[] value) {
+    private void onBatteryRead(BluetoothDevice dev, byte[] value) {
         if (value == null || value.length < 1) return;
         int pct = value[0] & 0xff;
-        Log.i(TAG, "M-Pencil battery: " + pct + "%");
+        if (pct > 100) {
+            Log.w(TAG, "Ignoring invalid battery level " + pct);
+            return;
+        }
+        synchronized (mLock) {
+            mBatteryPct = pct;
+            publishBatteryLocked(dev);
+        }
+    }
+
+    private void onChargingChanged(BluetoothDevice dev, boolean charging) {
+        synchronized (mLock) {
+            mCharging = charging;
+            publishBatteryLocked(dev);
+        }
+    }
+
+    private void publishBatteryLocked(BluetoothDevice dev) {
+        if (mBatteryPct < 0) return;
+        Log.i(TAG, "M-Pencil battery: " + mBatteryPct + "% charging=" + mCharging);
         if (dev != null) {
             try {
                 dev.setMetadata(BluetoothDevice.METADATA_MAIN_BATTERY,
-                        String.valueOf(pct).getBytes(StandardCharsets.UTF_8));
+                        String.valueOf(mBatteryPct).getBytes(StandardCharsets.UTF_8));
+                dev.setMetadata(BluetoothDevice.METADATA_MAIN_CHARGING,
+                        String.valueOf(mCharging).getBytes(StandardCharsets.UTF_8));
             } catch (Throwable t) {
-                Log.w(TAG, "setMetadata(METADATA_MAIN_BATTERY) failed", t);
+                Log.w(TAG, "setMetadata(battery) failed", t);
             }
         }
         if (mNotifMgr != null) {
             Notification n = new Notification.Builder(this, CHANNEL_ID)
                     .setSmallIcon(android.R.drawable.ic_menu_edit)
                     .setContentTitle("M-Pencil")
-                    .setContentText("Battery: " + pct + "%")
+                    .setContentText("Battery: " + mBatteryPct + "%"
+                            + (mCharging ? " (charging)" : ""))
                     .setOngoing(true)
                     .setOnlyAlertOnce(true)
                     .build();
@@ -552,7 +578,7 @@ public class PencilService extends Service {
             Log.i(TAG, "onCharacteristicRead " + ch.getUuid() + " status=" + status
                     + " val=[" + HppProtocol.toHex(ch.getValue()) + "]");
             if (status == BluetoothGatt.GATT_SUCCESS && UUID_BATTERY_CHAR.equals(ch.getUuid())) {
-                updateBattery(gatt.getDevice(), ch.getValue());
+                onBatteryRead(gatt.getDevice(), ch.getValue());
             }
             onOpCompleted();
         }
@@ -574,7 +600,18 @@ public class PencilService extends Service {
             Log.i(TAG, "onCharacteristicChanged " + ch.getUuid()
                     + " val=[" + HppProtocol.toHex(ch.getValue()) + "]");
             if (UUID_BATTERY_CHAR.equals(ch.getUuid())) {
-                updateBattery(gatt.getDevice(), ch.getValue());
+                // The pen notifies 100% as soon as notifications are enabled, even when a read
+                // returned 80% just before. Use notifications only as a trigger to read again.
+                synchronized (mLock) {
+                    if (mGatt == gatt) {
+                        enqueueOpLocked(new GattOp(OpType.READ_CHAR, ch, null, null));
+                    }
+                }
+            } else if (UUID_HPP_NOTIFY_STD.equals(ch.getUuid())) {
+                Boolean charging = HppProtocol.parseChargingState(ch.getValue());
+                if (charging != null) {
+                    onChargingChanged(gatt.getDevice(), charging);
+                }
             }
         }
     };

@@ -140,6 +140,18 @@ final class HppProtocol {
         }
     }
 
+    /**
+     * HwPencilController.onGetChargingState: [0x2d, 0x04, 0x01, len, state], state 0 = not charging.
+     * Returns null for any other packet.
+     */
+    static Boolean parseChargingState(byte[] data) {
+        if (data == null || data.length < 5 || data[0] != 0x2d || data[1] != 0x04
+                || data[2] != 0x01) {
+            return null;
+        }
+        return data[4] != 0;
+    }
+
     static String toHex(byte[] data) {
         if (data == null) return "null";
         StringBuilder sb = new StringBuilder(data.length * 3);

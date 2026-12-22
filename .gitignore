@@ -3,3 +3,4 @@ prebuilt/
 *.gz
 *.dtb
 recovery_dtbo
+recovery/root/adb_keys

@@ -59,7 +59,12 @@ BOARD_SUPER_PARTITION_GROUPS := qti_dynamic_partitions
 BOARD_QTI_DYNAMIC_PARTITIONS_SIZE := 7688159232
 BOARD_QTI_DYNAMIC_PARTITIONS_PARTITION_LIST := system vendor odm
 
-# Filesystems
+# Filesystems & Phase A hybrid systemimage (exact stock system slot inside super)
+BOARD_SYSTEMIMAGE_FILE_SYSTEM_TYPE := ext4
+BOARD_SYSTEMIMAGE_PARTITION_SIZE := 3581935616
+BOARD_ROOT_EXTRA_FOLDERS := cust hw_product version preload preas patch_hw
+TARGET_COPY_OUT_VENDOR := vendor
+TARGET_COPY_OUT_ODM := odm
 TARGET_USERIMAGES_USE_EXT4 := true
 TARGET_USERIMAGES_USE_F2FS := true
 TARGET_USERIMAGES_SPARSE_EXT_DISABLED := false

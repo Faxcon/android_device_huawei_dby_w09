@@ -30,9 +30,12 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/recovery/root/adb_keys:$(TARGET_COPY_OUT_RECOVERY)/root/adb_keys
 endif
 
-# System properties
+# System properties (ro.adb.secure=0 is temporary for Phase A first-boot bring-up)
 PRODUCT_PROPERTY_OVERRIDES += \
-    ro.sf.lcd_density=400
+    ro.sf.lcd_density=400 \
+    ro.adb.secure=0 \
+    ro.debuggable=1 \
+    persist.sys.usb.config=adb
 
 # Inherit vendor blobs when extracted (Phase 2)
 $(call inherit-product-if-exists, vendor/huawei/dby_w09/dby_w09-vendor.mk)

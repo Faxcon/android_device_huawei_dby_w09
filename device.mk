@@ -10,6 +10,9 @@ PRODUCT_USE_DYNAMIC_PARTITIONS := true
 # Device overlay (120Hz Smooth Display, auto-brightness)
 DEVICE_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay
 
+# The HO4 4.19.157 kernel lacks configs required by the matrices (e.g. CONFIG_DEBUG_LIST)
+PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
+
 # Tablet / Display
 PRODUCT_CHARACTERISTICS := tablet,nosdcard
 PRODUCT_AAPT_CONFIG := normal
@@ -21,6 +24,7 @@ TARGET_SCREEN_WIDTH := 1600
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/rootdir/etc/dby_w09.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/dby_w09.rc \
     $(LOCAL_PATH)/rootdir/etc/dby_camera_provider.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/dby_camera_provider.rc \
+    $(LOCAL_PATH)/rootdir/etc/dby_no_recovery_update.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/zz_dby_no_recovery_update.rc \
     $(LOCAL_PATH)/DbyAccPair/privapp-permissions-dby-accpair.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/privapp-permissions-dby-accpair.xml
 
 PRODUCT_PACKAGES += \

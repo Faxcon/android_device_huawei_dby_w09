@@ -63,6 +63,9 @@ BOARD_SUPER_PARTITION_GROUPS := qti_dynamic_partitions
 BOARD_QTI_DYNAMIC_PARTITIONS_SIZE := 7688159232
 BOARD_QTI_DYNAMIC_PARTITIONS_PARTITION_LIST := system vendor odm
 
+# OTA: keep hw_product/cust in super and ship the tested boot image (see releasetools.py)
+TARGET_RELEASETOOLS_EXTENSIONS := $(DEVICE_PATH)
+
 # Filesystems & Phase A hybrid systemimage (exact stock system slot inside super)
 BOARD_SYSTEMIMAGE_FILE_SYSTEM_TYPE := ext4
 BOARD_SYSTEMIMAGE_PARTITION_SIZE := 3581935616

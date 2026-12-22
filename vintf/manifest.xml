@@ -3,7 +3,8 @@
         manifest.xml
         manifest_multidrm.xml
 -->
-<manifest version="2.0" type="device" target-level="5">
+<!-- Launch level (Q). HO4 claims 5 but still serves light@2.0, power@1.0, vibrator@1.0 and drm@1.0. -->
+<manifest version="2.0" type="device" target-level="4">
     <hal format="hidl">
         <name>android.hardware.audio</name>
         <transport>hwbinder</transport>

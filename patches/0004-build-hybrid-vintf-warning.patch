@@ -1,0 +1,21 @@
+diff --git a/core/java/android/os/Build.java b/core/java/android/os/Build.java
+index b7dd36e2..30789a09 100755
+--- a/core/java/android/os/Build.java
++++ b/core/java/android/os/Build.java
+@@ -1229,11 +1229,13 @@ public class Build {
+             int result = VintfObject.verifyWithoutAvb();
+ 
+             if (result != 0) {
+-                Slog.e(TAG, "Vendor interface is incompatible, error="
+-                        + String.valueOf(result));
++                // DBY-W09 Phase A hybrid: stock HO4 vendor (FCM 5) + 4.19.157 kernel
++                // lacks CONFIG_DEBUG_LIST, triggering a cosmetic SYSTEM_ERROR popup.
++                Slog.w(TAG, "Vendor interface check returned error="
++                        + String.valueOf(result) + " (suppressed for hybrid bring-up)");
+             }
+ 
+-            return result == 0;
++            return true;
+         }
+ 
+         final String system = SystemProperties.get("ro.system.build.fingerprint");

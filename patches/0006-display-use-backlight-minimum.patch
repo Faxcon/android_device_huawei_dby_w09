@@ -1,0 +1,44 @@
+diff --git a/services/core/java/com/android/server/display/DisplayDeviceConfig.java b/services/core/java/com/android/server/display/DisplayDeviceConfig.java
+index 255494f9..42c6ac06 100644
+--- a/services/core/java/com/android/server/display/DisplayDeviceConfig.java
++++ b/services/core/java/com/android/server/display/DisplayDeviceConfig.java
+@@ -272,6 +272,10 @@ public class DisplayDeviceConfig {
+         return mBrightnessDefault;
+     }
+ 
++    public float getBacklightMinimum() {
++        return Float.isNaN(mBacklightMinimum) ? PowerManager.BRIGHTNESS_MIN : mBacklightMinimum;
++    }
++
+     public float getBrightnessRampFastDecrease() {
+         return mBrightnessRampFastDecrease;
+     }
+diff --git a/services/core/java/com/android/server/display/DisplayPowerController.java b/services/core/java/com/android/server/display/DisplayPowerController.java
+index d590ae8f..75978356 100644
+--- a/services/core/java/com/android/server/display/DisplayPowerController.java
++++ b/services/core/java/com/android/server/display/DisplayPowerController.java
+@@ -932,9 +932,11 @@ final class DisplayPowerController implements AutomaticBrightnessController.Call
+             if (mAutomaticBrightnessController != null) {
+                 mAutomaticBrightnessController.stop();
+             }
++            final float minBrightness = mDisplayDeviceConfig != null
++                    ? mDisplayDeviceConfig.getBacklightMinimum() : PowerManager.BRIGHTNESS_MIN;
+             mAutomaticBrightnessController = new AutomaticBrightnessController(this,
+                     handler.getLooper(), mSensorManager, mLightSensor, mBrightnessMapper,
+-                    lightSensorWarmUpTimeConfig, PowerManager.BRIGHTNESS_MIN,
++                    lightSensorWarmUpTimeConfig, minBrightness,
+                     PowerManager.BRIGHTNESS_MAX, dozeScaleFactor, lightSensorRate,
+                     initialLightSensorRate, brighteningLightDebounce, darkeningLightDebounce,
+                     autoBrightnessResetAmbientLuxAfterWarmUp, ambientBrightnessThresholds,
+@@ -1600,8 +1602,10 @@ final class DisplayPowerController implements AutomaticBrightnessController.Call
+         final DisplayDeviceConfig.HighBrightnessModeData hbmData =
+                 ddConfig != null ? ddConfig.getHighBrightnessModeData() : null;
+         final DisplayDeviceInfo info = device.getDisplayDeviceInfoLocked();
++        final float minBrightness = ddConfig != null
++                ? ddConfig.getBacklightMinimum() : PowerManager.BRIGHTNESS_MIN;
+         return new HighBrightnessModeController(mHandler, info.width, info.height, displayToken,
+-                PowerManager.BRIGHTNESS_MIN, PowerManager.BRIGHTNESS_MAX, hbmData,
++                minBrightness, PowerManager.BRIGHTNESS_MAX, hbmData,
+                 () -> {
+                     sendUpdatePowerStateLocked();
+                     mHandler.post(mOnBrightnessChangeRunnable);

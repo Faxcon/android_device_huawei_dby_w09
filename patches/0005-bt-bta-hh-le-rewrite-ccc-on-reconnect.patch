@@ -1,0 +1,18 @@
+diff --git a/bta/hh/bta_hh_le.cc b/bta/hh/bta_hh_le.cc
+index 093fe5a..fcabe0f 100644
+--- a/bta/hh/bta_hh_le.cc
++++ b/bta/hh/bta_hh_le.cc
+@@ -982,7 +982,12 @@ void bta_hh_security_cmpl(tBTA_HH_DEV_CB* p_cb,
+       APPL_TRACE_DEBUG("%s: discovery has been done for HID service", __func__);
+       /* configure protocol mode */
+       if (!bta_hh_le_set_protocol_mode(p_cb, p_cb->mode)) {
+-        bta_hh_le_open_cmpl(p_cb);
++        // DBY-W09: Huawei BLE keyboard resets CCC across disconnect/reboot.
++        // Re-write CCC=0x0001 on cached reconnects before completing open.
++        APPL_TRACE_WARNING("%s: rewriting CCC descriptors on cached reconnect",
++                           __func__);
++        p_cb->clt_cfg_idx = 0;
++        bta_hh_le_write_rpt_clt_cfg(p_cb);
+       }
+     }
+     /* start primary service discovery for HID service */

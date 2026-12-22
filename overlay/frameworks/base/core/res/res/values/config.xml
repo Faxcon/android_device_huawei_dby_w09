@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 120Hz Video Mode panel (1600x2560, 60/120Hz supported modes already exposed by SDE/HWC) -->
+    <integer name="config_defaultRefreshRate">0</integer>
+    <integer name="config_defaultPeakRefreshRate">120</integer>
+
+    <!-- Minimum/default/dim brightness tuned for hw_rt8555 (panel0-backlight max 3932).
+         User-verified comfortable minimum: 9/3932 (~0.00223 -> 0.0023).
+         BOTH minFloat AND maxFloat must be set so DisplayDeviceConfig doesn't fall back.
+         Paired with patches/0006-display-use-backlight-minimum.patch so slider far-left
+         and auto-brightness clamp cleanly at 0.0023 instead of 0.0 (black). -->
+    <integer name="config_screenBrightnessSettingMinimum">1</integer>
+    <integer name="config_screenBrightnessSettingDefault">128</integer>
+    <item name="config_screenBrightnessSettingMinimumFloat" format="float" type="dimen">0.0023</item>
+    <item name="config_screenBrightnessSettingMaximumFloat" format="float" type="dimen">1.0</item>
+    <item name="config_screenBrightnessSettingDefaultFloat" format="float" type="dimen">0.50</item>
+    <integer name="config_screenBrightnessDim">1</integer>
+    <item name="config_screenBrightnessDimFloat" format="float" type="dimen">0.0023</item>
+    <item name="config_screenBrightnessMinimumDimAmountFloat" format="float" type="dimen">0.001</item>
+
+    <!-- Automatic brightness using working als_s001_002 ambient light sensor -->
+    <bool name="config_automatic_brightness_available">true</bool>
+    <integer name="config_autoBrightnessBrighteningLightDebounce">2000</integer>
+    <integer name="config_autoBrightnessDarkeningLightDebounce">4000</integer>
+    <fraction name="config_autoBrightnessAdjustmentMaxGamma">200%</fraction>
+    <integer-array name="config_autoBrightnessLevels">
+        <item>1</item>
+        <item>5</item>
+        <item>12</item>
+        <item>25</item>
+        <item>50</item>
+        <item>100</item>
+        <item>200</item>
+        <item>400</item>
+        <item>800</item>
+        <item>1500</item>
+        <item>3000</item>
+        <item>6000</item>
+        <item>10000</item>
+    </integer-array>
+    <integer-array name="config_autoBrightnessLcdBacklightValues">
+        <item>1</item>
+        <item>3</item>
+        <item>8</item>
+        <item>16</item>
+        <item>28</item>
+        <item>45</item>
+        <item>68</item>
+        <item>96</item>
+        <item>128</item>
+        <item>160</item>
+        <item>192</item>
+        <item>220</item>
+        <item>240</item>
+        <item>255</item>
+    </integer-array>
+</resources>

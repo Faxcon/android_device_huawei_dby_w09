@@ -1,0 +1,5 @@
+prebuilt/
+*.img
+*.gz
+*.dtb
+recovery_dtbo

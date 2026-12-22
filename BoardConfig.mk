@@ -1,0 +1,77 @@
+DEVICE_PATH := device/huawei/dby_w09
+
+# Architecture
+TARGET_ARCH := arm64
+TARGET_ARCH_VARIANT := armv8-a
+TARGET_CPU_ABI := arm64-v8a
+TARGET_CPU_ABI2 :=
+TARGET_CPU_VARIANT := generic
+TARGET_CPU_VARIANT_RUNTIME := kryo300
+
+TARGET_2ND_ARCH := arm
+TARGET_2ND_ARCH_VARIANT := armv7-a-neon
+TARGET_2ND_CPU_ABI := armeabi-v7a
+TARGET_2ND_CPU_ABI2 := armeabi
+TARGET_2ND_CPU_VARIANT := generic
+TARGET_2ND_CPU_VARIANT_RUNTIME := kryo300
+
+# Platform
+TARGET_BOARD_PLATFORM := kona
+TARGET_BOARD_SUFFIX := _64
+TARGET_OTA_ASSERT_DEVICE := dby_w09,HWDBY,DBY-W09
+
+# Bootloader & Kernel (Header v2, prebuilt clean no_fbcon 4.19.157 + ramoops DTB)
+TARGET_NO_BOOTLOADER := true
+BOARD_BOOTIMG_HEADER_VERSION := 2
+BOARD_KERNEL_BASE := 0x00000000
+BOARD_KERNEL_OFFSET := 0x00008000
+BOARD_RAMDISK_OFFSET := 0x02000000
+BOARD_KERNEL_TAGS_OFFSET := 0x00000100
+BOARD_DTB_OFFSET := 0x01f00000
+BOARD_KERNEL_PAGESIZE := 4096
+
+# Clean cmdline matching stock (no tty0/fbcon, no loglevel=7 — prevents console_sem deadlock w/ aptouch_daemon)
+BOARD_KERNEL_CMDLINE := earlycon=msm_geni_serial,0xa90000 androidboot.hardware=qcom androidboot.console=ttyMSM0 androidboot.memcg=1 lpm_levels.sleep_disabled=1 video=vfb:640x400,bpp=32,memsize=3072000 msm_rtb.filter=0x237 service_locator.enable=1 androidboot.usbcontroller=a600000.dwc3 swiotlb=2048 loop.max_part=7 cgroup.memory=nokmem,nosocket reboot=panic_warm unmovable_isolate1=2:256M,3:312M,4:348M buildvariant=user
+
+# Prebuilt kernel/DTB (switch to TARGET_KERNEL_SOURCE when compiling inline)
+TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/prebuilt/Image.gz
+BOARD_PREBUILT_DTBIMAGE_DIR := $(DEVICE_PATH)/prebuilt
+BOARD_INCLUDE_DTB_IN_BOOTIMG := true
+BOARD_INCLUDE_RECOVERY_DTBO := true
+BOARD_PREBUILT_DTBOIMAGE := $(DEVICE_PATH)/prebuilt/recovery_dtbo
+BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOTIMG_HEADER_VERSION)
+BOARD_MKBOOTIMG_ARGS += --dtb_offset $(BOARD_DTB_OFFSET)
+
+# Partitions (exact sizes from DBY-W09 /proc/partitions & blockdev)
+BOARD_FLASH_BLOCK_SIZE := 262144
+BOARD_BOOTIMAGE_PARTITION_SIZE := 100663296
+BOARD_RECOVERYIMAGE_PARTITION_SIZE := 100663296
+BOARD_DTBOIMG_PARTITION_SIZE := 25165824
+BOARD_CACHEIMAGE_PARTITION_SIZE := 109051904
+BOARD_CACHEIMAGE_FILE_SYSTEM_TYPE := ext4
+BOARD_METADATAIMAGE_PARTITION_SIZE := 16777216
+BOARD_USERDATAIMAGE_FILE_SYSTEM_TYPE := f2fs
+BOARD_USERDATAIMAGE_PARTITION_SIZE := 114521276416
+
+# Dynamic partitions (exact super layout from lpdump)
+BOARD_SUPER_PARTITION_SIZE := 7692353536
+BOARD_SUPER_PARTITION_GROUPS := qti_dynamic_partitions
+BOARD_QTI_DYNAMIC_PARTITIONS_SIZE := 7688159232
+BOARD_QTI_DYNAMIC_PARTITIONS_PARTITION_LIST := system vendor odm hw_product cust
+
+# Filesystems
+TARGET_USERIMAGES_USE_EXT4 := true
+TARGET_USERIMAGES_USE_F2FS := true
+TARGET_USERIMAGES_SPARSE_EXT_DISABLED := false
+TARGET_USES_MKE2FS := true
+BOARD_HAS_LARGE_FILESYSTEM := true
+
+# Recovery (Huawei splits recovery -> sda19 (96MB v2) + recovery_ramdisk -> sda20 (32MB v0, empty kernel))
+TARGET_RECOVERY_PIXEL_FORMAT := RGBX_8888
+TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/recovery.fstab
+TARGET_RECOVERY_UI_MARGIN_HEIGHT := 40
+TARGET_RECOVERY_DENSITY := xhdpi
+
+# Initial bring-up: keep permissive only while debugging recovery/first boot if needed
+# (remove once sepolicy is complete)
+BOARD_AVB_ENABLE := false

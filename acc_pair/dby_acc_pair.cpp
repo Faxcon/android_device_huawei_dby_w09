@@ -240,6 +240,11 @@ static void thpCallbackThread() {
         TpEvent ev;
         ev.eventClass = raw.event_class;
         ev.eventCode = raw.event_code;
+        if (ev.eventClass != 1 && ev.eventClass != 2 && ev.eventClass != 3) {
+            LOG(VERBOSE) << "Ignoring unsupported THP callback class=" << ev.eventClass
+                         << " code=" << ev.eventCode;
+            continue;
+        }
         ev.extraInfo = sanitizeExtra(raw.extra_info, sizeof(raw.extra_info));
         if (ev.extraInfo.empty()) ev.extraInfo = "-";
 

@@ -229,7 +229,7 @@ public class PencilService extends Service {
 
     private void handleDaemonLine(String line) {
         if (line.isEmpty()) return;
-        Log.i(TAG, "Daemon line: " + line);
+        Log.d(TAG, "Daemon line: " + line);
         String[] parts = line.split(" ");
         if ("PAIR".equals(parts[0]) && parts.length >= 2) {
             String mac = parts[1].toUpperCase(Locale.ROOT);

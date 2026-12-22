@@ -79,6 +79,14 @@ TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/recovery.fstab
 TARGET_RECOVERY_UI_MARGIN_HEIGHT := 40
 TARGET_RECOVERY_DENSITY := xhdpi
 
+# Vendor properties override (density=392, Wi-Fi-only, va_odm=1/va_aosp=0)
+TARGET_VENDOR_PROP += $(DEVICE_PATH)/vendor.prop
+
+# VINTF (device-owned copies for clean version control)
+DEVICE_MANIFEST_FILE += $(DEVICE_PATH)/vintf/manifest.xml
+DEVICE_MATRIX_FILE += $(DEVICE_PATH)/vintf/compatibility_matrix.xml
+ODM_MANIFEST_FILES += $(DEVICE_PATH)/vintf/odm_manifest.xml
+
 # SELinux labels for extra stock mount point directories
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private
 

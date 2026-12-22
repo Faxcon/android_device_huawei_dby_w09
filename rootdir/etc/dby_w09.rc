@@ -9,9 +9,22 @@ on post-fs
 on boot
     # UART is disabled in bootloader; stop console service so AMS skips "Serial console enabled".
     stop console
+    # Wi-Fi-only tablet: stop RIL daemons and noisy battery-telemetry logger (bms_behavior).
+    stop vendor.qcrild
+    stop vendor.qcrild2
+    stop bms_behavior
 
 on property:init.svc.console=running
     stop console
+
+on property:init.svc.vendor.qcrild=running
+    stop vendor.qcrild
+
+on property:init.svc.vendor.qcrild2=running
+    stop vendor.qcrild2
+
+on property:init.svc.bms_behavior=running
+    stop bms_behavior
 
 # Phase A system-side Lineage Health Charging Control service (stock vendor lacks it)
 # Run in class core so IChargingControl/default is registered before system_server starts LineageHealth.

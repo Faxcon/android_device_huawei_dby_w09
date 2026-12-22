@@ -79,6 +79,9 @@ TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/recovery.fstab
 TARGET_RECOVERY_UI_MARGIN_HEIGHT := 40
 TARGET_RECOVERY_DENSITY := xhdpi
 
+# Vendor AID definitions (QCOM + Huawei vendor_* UID/GIDs)
+TARGET_FS_CONFIG_GEN += $(DEVICE_PATH)/config.fs
+
 # Vendor properties override (density=392, Wi-Fi-only, va_odm=1/va_aosp=0)
 TARGET_VENDOR_PROP += $(DEVICE_PATH)/vendor.prop
 
@@ -89,6 +92,9 @@ ODM_MANIFEST_FILES += $(DEVICE_PATH)/vintf/odm_manifest.xml
 
 # SELinux labels for extra stock mount point directories
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private
+
+# Allow Hexagon/QDSP6 and closed-source HO4 ELF blobs in PRODUCT_COPY_FILES during bring-up
+BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
 
 # Lineage Health Charging Control (Phase B vendor service defaults; Phase A uses system-side service.dby)
 TARGET_HEALTH_CHARGING_CONTROL_SUPPORTS_TOGGLE := true

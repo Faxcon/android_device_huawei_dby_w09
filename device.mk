@@ -25,7 +25,9 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     vendor.lineage.health-service.dby \
     dby_acc_pair \
-    DbyAccPair
+    DbyAccPair \
+    native_packages.xml \
+    sched_config_cust.xml
 
 ifneq ($(wildcard $(LOCAL_PATH)/prebuilt/libcamera_metadata_v30_ho4.so),)
 PRODUCT_PACKAGES += libcamera_metadata_v30_ho4

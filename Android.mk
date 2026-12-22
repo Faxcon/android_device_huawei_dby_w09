@@ -64,5 +64,6 @@ $(foreach pair,$(DBY_VENDOR_SYMLINKS), \
     $(eval $(_link): ; mkdir -p $$(dir $$@) && ln -sf $(_tgt) $$@))
 
 ALL_DEFAULT_INSTALLED_MODULES += $(DBY_VENDOR_SYMLINK_TARGETS)
+include $(LOCAL_PATH)/vendor_raw_etc.mk
 endif
 endif

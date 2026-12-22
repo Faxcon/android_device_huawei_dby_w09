@@ -809,7 +809,6 @@ vendor/etc/mixer_paths_qrd.xml
 vendor/etc/models/Vpr/build/Ivector.dm
 vendor/etc/models/Vpr/build/Version.txts
 vendor/etc/msm_irqbalance.conf
-vendor/etc/native_packages.xml
 vendor/etc/perf/commonresourceconfigs.xml
 vendor/etc/perf/commonsysnodesconfigs.xml
 vendor/etc/perf/perfboostsconfig.xml
@@ -931,7 +930,6 @@ vendor/etc/wfdconfig.xml
 vendor/etc/wvcommonkey.cfg
 vendor/etc/xml/APKInstallListEMUI5Release.txt
 vendor/etc/xml/iaware_config_cust.xml
-vendor/etc/xml/sched_config_cust.xml
 vendor/etc/xtra_root_cert.pem
 vendor/etc/xtwifi.conf
 

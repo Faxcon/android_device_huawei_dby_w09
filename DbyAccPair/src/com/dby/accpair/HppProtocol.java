@@ -152,6 +152,35 @@ final class HppProtocol {
         return data[4] != 0;
     }
 
+    /**
+     * MbbHelper.sendTimestamp: [0x2d, 0x03, 0x01, 6, 48-bit big-endian ms, 0x02, 2, sign, tz / 15 min].
+     */
+    static byte[] encodeTimestamp(long nowMs, int tzOffsetMin) {
+        byte[] buf = new byte[14];
+        buf[0] = 0x2d;
+        buf[1] = 0x03;
+        buf[2] = 0x01;
+        buf[3] = 0x06;
+        for (int i = 0; i < 6; i++) {
+            buf[4 + i] = (byte) (nowMs >>> (8 * (5 - i)));
+        }
+        buf[10] = 0x02;
+        buf[11] = 0x02;
+        buf[12] = (byte) (tzOffsetMin > 0 ? 0 : 1);
+        buf[13] = (byte) Math.abs(tzOffsetMin / 15);
+        return buf;
+    }
+
+    /** MbbHelper.sendGetDeviceInfoCmd: hardware version (3), software version (7), serial number (9). */
+    static byte[] encodeGetDeviceInfo() {
+        return new byte[] {0x01, 0x07, 0x03, 0x01, 0x07, 0x01, 0x09, 0x01};
+    }
+
+    /** MbbHelper.sendSupportFeature: whether the host supports Huawei multi-screen. */
+    static byte[] encodeSupportFeature(boolean multiScreen) {
+        return new byte[] {0x2d, 0x06, 0x01, 0x01, (byte) (multiScreen ? 1 : 0)};
+    }
+
     static String toHex(byte[] data) {
         if (data == null) return "null";
         StringBuilder sb = new StringBuilder(data.length * 3);

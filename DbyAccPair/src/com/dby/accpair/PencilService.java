@@ -22,6 +22,7 @@ import android.net.LocalSocketAddress;
 import android.os.Handler;
 import android.os.HandlerThread;
 import android.os.IBinder;
+import android.os.SystemClock;
 import android.util.Log;
 
 import java.io.BufferedReader;
@@ -35,6 +36,7 @@ import java.util.LinkedList;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.TimeZone;
 import java.util.UUID;
 
 public class PencilService extends Service {
@@ -72,7 +74,10 @@ public class PencilService extends Service {
         }
     }
 
-    private enum OpType { READ_CHAR, WRITE_CHAR, WRITE_DESC }
+    /** How long after docking a level that arrives late may still open the popup. */
+    private static final long POPUP_WAIT_MS = 10_000;
+
+    private enum OpType { WRITE_CHAR, WRITE_DESC }
 
     private static final class GattOp {
         final OpType type;
@@ -116,6 +121,8 @@ public class PencilService extends Service {
     private int mRetryCount = 0;
     private int mBatteryPct = -1;
     private boolean mCharging = false;
+    private BatteryPopup mPopup;
+    private long mPopupUntil = 0;
 
     private TpEvent mLastTpParam;
     private final Map<Integer, TpEvent> mLastFreq = new HashMap<>();
@@ -128,6 +135,8 @@ public class PencilService extends Service {
         mThread = new HandlerThread("DbyPencilThread");
         mThread.start();
         mHandler = new Handler(mThread.getLooper());
+
+        mPopup = new BatteryPopup(this);
 
         mNotifMgr = getSystemService(NotificationManager.class);
         if (mNotifMgr != null) {
@@ -171,6 +180,7 @@ public class PencilService extends Service {
             unregisterReceiver(mBtReceiver);
         } catch (Throwable ignored) {}
         disconnectGatt("service destroy");
+        mPopup.hide();
         if (mThread != null) {
             mThread.quitSafely();
         }
@@ -241,6 +251,7 @@ public class PencilService extends Service {
                 synchronized (mLock) {
                     mKnownPencilMacs.add(mac);
                 }
+                onPencilDocked(mac);
             }
             initiateBond(mac, model);
         } else if ("TP_EVENT".equals(parts[0]) && parts.length >= 4) {
@@ -299,6 +310,11 @@ public class PencilService extends Service {
         if (pkt == null || mHppWriteChar == null) return;
         Log.i(TAG, "HPP TX class=" + ev.eventClass + " code=" + ev.eventCode
                 + " extra='" + ev.extraInfo + "' bytes=[" + HppProtocol.toHex(pkt) + "]");
+        enqueueOpLocked(new GattOp(OpType.WRITE_CHAR, mHppWriteChar, null, pkt));
+    }
+
+    private void enqueueHppLocked(String what, byte[] pkt) {
+        Log.i(TAG, "HPP TX " + what + " bytes=[" + HppProtocol.toHex(pkt) + "]");
         enqueueOpLocked(new GattOp(OpType.WRITE_CHAR, mHppWriteChar, null, pkt));
     }
 
@@ -395,9 +411,7 @@ public class PencilService extends Service {
         GattOp op = mGattQueue.poll();
         boolean ok = false;
         try {
-            if (op.type == OpType.READ_CHAR) {
-                ok = mGatt.readCharacteristic(op.ch);
-            } else if (op.type == OpType.WRITE_CHAR) {
+            if (op.type == OpType.WRITE_CHAR) {
                 op.ch.setValue(op.value);
                 ok = mGatt.writeCharacteristic(op.ch);
             } else if (op.type == OpType.WRITE_DESC) {
@@ -425,7 +439,7 @@ public class PencilService extends Service {
         }
     }
 
-    private void onBatteryRead(BluetoothDevice dev, byte[] value) {
+    private void onBatteryLevel(BluetoothDevice dev, byte[] value) {
         if (value == null || value.length < 1) return;
         int pct = value[0] & 0xff;
         if (pct > 100) {
@@ -445,8 +459,26 @@ public class PencilService extends Service {
         }
     }
 
+    /** The pen started wireless charging on the tablet's edge. */
+    private void onPencilDocked(String mac) {
+        synchronized (mLock) {
+            boolean connected = mGatt != null && mac.equals(mGatt.getDevice().getAddress());
+            if (connected && mBatteryPct >= 0) {
+                mPopup.show(mBatteryPct, mCharging);
+            } else {
+                mPopupUntil = SystemClock.elapsedRealtime() + POPUP_WAIT_MS;
+            }
+        }
+    }
+
     private void publishBatteryLocked(BluetoothDevice dev) {
         if (mBatteryPct < 0) return;
+        if (SystemClock.elapsedRealtime() < mPopupUntil) {
+            mPopupUntil = 0;
+            mPopup.show(mBatteryPct, mCharging);
+        } else {
+            mPopup.update(mBatteryPct, mCharging);
+        }
         Log.i(TAG, "M-Pencil battery: " + mBatteryPct + "% charging=" + mCharging);
         if (dev != null) {
             try {
@@ -512,24 +544,8 @@ public class PencilService extends Service {
             synchronized (mLock) {
                 if (mGatt != gatt) return;
 
-                BluetoothGattService batSvc = gatt.getService(UUID_BATTERY_SVC);
-                if (batSvc != null) {
-                    BluetoothGattCharacteristic batCh = batSvc.getCharacteristic(UUID_BATTERY_CHAR);
-                    if (batCh != null) {
-                        enqueueOpLocked(new GattOp(OpType.READ_CHAR, batCh, null, null));
-                        if ((batCh.getProperties() & BluetoothGattCharacteristic.PROPERTY_NOTIFY) != 0) {
-                            gatt.setCharacteristicNotification(batCh, true);
-                            BluetoothGattDescriptor cccd = batCh.getDescriptor(UUID_CCCD);
-                            if (cccd != null) {
-                                enqueueOpLocked(new GattOp(OpType.WRITE_DESC, null, cccd,
-                                        BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE));
-                            }
-                        }
-                    }
-                } else {
-                    Log.w(TAG, "Battery service 180f not found");
-                }
-
+                // Same order as stock HwBluetoothPencilManager: HPP notifications, handshake
+                // (time, device info, features, TP parameters), battery notifications last.
                 BluetoothGattService hppSvc = gatt.getService(UUID_HPP_SVC);
                 if (hppSvc != null) {
                     BluetoothGattCharacteristic writeCh = hppSvc.getCharacteristic(UUID_HPP_WRITE_STD);
@@ -555,6 +571,11 @@ public class PencilService extends Service {
                                 + " notifyChar=" + (notifyCh != null ? notifyCh.getUuid() : "none"));
                         sendDaemonCmd("STYLUS 2");
 
+                        long now = System.currentTimeMillis();
+                        enqueueHppLocked("timestamp", HppProtocol.encodeTimestamp(now,
+                                TimeZone.getDefault().getOffset(now) / 60000));
+                        enqueueHppLocked("device info", HppProtocol.encodeGetDeviceInfo());
+                        enqueueHppLocked("features", HppProtocol.encodeSupportFeature(false));
                         if (mLastTpParam != null) {
                             enqueueTpEventLocked(mLastTpParam);
                         }
@@ -570,17 +591,22 @@ public class PencilService extends Service {
                 } else {
                     Log.e(TAG, "HPP service fe40 not found!");
                 }
-            }
-        }
 
-        @Override
-        public void onCharacteristicRead(BluetoothGatt gatt, BluetoothGattCharacteristic ch, int status) {
-            Log.i(TAG, "onCharacteristicRead " + ch.getUuid() + " status=" + status
-                    + " val=[" + HppProtocol.toHex(ch.getValue()) + "]");
-            if (status == BluetoothGatt.GATT_SUCCESS && UUID_BATTERY_CHAR.equals(ch.getUuid())) {
-                onBatteryRead(gatt.getDevice(), ch.getValue());
+                BluetoothGattService batSvc = gatt.getService(UUID_BATTERY_SVC);
+                BluetoothGattCharacteristic batCh =
+                        batSvc != null ? batSvc.getCharacteristic(UUID_BATTERY_CHAR) : null;
+                if (batCh != null) {
+                    BluetoothGattDescriptor cccd = batCh.getDescriptor(UUID_CCCD);
+                    if ((batCh.getProperties() & BluetoothGattCharacteristic.PROPERTY_NOTIFY) != 0
+                            && cccd != null) {
+                        gatt.setCharacteristicNotification(batCh, true);
+                        enqueueOpLocked(new GattOp(OpType.WRITE_DESC, null, cccd,
+                                BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE));
+                    }
+                } else {
+                    Log.w(TAG, "Battery service 180f not found");
+                }
             }
-            onOpCompleted();
         }
 
         @Override
@@ -600,13 +626,9 @@ public class PencilService extends Service {
             Log.i(TAG, "onCharacteristicChanged " + ch.getUuid()
                     + " val=[" + HppProtocol.toHex(ch.getValue()) + "]");
             if (UUID_BATTERY_CHAR.equals(ch.getUuid())) {
-                // The pen notifies 100% as soon as notifications are enabled, even when a read
-                // returned 80% just before. Use notifications only as a trigger to read again.
-                synchronized (mLock) {
-                    if (mGatt == gatt) {
-                        enqueueOpLocked(new GattOp(OpType.READ_CHAR, ch, null, null));
-                    }
-                }
+                // Like stock, trust only notifications. A read of 2a19 stays at 80% even after the
+                // pen has charged for 10 minutes.
+                onBatteryLevel(gatt.getDevice(), ch.getValue());
             } else if (UUID_HPP_NOTIFY_STD.equals(ch.getUuid())) {
                 Boolean charging = HppProtocol.parseChargingState(ch.getValue());
                 if (charging != null) {

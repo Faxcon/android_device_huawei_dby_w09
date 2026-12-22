@@ -68,4 +68,6 @@ extract "${MY_DIR}/proprietary-files.txt" "${SRC}" "${KANG}" --section "${SECTIO
 
 python3 "${MY_DIR}/scripts/sanitize_ho4_rc.py" "${ANDROID_ROOT}/vendor/${VENDOR}/${DEVICE}/proprietary"
 
+python3 "${MY_DIR}/scripts/fixup_blobs.py" "${ANDROID_ROOT}" "${ANDROID_ROOT}/vendor/${VENDOR}/${DEVICE}/proprietary"
+
 "${MY_DIR}/setup-makefiles.sh"

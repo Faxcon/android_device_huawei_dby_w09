@@ -5,5 +5,4 @@
 /preas(/.*)?        u:object_r:rootfs:s0
 /preavs(/.*)?       u:object_r:rootfs:s0
 /patch_hw(/.*)?     u:object_r:rootfs:s0
-/system/bin/hw/vendor\.lineage\.health-service\.dby u:object_r:dby_lineage_health_exec:s0
 /system/bin/dby_acc_pair                          u:object_r:dby_acc_pair_exec:s0

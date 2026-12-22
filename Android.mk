@@ -64,6 +64,15 @@ $(foreach pair,$(DBY_VENDOR_SYMLINKS), \
     $(eval $(_link): ; mkdir -p $$(dir $$@) && ln -sf $(_tgt) $$@))
 
 ALL_DEFAULT_INSTALLED_MODULES += $(DBY_VENDOR_SYMLINK_TARGETS)
+
+# Mount points used by vendor/etc/fstab.qcom (/vendor is read-only, so they must exist in the image)
+DBY_VENDOR_MOUNT_POINTS := $(addprefix $(TARGET_OUT_VENDOR)/,bt_firmware dsp firmware_mnt preavs)
+$(DBY_VENDOR_MOUNT_POINTS):
+	@echo "Creating mount point $@"
+	@mkdir -p $@
+
+ALL_DEFAULT_INSTALLED_MODULES += $(DBY_VENDOR_MOUNT_POINTS)
+
 include $(LOCAL_PATH)/vendor_raw_etc.mk
 endif
 endif

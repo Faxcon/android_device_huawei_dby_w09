@@ -22,6 +22,7 @@ TARGET_OTA_ASSERT_DEVICE := dby_w09,HWDBY,DBY-W09
 
 # Bootloader & Kernel (Header v2, prebuilt clean no_fbcon 4.19.157 + ramoops DTB)
 TARGET_NO_BOOTLOADER := true
+TARGET_BOOTLOADER_BOARD_NAME := kona
 BOARD_BOOTIMG_HEADER_VERSION := 2
 BOARD_KERNEL_BASE := 0x00000000
 BOARD_KERNEL_OFFSET := 0x00008000
@@ -82,6 +83,9 @@ TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/recovery.fstab
 TARGET_RECOVERY_UI_MARGIN_HEIGHT := 40
 TARGET_RECOVERY_DENSITY := xhdpi
 
+# Vendor patch level (must stay equal to stock HO4: /data keys are bound to it via Keymaster)
+VENDOR_SECURITY_PATCH := 2018-06-19
+
 # Vendor AID definitions (QCOM + Huawei vendor_* UID/GIDs)
 TARGET_FS_CONFIG_GEN += $(DEVICE_PATH)/config.fs
 
@@ -90,10 +94,12 @@ TARGET_VENDOR_PROP += $(DEVICE_PATH)/vendor.prop
 
 # VINTF (device-owned copies for clean version control)
 DEVICE_MANIFEST_FILE += $(DEVICE_PATH)/vintf/manifest.xml
+DEVICE_MANIFEST_FILE += $(DEVICE_PATH)/vintf/manifest_ho4_fragments.xml
 DEVICE_MATRIX_FILE += $(DEVICE_PATH)/vintf/compatibility_matrix.xml
 ODM_MANIFEST_FILES += $(DEVICE_PATH)/vintf/odm_manifest.xml
 
 # SELinux policies (private system_ext + clean source-compiled vendor policy)
+include device/qcom/sepolicy_vndr/SEPolicy.mk
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 

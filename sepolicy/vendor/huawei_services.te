@@ -1,0 +1,301 @@
+# Userspace object managers (hwservicemanager, servicemanager, init property service) enforce policy even with
+# the permissive bring-up kernel. Rules below mirror stock HO4 vendor_sepolicy.cil for the same domains.
+
+type default_charger_hwservice, hwservice_manager_type, vendor_hwservice_type;
+type default_hisi_hwservice, hwservice_manager_type, vendor_hwservice_type;
+type default_hwupdate_hwservice, hwservice_manager_type, vendor_hwservice_type;
+type default_sensors_hwservice, hwservice_manager_type, vendor_hwservice_type;
+type default_supplicant_hwservice, hwservice_manager_type, vendor_hwservice_type;
+type default_tp_hwservice, hwservice_manager_type, vendor_hwservice_type;
+type default_wifi_hwservice, hwservice_manager_type, vendor_hwservice_type;
+type displayengine_hwservice, hwservice_manager_type, vendor_hwservice_type;
+type hal_activity_recognition_hwservice, hwservice_manager_type, vendor_hwservice_type;
+type hal_audioremote_hwservice, hwservice_manager_type, vendor_hwservice_type;
+type hal_camerafactory_hwservice, hwservice_manager_type, vendor_hwservice_type;
+type hal_cfgsvr_hwservice, hwservice_manager_type, vendor_hwservice_type;
+type hal_chr_hwservice, hwservice_manager_type, vendor_hwservice_type;
+type hal_displayengine_algorithmproxy_hwservice, hwservice_manager_type, vendor_hwservice_type;
+type hal_dms_hwservice, hwservice_manager_type, vendor_hwservice_type;
+type hal_ext_fingerprint_hwservice, hwservice_manager_type, vendor_hwservice_type;
+type hal_ext_libteec_hwservice, hwservice_manager_type, vendor_hwservice_type;
+type hal_hiview_hwservice, hwservice_manager_type, vendor_hwservice_type;
+type hal_huawei_modempatch_hwservice, hwservice_manager_type, vendor_hwservice_type;
+type hal_huawei_motion_hwservice, hwservice_manager_type, vendor_hwservice_type;
+type hal_huawei_otasimlock_hwservice, hwservice_manager_type, vendor_hwservice_type;
+type hal_huawei_virtualcamera_hwservice, hwservice_manager_type, vendor_hwservice_type;
+type hal_hwairsensing_hwservice, hwservice_manager_type, vendor_hwservice_type;
+type hal_hwdisplay_hwservice, hwservice_manager_type, vendor_hwservice_type;
+type hal_hwfacerecognize_hwservice, hwservice_manager_type, vendor_hwservice_type;
+type hal_hwfactoryinterface_hwservice, hwservice_manager_type, vendor_hwservice_type;
+type hal_hwfs_hwservice, hwservice_manager_type, vendor_hwservice_type;
+type hal_hwpuremanufacture_hwservice, hwservice_manager_type, vendor_hwservice_type;
+type hal_hwsecurefacerecognize_hwservice, hwservice_manager_type, vendor_hwservice_type;
+type hal_hwsecurity_hwservice, hwservice_manager_type, vendor_hwservice_type;
+type hal_hwvoiceid_hwservice, hwservice_manager_type, vendor_hwservice_type;
+type hal_hwweaver_hwservice, hwservice_manager_type, vendor_hwservice_type;
+type hal_hyperhold_hwservice, hwservice_manager_type, vendor_hwservice_type;
+type hal_iawareperf_hwservice, hwservice_manager_type, vendor_hwservice_type;
+type hal_nnx_hwservice, hwservice_manager_type, vendor_hwservice_type;
+type hal_radiodistributed_hwservice, hwservice_manager_type, vendor_hwservice_type;
+type hal_radiodvmodem_hwservice, hwservice_manager_type, vendor_hwservice_type;
+type hal_radioenhance_hwservice, hwservice_manager_type, vendor_hwservice_type;
+type hal_secapi_hwservice, hwservice_manager_type, vendor_hwservice_type;
+type hal_smc_hwservice, hwservice_manager_type, vendor_hwservice_type;
+type hidl_dubai_hwservice, hwservice_manager_type, vendor_hwservice_type;
+type huawei_fm_hwservice, hwservice_manager_type, vendor_hwservice_type;
+type huawei_radio_hwservice, hwservice_manager_type, vendor_hwservice_type;
+type huaweiantitheft_hwservice, hwservice_manager_type, vendor_hwservice_type;
+type hw_camera_resource_service, hwservice_manager_type, vendor_hwservice_type;
+type hwsched_hwservice, hwservice_manager_type, vendor_hwservice_type;
+type kds_common_hwservice, hwservice_manager_type, vendor_hwservice_type;
+type signtool_qcom_hwservice, hwservice_manager_type, vendor_hwservice_type;
+type teecdaemon_hwservice, hwservice_manager_type, vendor_hwservice_type;
+type untrusted_app_visible_qcom_hwservice, hwservice_manager_type, vendor_hwservice_type;
+
+type aptouch_daemon_service, service_manager_type, vendor_service;
+type battery_soh_service, service_manager_type, vendor_service;
+
+vendor_restricted_prop(hal_gnss_unicore_prop)
+vendor_restricted_prop(hal_nfc_prop)
+vendor_restricted_prop(logcat_prop)
+vendor_restricted_prop(vendor_aptouch_daemon_prop)
+vendor_restricted_prop(vendor_authpass_prop)
+vendor_restricted_prop(vendor_avsync_latency_prop)
+vendor_restricted_prop(vendor_bms_prop)
+vendor_restricted_prop(vendor_conn_pmfenable_prop)
+vendor_restricted_prop(vendor_ffu_reset_prop)
+vendor_restricted_prop(vendor_hal_fm_prop)
+vendor_restricted_prop(vendor_hal_uniperf_prop)
+vendor_restricted_prop(vendor_hisecd_prop)
+vendor_restricted_prop(vendor_hw_version_prop)
+vendor_restricted_prop(vendor_mmiautorun_prop)
+vendor_restricted_prop(vendor_soh_service_prop)
+vendor_restricted_prop(vendor_wificheckfem_prop)
+vendor_restricted_prop(vendor_wifichiptype_prop)
+vendor_restricted_prop(vendor_wifidrvbuiltin_prop)
+vendor_restricted_prop(vendor_xcollie_prop)
+
+hal_server_domain(airoha_gnss_hal, hal_gnss)
+hal_server_domain(hal_nnx_default, hal_neuralnetworks)
+hal_server_domain(hal_hwsecurity_default, hal_weaver)
+hal_server_domain(hal_waudio_default, hal_wifi)
+hal_server_domain(hal_hwairsensing_default, hal_wifi)
+hal_client_domain(hal_displayengine_algorithmproxy_default, hal_allocator)
+hal_client_domain(hal_hwairsensing_default, hal_allocator)
+hal_client_domain(hal_hwfacerecognize_default, hal_allocator)
+hal_client_domain(hal_nnx_default, hal_allocator)
+hal_client_domain(hal_waudio_default, hal_allocator)
+hal_client_domain(hal_displayengine_default, hal_graphics_allocator)
+hal_client_domain(hal_camera_default, hal_neuralnetworks)
+
+hwbinder_use(aptouch_daemon)
+get_prop(aptouch_daemon, hwservicemanager_prop)
+hwbinder_use(cust)
+get_prop(cust, hwservicemanager_prop)
+hwbinder_use(fusd)
+get_prop(fusd, hwservicemanager_prop)
+hwbinder_use(hal_camerafactory_default)
+get_prop(hal_camerafactory_default, hwservicemanager_prop)
+hwbinder_use(hal_display_default)
+get_prop(hal_display_default, hwservicemanager_prop)
+hwbinder_use(hal_displayengine_algorithmproxy_default)
+get_prop(hal_displayengine_algorithmproxy_default, hwservicemanager_prop)
+hwbinder_use(hal_displayengine_default)
+get_prop(hal_displayengine_default, hwservicemanager_prop)
+hwbinder_use(hal_fm_default)
+get_prop(hal_fm_default, hwservicemanager_prop)
+hwbinder_use(hal_hiview_default)
+get_prop(hal_hiview_default, hwservicemanager_prop)
+hwbinder_use(hal_hwairsensing_default)
+get_prop(hal_hwairsensing_default, hwservicemanager_prop)
+hwbinder_use(hal_hwfacerecognize_default)
+get_prop(hal_hwfacerecognize_default, hwservicemanager_prop)
+hwbinder_use(hal_hwfactoryinterface_default)
+get_prop(hal_hwfactoryinterface_default, hwservicemanager_prop)
+hwbinder_use(hal_hwfs_default)
+get_prop(hal_hwfs_default, hwservicemanager_prop)
+hwbinder_use(hal_hwsecurity_default)
+get_prop(hal_hwsecurity_default, hwservicemanager_prop)
+hwbinder_use(hal_hwupdate_default)
+get_prop(hal_hwupdate_default, hwservicemanager_prop)
+hwbinder_use(hal_kds_default)
+get_prop(hal_kds_default, hwservicemanager_prop)
+hwbinder_use(hal_nnx_default)
+get_prop(hal_nnx_default, hwservicemanager_prop)
+hwbinder_use(hal_otasimlock_default)
+get_prop(hal_otasimlock_default, hwservicemanager_prop)
+hwbinder_use(hal_tp_default)
+get_prop(hal_tp_default, hwservicemanager_prop)
+hwbinder_use(hal_uniperf_default)
+get_prop(hal_uniperf_default, hwservicemanager_prop)
+hwbinder_use(hal_waudio_default)
+get_prop(hal_waudio_default, hwservicemanager_prop)
+hwbinder_use(hwsched)
+get_prop(hwsched, hwservicemanager_prop)
+hwbinder_use(powerct)
+get_prop(powerct, hwservicemanager_prop)
+hwbinder_use(sop_default)
+get_prop(sop_default, hwservicemanager_prop)
+hwbinder_use(storage_info)
+get_prop(storage_info, hwservicemanager_prop)
+hwbinder_use(system_teecd)
+get_prop(system_teecd, hwservicemanager_prop)
+hwbinder_use(test_diag)
+get_prop(test_diag, hwservicemanager_prop)
+
+allow aptouch_daemon fwk_sensor_hwservice:hwservice_manager { find };
+allow aptouch_daemon hidl_manager_hwservice:hwservice_manager { find };
+allow aptouch_daemon system_suspend_hwservice:hwservice_manager { find };
+allow cust hal_hwfactoryinterface_hwservice:hwservice_manager { find };
+allow fusd default_hisi_hwservice:hwservice_manager { add find };
+allow fusd fwk_sensor_hwservice:hwservice_manager { find };
+allow fusd hidl_base_hwservice:hwservice_manager { add };
+allow fusd hidl_manager_hwservice:hwservice_manager { find };
+allow fusd system_suspend_hwservice:hwservice_manager { find };
+allow hal_camera_default default_sensors_hwservice:hwservice_manager { find };
+allow hal_camera_default fwk_sensor_hwservice:hwservice_manager { find };
+allow hal_camera_default hal_cfgsvr_hwservice:hwservice_manager { add find };
+allow hal_camera_default hal_huawei_virtualcamera_hwservice:hwservice_manager { add find };
+allow hal_camera_default hal_hwsecurefacerecognize_hwservice:hwservice_manager { find };
+allow hal_camera_default hal_iawareperf_hwservice:hwservice_manager { find };
+allow hal_camera_default hw_camera_resource_service:hwservice_manager { add find };
+allow hal_camerafactory_default hal_camerafactory_hwservice:hwservice_manager { add find };
+allow hal_camerafactory_default hidl_base_hwservice:hwservice_manager { add };
+allow hal_display_default hal_hwdisplay_hwservice:hwservice_manager { add find };
+allow hal_display_default hidl_base_hwservice:hwservice_manager { add };
+allow hal_displayengine_algorithmproxy_default hal_displayengine_algorithmproxy_hwservice:hwservice_manager { add find };
+allow hal_displayengine_algorithmproxy_default hidl_base_hwservice:hwservice_manager { add };
+allow hal_displayengine_default displayengine_hwservice:hwservice_manager { add find };
+allow hal_displayengine_default hal_graphics_allocator_hwservice:hwservice_manager { find };
+allow hal_displayengine_default hal_graphics_mapper_hwservice:hwservice_manager { find };
+allow hal_displayengine_default hidl_base_hwservice:hwservice_manager { add };
+allow hal_displayengine_default vendor_hal_display_color_hwservice:hwservice_manager { find };
+allow hal_displayengine_default vendor_hal_display_postproc_hwservice:hwservice_manager { find };
+allow hal_drm_default vendor_hal_qteeconnector_hwservice:hwservice_manager { find };
+allow hal_fingerprint_default fwk_sensor_hwservice:hwservice_manager { find };
+allow hal_fingerprint_default hal_ext_fingerprint_hwservice:hwservice_manager { add find };
+allow hal_fingerprint_default teecdaemon_hwservice:hwservice_manager { find };
+allow hal_fingerprint_default vendor_hal_qteeconnector_hwservice:hwservice_manager { find };
+allow hal_fm_default hidl_base_hwservice:hwservice_manager { add };
+allow hal_fm_default huawei_fm_hwservice:hwservice_manager { add find };
+allow hal_graphics_composer_default displayengine_hwservice:hwservice_manager { find };
+allow hal_graphics_composer_default hal_graphics_mapper_hwservice:hwservice_manager { find };
+allow hal_hwairsensing_default default_hisi_hwservice:hwservice_manager { add find };
+allow hal_hwairsensing_default hal_hwairsensing_hwservice:hwservice_manager { add find };
+allow hal_hwairsensing_default hidl_allocator_hwservice:hwservice_manager { find };
+allow hal_hwairsensing_default hidl_base_hwservice:hwservice_manager { add };
+allow hal_hwfacerecognize_default fwk_sensor_hwservice:hwservice_manager { find };
+allow hal_hwfacerecognize_default hal_graphics_mapper_hwservice:hwservice_manager { find };
+allow hal_hwfacerecognize_default hal_hwfacerecognize_hwservice:hwservice_manager { add find };
+allow hal_hwfacerecognize_default hal_hwsecurefacerecognize_hwservice:hwservice_manager { add find };
+allow hal_hwfacerecognize_default hal_hwvoiceid_hwservice:hwservice_manager { add find };
+allow hal_hwfacerecognize_default hidl_allocator_hwservice:hwservice_manager { find };
+allow hal_hwfacerecognize_default hidl_base_hwservice:hwservice_manager { add };
+allow hal_hwfacerecognize_default teecdaemon_hwservice:hwservice_manager { find };
+allow hal_hwfacerecognize_default vendor_hal_qteeconnector_hwservice:hwservice_manager { find };
+allow hal_hwfs_default hal_hwfs_hwservice:hwservice_manager { add find };
+allow hal_hwfs_default hidl_base_hwservice:hwservice_manager { add };
+allow hal_hwsecurity_default hal_graphics_mapper_hwservice:hwservice_manager { find };
+allow hal_hwsecurity_default hal_hwsecurity_hwservice:hwservice_manager { add find };
+allow hal_hwsecurity_default hal_hwweaver_hwservice:hwservice_manager { add find };
+allow hal_hwsecurity_default hal_secapi_hwservice:hwservice_manager { add find };
+allow hal_hwsecurity_default hidl_base_hwservice:hwservice_manager { add };
+allow hal_hwsecurity_default hidl_manager_hwservice:hwservice_manager { find };
+allow hal_hwsecurity_default huaweiantitheft_hwservice:hwservice_manager { add find };
+allow hal_hwsecurity_default signtool_qcom_hwservice:hwservice_manager { add find };
+allow hal_hwsecurity_default system_suspend_hwservice:hwservice_manager { find };
+allow hal_hwsecurity_default teecdaemon_hwservice:hwservice_manager { add find };
+allow hal_hwsecurity_default vendor_hal_qteeconnector_hwservice:hwservice_manager { find };
+allow hal_hwupdate_default default_hwupdate_hwservice:hwservice_manager { add find };
+allow hal_hwupdate_default hidl_base_hwservice:hwservice_manager { add };
+allow hal_kds_default hidl_base_hwservice:hwservice_manager { add };
+allow hal_kds_default kds_common_hwservice:hwservice_manager { add find };
+allow hal_kds_default vendor_hal_qteeconnector_hwservice:hwservice_manager { find };
+allow hal_light_default default_sensors_hwservice:hwservice_manager { add find };
+allow hal_nnx_default hal_iawareperf_hwservice:hwservice_manager { find };
+allow hal_nnx_default hal_nnx_hwservice:hwservice_manager { add };
+allow hal_nnx_default hidl_allocator_hwservice:hwservice_manager { find };
+allow hal_nnx_default hidl_base_hwservice:hwservice_manager { add };
+allow hal_power_default default_charger_hwservice:hwservice_manager { add find };
+allow hal_sensors_default default_sensors_hwservice:hwservice_manager { add find };
+allow hal_sensors_default fwk_scheduler_hwservice:hwservice_manager { find };
+allow hal_sensors_default hidl_manager_hwservice:hwservice_manager { find };
+allow hal_sensors_default system_suspend_hwservice:hwservice_manager { find };
+allow hal_tp_default default_tp_hwservice:hwservice_manager { add find };
+allow hal_tp_default hidl_base_hwservice:hwservice_manager { add };
+allow hal_uniperf_default vendor_hal_perf_hwservice:hwservice_manager { find };
+allow hal_vibrator_default default_sensors_hwservice:hwservice_manager { add find };
+allow hal_waudio_default default_wifi_hwservice:hwservice_manager { add find };
+allow hal_waudio_default hidl_allocator_hwservice:hwservice_manager { find };
+allow hal_waudio_default hidl_base_hwservice:hwservice_manager { add };
+allow hal_wifi_default default_wifi_hwservice:hwservice_manager { add find };
+allow hwsched hal_iawareperf_hwservice:hwservice_manager { find };
+allow hwsched hidl_base_hwservice:hwservice_manager { add };
+allow hwsched hwsched_hwservice:hwservice_manager { add find };
+allow hwsched vendor_hal_perf_hwservice:hwservice_manager { find };
+allow powerct vendor_hal_qteeconnector_hwservice:hwservice_manager { find };
+allow sop_default vendor_hal_qteeconnector_hwservice:hwservice_manager { find };
+allow storage_info hidl_manager_hwservice:hwservice_manager { find };
+allow storage_info system_suspend_hwservice:hwservice_manager { find };
+allow system_teecd vendor_hal_qteeconnector_hwservice:hwservice_manager { find };
+allow test_diag default_hisi_hwservice:hwservice_manager { find };
+allow test_diag teecdaemon_hwservice:hwservice_manager { find };
+allow test_diag vendor_hal_qteeconnector_hwservice:hwservice_manager { find };
+set_prop(airoha_gnss_hal, hal_gnss_unicore_prop)
+set_prop(aptouch_daemon, vendor_aptouch_daemon_prop)
+set_prop(bms, powerctl_prop)
+set_prop(bms, vendor_bms_prop)
+set_prop(bsoh, ctl_stop_prop)
+set_prop(bsoh, vendor_soh_service_prop)
+set_prop(hal_fingerprint_default, ctl_default_prop)
+set_prop(hal_fingerprint_default, vendor_xcollie_prop)
+set_prop(hal_fm_default, vendor_hal_fm_prop)
+set_prop(hal_graphics_composer_default, vendor_xcollie_prop)
+set_prop(hal_hwfactoryinterface_default, logcat_prop)
+set_prop(hal_hwfactoryinterface_default, vendor_hw_version_prop)
+set_prop(hal_nfc_default, ctl_default_prop)
+set_prop(hal_nfc_huawei, ctl_stop_prop)
+set_prop(hal_nfc_huawei, hal_nfc_prop)
+set_prop(hal_power_default, vendor_xcollie_prop)
+set_prop(hal_sensors_default, vendor_xcollie_prop)
+set_prop(hal_tp_default, vendor_aptouch_daemon_prop)
+set_prop(hal_uniperf_default, vendor_hal_uniperf_prop)
+set_prop(hal_wifi_default, vendor_avsync_latency_prop)
+set_prop(hal_wifi_default, vendor_wifi_version)
+set_prop(hal_wifi_default, vendor_xcollie_prop)
+set_prop(hisecd, vendor_hisecd_prop)
+set_prop(hwemerffu_service, vendor_ffu_reset_prop)
+set_prop(powerct, ctl_stop_prop)
+set_prop(powerct, powerctl_prop)
+set_prop(test_diag, ctl_default_prop)
+set_prop(test_diag, powerctl_prop)
+set_prop(test_diag, vendor_authpass_prop)
+set_prop(test_diag, vendor_hw_version_prop)
+set_prop(test_diag, vendor_mmiautorun_prop)
+set_prop(usb_update, powerctl_prop)
+set_prop(wlan_detect, vendor_wificheckfem_prop)
+set_prop(wlan_detect, vendor_wifichiptype_prop)
+set_prop(wlan_detect, vendor_wifidrvbuiltin_prop)
+allow aptouch_daemon aptouch_daemon_service:service_manager { add };
+allow bsoh battery_soh_service:service_manager { add };
+allow hal_graphics_composer_default vendor_qdisplay_service:service_manager { add find };
+allow hal_power_default battery_soh_service:service_manager { find };
+allow hal_tp_default aptouch_daemon_service:service_manager { find };
+
+# Granted through HO4-only hal_* attributes on stock
+allow hal_uniperf_default hal_iawareperf_hwservice:hwservice_manager { add find };
+allow hal_uniperf_default hidl_base_hwservice:hwservice_manager add;
+allow hal_hiview_default hal_hiview_hwservice:hwservice_manager { add find };
+allow hal_hiview_default hidl_base_hwservice:hwservice_manager add;
+allow hal_hwfactoryinterface_default hal_hwfactoryinterface_hwservice:hwservice_manager { add find };
+allow hal_hwfactoryinterface_default hidl_base_hwservice:hwservice_manager add;
+allow hal_otasimlock_default hal_huawei_otasimlock_hwservice:hwservice_manager { add find };
+allow hal_otasimlock_default hidl_base_hwservice:hwservice_manager add;
+allow hal_nnx_default hal_neuralnetworks_hwservice:hwservice_manager { add find };
+allow { hal_nfc_default hal_nfc_huawei } default_hisi_hwservice:hwservice_manager { add find };
+
+# "ctl.stop$<service>" has its own type since Android 11 (stock: ctl_default_prop)
+set_prop(hal_fingerprint_default, ctl_stop_prop)
+set_prop(hal_nfc_default, ctl_stop_prop)
+set_prop(vendor_qti_init_shell, ctl_stop_prop)
+set_prop(hal_wifi_supplicant_default, vendor_conn_pmfenable_prop)

@@ -1,0 +1,59 @@
+<!--
+    HO4 vendor manifest fragments that cannot be shipped as prebuilt_etc_xml:
+      - keymaster@4.0: the generated module name collides with the AOSP *software*
+        keymaster binary (android.hardware.keymaster@4.0-service) and pulls it in.
+      - graphics.mapper / IQtiMapper: without this SurfaceFlinger aborts with
+        "gralloc-mapper is missing" (VINTF manifest is enforced).
+      - wifi.hostapd: required for SoftAP.
+      - wifi@1.4: served by vendor.huawei.hardware.wifi@1.3-service, as on stock.
+-->
+<manifest version="2.0" type="device">
+    <hal format="hidl">
+        <name>android.hardware.wifi</name>
+        <transport>hwbinder</transport>
+        <version>1.4</version>
+        <interface>
+            <name>IWifi</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <hal format="hidl">
+        <name>android.hardware.graphics.mapper</name>
+        <transport arch="32+64">passthrough</transport>
+        <version>3.0</version>
+        <version>4.0</version>
+        <interface>
+            <name>IMapper</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <hal format="hidl">
+        <name>vendor.qti.hardware.display.mapper</name>
+        <transport arch="32+64">passthrough</transport>
+        <version>3.0</version>
+        <version>4.0</version>
+        <interface>
+            <name>IQtiMapper</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <hal format="hidl">
+        <name>android.hardware.keymaster</name>
+        <transport>hwbinder</transport>
+        <version>4.0</version>
+        <interface>
+            <name>IKeymasterDevice</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <hal format="hidl">
+        <name>android.hardware.wifi.hostapd</name>
+        <transport>hwbinder</transport>
+        <version>1.2</version>
+        <interface>
+            <name>IHostapd</name>
+            <instance>default</instance>
+            <instance>wigighostapd</instance>
+        </interface>
+    </hal>
+</manifest>

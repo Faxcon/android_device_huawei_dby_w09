@@ -1,0 +1,122 @@
+# Domains for closed-source Huawei/Airoha vendor services (names match stock HO4).
+# init refuses to start a service whose binary has no exec label with a domain transition.
+
+type airoha_anld, domain;
+type airoha_anld_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(airoha_anld)
+
+type airoha_gnss_hal, domain;
+type airoha_gnss_hal_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(airoha_gnss_hal)
+
+type fcs, domain;
+type fcs_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(fcs)
+
+type fusd, domain;
+type fusd_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(fusd)
+
+type hal_camerafactory_default, domain;
+type hal_camerafactory_default_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_camerafactory_default)
+
+type hal_display_default, domain;
+type hal_display_default_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_display_default)
+
+type hal_displayengine_algorithmproxy_default, domain;
+type hal_displayengine_algorithmproxy_default_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_displayengine_algorithmproxy_default)
+
+type hal_displayengine_default, domain;
+type hal_displayengine_default_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_displayengine_default)
+
+type hal_fm_default, domain;
+type hal_fm_default_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_fm_default)
+
+type hal_hiview_default, domain;
+type hal_hiview_default_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_hiview_default)
+
+type hal_hwairsensing_default, domain;
+type hal_hwairsensing_default_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_hwairsensing_default)
+
+type hal_hwfacerecognize_default, domain;
+type hal_hwfacerecognize_default_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_hwfacerecognize_default)
+
+type hal_hwfs_default, domain;
+type hal_hwfs_default_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_hwfs_default)
+
+type hal_hwsecurity_default, domain;
+type hal_hwsecurity_default_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_hwsecurity_default)
+
+type hal_hwupdate_default, domain;
+type hal_hwupdate_default_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_hwupdate_default)
+
+type hal_kds_default, domain;
+type hal_kds_default_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_kds_default)
+
+type hal_nfc_huawei, domain;
+type hal_nfc_huawei_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_nfc_huawei)
+
+type hal_nnx_default, domain;
+type hal_nnx_default_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_nnx_default)
+
+type hal_otasimlock_default, domain;
+type hal_otasimlock_default_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_otasimlock_default)
+
+type hal_tp_default, domain;
+type hal_tp_default_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_tp_default)
+
+type hal_uniperf_default, domain;
+type hal_uniperf_default_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_uniperf_default)
+
+type hal_waudio_default, domain;
+type hal_waudio_default_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_waudio_default)
+
+type hwemerffu_service, domain;
+type hwemerffu_service_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hwemerffu_service)
+
+type hwsched, domain;
+type hwsched_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hwsched)
+
+type mac_addr_normalization, domain;
+type mac_addr_normalization_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(mac_addr_normalization)
+
+type powerct, domain;
+type powerct_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(powerct)
+
+type sop_default, domain;
+type sop_default_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(sop_default)
+
+type storage_info, domain;
+type storage_info_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(storage_info)
+
+type wifi_driver_init, domain;
+type wifi_driver_init_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(wifi_driver_init)
+
+type wlan_detect, domain;
+type wlan_detect_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(wlan_detect)

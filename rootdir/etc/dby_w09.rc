@@ -2,9 +2,9 @@
 
 on post-fs
     # Stock libcamera_huawei_hal3.so iterates 32 entries in camera_metadata_section_names
-    # (AOSP VNDK v30 has 30 entries -> SIGSEGV at index 30). Bind-mount stock 32-entry
+    # (AOSP VNDK v32 has 30 entries -> SIGSEGV at index 30). Bind-mount stock 32-entry
     # libcamera_metadata.so before vendor.camera-provider-2-4 starts in class hal.
-    mount none /system/lib64/libcamera_metadata_v30_ho4.so /apex/com.android.vndk.v30/lib64/libcamera_metadata.so bind
+    mount none /system/lib64/libcamera_metadata_v30_ho4.so /apex/com.android.vndk.v32/lib64/libcamera_metadata.so bind
 
 on boot
     # UART is disabled in bootloader; stop console service so AMS skips "Serial console enabled".
@@ -25,13 +25,6 @@ on property:init.svc.vendor.qcrild2=running
 
 on property:init.svc.bms_behavior=running
     stop bms_behavior
-
-# Phase A system-side Lineage Health Charging Control service (stock vendor lacks it)
-# Run in class core so IChargingControl/default is registered before system_server starts LineageHealth.
-service dby_lineage_health /system/bin/hw/vendor.lineage.health-service.dby
-    class core
-    user system
-    group system
 
 # Wireless accessory (M-Pencil / Keyboard) uevent listener -> triggers DbyAccPair bond
 service dby_acc_pair /system/bin/dby_acc_pair

@@ -1,0 +1,5 @@
+# Run in class core so IChargingControl/default is registered before system_server starts LineageHealth.
+service vendor.lineage_health /vendor/bin/hw/vendor.lineage.health-service.dby
+    class core
+    user system
+    group system

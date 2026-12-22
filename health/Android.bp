@@ -1,6 +1,8 @@
 cc_binary {
     name: "vendor.lineage.health-service.dby",
+    vendor: true,
     relative_install_path: "hw",
+    init_rc: ["vendor.lineage.health-service.dby.rc"],
     vintf_fragments: ["vendor.lineage.health-service.dby.xml"],
     srcs: [
         "service.cpp",

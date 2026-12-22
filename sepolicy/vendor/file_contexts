@@ -17,6 +17,50 @@
 /vendor/bin/bms_soc             u:object_r:bms_exec:s0
 /vendor/bin/bms_thermal         u:object_r:bms_exec:s0
 /vendor/bin/bsoh                u:object_r:bsoh_exec:s0
-/vendor/bin/cnss-daemon         u:object_r:vendor_wcnss_service_exec:s0
 /vendor/bin/hisecd              u:object_r:hisecd_exec:s0
 /vendor/bin/oeminfo_nvm_server  u:object_r:oeminfo_nvm_exec:s0
+
+# Lineage Health (Charging Control)
+/(vendor|system/vendor)/bin/hw/vendor\.lineage\.health-service\.dby u:object_r:hal_lineage_health_default_exec:s0
+
+# Closed-source Huawei / Airoha services (labels match stock HO4)
+/(vendor|system/vendor)/bin/hw/airoha\.hardware\.anld u:object_r:airoha_anld_exec:s0
+/(vendor|system/vendor)/bin/hw/vendor\.huawei\.hardware\.hwairsensing@1\.0-service u:object_r:hal_hwairsensing_default_exec:s0
+/(vendor|system/vendor)/bin/hw/vendor\.huawei\.hardware\.hwdisplay\.displayengine\.algorithmproxy@1\.0-service u:object_r:hal_displayengine_algorithmproxy_default_exec:s0
+/(vendor|system/vendor)/bin/hw/vendor\.huawei\.hardware\.camera\.factory@1\.1-service u:object_r:hal_camerafactory_default_exec:s0
+/(vendor|system/vendor)/bin/hw/vendor\.huawei\.hardware\.hwdisplay@1\.1-service u:object_r:hal_display_default_exec:s0
+/(vendor|system/vendor)/bin/hw/vendor\.huawei\.hardware\.hwdisplay\.displayengine@1\.2-service u:object_r:hal_displayengine_default_exec:s0
+/(vendor|system/vendor)/bin/hw/vendor\.huawei\.hardware\.biometrics\.hwfacerecognize@1\.1-service u:object_r:hal_hwfacerecognize_default_exec:s0
+/(vendor|system/vendor)/bin/fcs u:object_r:fcs_exec:s0
+/(vendor|system/vendor)/bin/hw/vendor\.huawei\.hardware\.fm@1\.0-service u:object_r:hal_fm_default_exec:s0
+/(vendor|system/vendor)/bin/hw/vendor\.huawei\.hardware\.biometrics\.fingerprint@2\.2-service u:object_r:hal_fingerprint_default_exec:s0
+/(vendor|system/vendor)/bin/fusion_daemon u:object_r:fusd_exec:s0
+/(vendor|system/vendor)/bin/hwemerffu u:object_r:hwemerffu_service_exec:s0
+/(vendor|system/vendor)/bin/hw/vendor\.huawei\.hardware\.hwfs@1\.0-service u:object_r:hal_hwfs_default_exec:s0
+/(vendor|system/vendor)/bin/hw/vendor\.huawei\.hardware\.hwhiview@1\.0-service u:object_r:hal_hiview_default_exec:s0
+/(vendor|system/vendor)/bin/hw/vendor\.huawei\.hardware\.hwsched@1\.0-service u:object_r:hwsched_exec:s0
+/(vendor|system/vendor)/bin/hw/vendor\.huawei\.hardware\.hwsecurity-service u:object_r:hal_hwsecurity_default_exec:s0
+/(vendor|system/vendor)/bin/hw/vendor\.huawei\.hardware\.hwupdate@1\.0-service u:object_r:hal_hwupdate_default_exec:s0
+/(vendor|system/vendor)/bin/hw/vendor\.huawei\.hardware\.kds@1\.0-service u:object_r:hal_kds_default_exec:s0
+/(vendor|system/vendor)/bin/hw/vendor\.huawei\.hardware\.light@2\.0-service u:object_r:hal_light_default_exec:s0
+/(vendor|system/vendor)/bin/mac_addr_normalization u:object_r:mac_addr_normalization_exec:s0
+/(vendor|system/vendor)/bin/hw/vendor\.huawei\.hardware\.nfc@1\.0-service u:object_r:hal_nfc_default_exec:s0
+/(vendor|system/vendor)/bin/hw/vendor\.huawei\.hardware\.nnx@1\.0-service u:object_r:hal_nnx_default_exec:s0
+/(vendor|system/vendor)/bin/hw/vendor\.huawei\.hardware\.otasimlock@1\.1-service u:object_r:hal_otasimlock_default_exec:s0
+/(vendor|system/vendor)/bin/hw/vendor\.huawei\.hardware\.power@1\.0-service u:object_r:hal_power_default_exec:s0
+/(vendor|system/vendor)/bin/powerct u:object_r:powerct_exec:s0
+/(vendor|system/vendor)/bin/hw/vendor\.huawei\.hardware\.sensors@2\.1-service u:object_r:hal_sensors_default_exec:s0
+/(vendor|system/vendor)/bin/hw/vendor\.huawei\.hardware\.sop@1\.0-service u:object_r:sop_default_exec:s0
+/(vendor|system/vendor)/bin/storage_info u:object_r:storage_info_exec:s0
+/(vendor|system/vendor)/bin/hw/vendor\.huawei\.hardware\.tp@1\.0-service u:object_r:hal_tp_default_exec:s0
+/(vendor|system/vendor)/bin/hw/vendor\.huawei\.hardware\.iawareperf@1\.0-service u:object_r:hal_uniperf_default_exec:s0
+/(vendor|system/vendor)/bin/usb_port u:object_r:bms_exec:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.drm@1\.2-service-lazy\.cdrm u:object_r:hal_drm_default_exec:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.gnss@2\.0-service-airoha u:object_r:airoha_gnss_hal_exec:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.nfc@1\.2-service\.huawei u:object_r:hal_nfc_default_exec:s0
+/(vendor|system/vendor)/bin/hw/vendor\.huawei\.hardware\.wifi\.waudio@1\.0-service u:object_r:hal_waudio_default_exec:s0
+/(vendor|system/vendor)/bin/hw/vendor\.huawei\.hardware\.hwvibrator@1\.1-service u:object_r:hal_vibrator_default_exec:s0
+/(vendor|system/vendor)/bin/hw/virtualcamera\.provider@2\.4-service u:object_r:hal_camera_default_exec:s0
+/(vendor|system/vendor)/bin/wifi_driver_init u:object_r:wifi_driver_init_exec:s0
+/(vendor|system/vendor)/bin/hw/vendor\.huawei\.hardware\.wifi@1\.3-service u:object_r:hal_wifi_default_exec:s0
+/(vendor|system/vendor)/bin/wlan_detect u:object_r:wlan_detect_exec:s0

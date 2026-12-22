@@ -21,10 +21,6 @@ type hisecd, domain;
 type hisecd_exec, exec_type, vendor_file_type, file_type;
 init_daemon_domain(hisecd)
 
-type vendor_wcnss_service, domain;
-type vendor_wcnss_service_exec, exec_type, vendor_file_type, file_type;
-init_daemon_domain(vendor_wcnss_service)
-
 # Init script seclabel domains referenced by vendor/etc/init/*.rc
 type blkcginit, domain;
 type cust, domain;
@@ -41,14 +37,9 @@ type oeminfo_nvm, domain;
 type oeminfo_nvm_exec, exec_type, vendor_file_type, file_type;
 init_daemon_domain(oeminfo_nvm)
 type powerlogd, domain;
-type qti-testscripts, domain;
 type system_teecd, domain;
 type test_diag, domain;
 type thermal-daemon, domain;
 type tlogcat, domain;
 type usb_update, domain;
-type vendor-qti-testscripts, domain;
-type vendor_mmi, domain;
-type vendor_qti_init_shell, domain;
-type vendor_qti_media, domain;
 type xlogcat, domain;

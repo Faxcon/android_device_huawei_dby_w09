@@ -1,0 +1,22 @@
+on boot
+    # Ensure panel backlight is visible on DBY-W09 (max 3932)
+    write /sys/class/backlight/panel0-backlight/brightness 2000
+
+    # Ensure USB gadget controller matches SM8250 DWC3
+    setprop sys.usb.controller a600000.dwc3
+    setprop sys.usb.configfs 1
+
+on property:sys.boot_completed=1
+    write /sys/class/backlight/panel0-backlight/brightness 2000
+
+service aptouch_rec /vendor/bin/aptouch_daemon
+    class late_start
+    user root
+    group root system shell log wakelock
+    seclabel u:r:recovery:s0
+    oneshot
+    disabled
+
+on property:init.svc.recovery=running
+    write /sys/class/backlight/panel0-backlight/brightness 2000
+    start aptouch_rec

@@ -1,0 +1,167 @@
+diff --git a/minui/graphics_drm.cpp b/minui/graphics_drm.cpp
+index 95759e3..3ac2c2e 100644
+--- a/minui/graphics_drm.cpp
++++ b/minui/graphics_drm.cpp
+@@ -16,10 +16,12 @@
+ 
+ #include "graphics_drm.h"
+ 
++#include <errno.h>
+ #include <fcntl.h>
+ #include <poll.h>
+ #include <stdio.h>
+ #include <stdlib.h>
++#include <string.h>
+ #include <sys/mman.h>
+ #include <sys/types.h>
+ #include <unistd.h>
+@@ -282,6 +284,124 @@ void MinuiBackendDrm::DisableNonMainCrtcs(int fd, drmModeRes* resources, drmMode
+   }
+ }
+ 
++struct dual_plane_info {
++  uint32_t plane_id;
++  uint32_t prop_fb_id;
++  uint32_t prop_crtc_id;
++  uint32_t prop_src_x;
++  uint32_t prop_src_y;
++  uint32_t prop_src_w;
++  uint32_t prop_src_h;
++  uint32_t prop_crtc_x;
++  uint32_t prop_crtc_y;
++  uint32_t prop_crtc_w;
++  uint32_t prop_crtc_h;
++};
++
++static struct dual_plane_info dp_planes[2];
++static bool dp_ready = false;
++
++static uint32_t get_plane_prop_id(int fd, uint32_t plane_id, const char* name) {
++  drmModeObjectProperties* props =
++      drmModeObjectGetProperties(fd, plane_id, DRM_MODE_OBJECT_PLANE);
++  if (!props) return 0;
++  uint32_t prop_id = 0;
++  for (uint32_t i = 0; i < props->count_props; i++) {
++    drmModePropertyRes* p = drmModeGetProperty(fd, props->props[i]);
++    if (p) {
++      if (strcmp(p->name, name) == 0) {
++        prop_id = p->prop_id;
++        drmModeFreeProperty(p);
++        break;
++      }
++      drmModeFreeProperty(p);
++    }
++  }
++  drmModeFreeObjectProperties(props);
++  return prop_id;
++}
++
++static bool init_dual_planes(int fd, uint32_t crtc_id) {
++  dp_ready = false;
++  drmSetClientCap(fd, DRM_CLIENT_CAP_UNIVERSAL_PLANES, 1);
++  if (drmSetClientCap(fd, DRM_CLIENT_CAP_ATOMIC, 1) != 0) {
++    return false;
++  }
++
++  drmModeRes* res = drmModeGetResources(fd);
++  if (!res) return false;
++  int crtc_idx = -1;
++  for (int i = 0; i < res->count_crtcs; i++) {
++    if (res->crtcs[i] == crtc_id) {
++      crtc_idx = i;
++      break;
++    }
++  }
++  drmModeFreeResources(res);
++  if (crtc_idx < 0) return false;
++
++  uint32_t crtc_mask = (1u << crtc_idx);
++  drmModePlaneRes* pres = drmModeGetPlaneResources(fd);
++  if (!pres) return false;
++
++  int found = 0;
++  for (uint32_t i = 0; i < pres->count_planes && found < 2; i++) {
++    drmModePlane* p = drmModeGetPlane(fd, pres->planes[i]);
++    if (!p) continue;
++    if (p->possible_crtcs & crtc_mask) {
++      struct dual_plane_info* dp = &dp_planes[found];
++      dp->plane_id = p->plane_id;
++      dp->prop_fb_id = get_plane_prop_id(fd, p->plane_id, "FB_ID");
++      dp->prop_crtc_id = get_plane_prop_id(fd, p->plane_id, "CRTC_ID");
++      dp->prop_src_x = get_plane_prop_id(fd, p->plane_id, "SRC_X");
++      dp->prop_src_y = get_plane_prop_id(fd, p->plane_id, "SRC_Y");
++      dp->prop_src_w = get_plane_prop_id(fd, p->plane_id, "SRC_W");
++      dp->prop_src_h = get_plane_prop_id(fd, p->plane_id, "SRC_H");
++      dp->prop_crtc_x = get_plane_prop_id(fd, p->plane_id, "CRTC_X");
++      dp->prop_crtc_y = get_plane_prop_id(fd, p->plane_id, "CRTC_Y");
++      dp->prop_crtc_w = get_plane_prop_id(fd, p->plane_id, "CRTC_W");
++      dp->prop_crtc_h = get_plane_prop_id(fd, p->plane_id, "CRTC_H");
++      if (dp->prop_fb_id && dp->prop_crtc_id && dp->prop_src_w && dp->prop_crtc_w) {
++        found++;
++      }
++    }
++    drmModeFreePlane(p);
++  }
++  drmModeFreePlaneResources(pres);
++
++  dp_ready = (found == 2);
++  return dp_ready;
++}
++
++static int commit_dual_planes(int fd, uint32_t crtc_id, uint32_t fb_id, uint32_t w, uint32_t h) {
++  drmModeAtomicReq* req = drmModeAtomicAlloc();
++  if (!req) return -ENOMEM;
++
++  uint32_t half_w = w / 2;
++  for (int i = 0; i < 2; i++) {
++    struct dual_plane_info* dp = &dp_planes[i];
++    uint32_t x = (i == 0) ? 0 : half_w;
++    uint32_t pw = (i == 0) ? half_w : (w - half_w);
++    drmModeAtomicAddProperty(req, dp->plane_id, dp->prop_fb_id, fb_id);
++    drmModeAtomicAddProperty(req, dp->plane_id, dp->prop_crtc_id, crtc_id);
++    drmModeAtomicAddProperty(req, dp->plane_id, dp->prop_src_x, static_cast<uint64_t>(x) << 16);
++    drmModeAtomicAddProperty(req, dp->plane_id, dp->prop_src_y, 0);
++    drmModeAtomicAddProperty(req, dp->plane_id, dp->prop_src_w, static_cast<uint64_t>(pw) << 16);
++    drmModeAtomicAddProperty(req, dp->plane_id, dp->prop_src_h, static_cast<uint64_t>(h) << 16);
++    drmModeAtomicAddProperty(req, dp->plane_id, dp->prop_crtc_x, x);
++    drmModeAtomicAddProperty(req, dp->plane_id, dp->prop_crtc_y, 0);
++    drmModeAtomicAddProperty(req, dp->plane_id, dp->prop_crtc_w, pw);
++    drmModeAtomicAddProperty(req, dp->plane_id, dp->prop_crtc_h, h);
++  }
++
++  int ret = drmModeAtomicCommit(fd, req, 0, nullptr);
++  if (ret != 0) {
++    ret = drmModeAtomicCommit(fd, req, DRM_MODE_ATOMIC_ALLOW_MODESET, nullptr);
++  }
++  drmModeAtomicFree(req);
++  return ret;
++}
++
+ GRSurface* MinuiBackendDrm::Init() {
+   drmModeRes* res = nullptr;
+   drm_fd = -1;
+@@ -358,6 +478,8 @@ GRSurface* MinuiBackendDrm::Init() {
+     return nullptr;
+   }
+ 
++  init_dual_planes(drm_fd, main_monitor_crtc->crtc_id);
++
+   return GRSurfaceDrms[0].get();
+ }
+ 
+@@ -370,6 +492,15 @@ static void page_flip_complete(__unused int fd,
+ }
+ 
+ GRSurface* MinuiBackendDrm::Flip() {
++  if (dp_ready) {
++    auto& surf = GRSurfaceDrms[current_buffer];
++    if (commit_dual_planes(drm_fd, main_monitor_crtc->crtc_id, surf->fb_id,
++                           surf->width, surf->height) == 0) {
++      current_buffer = 1 - current_buffer;
++      return GRSurfaceDrms[current_buffer].get();
++    }
++  }
++
+   bool ongoing_flip = true;
+   if (drmModePageFlip(drm_fd, main_monitor_crtc->crtc_id, GRSurfaceDrms[current_buffer]->fb_id,
+                       DRM_MODE_PAGE_FLIP_EVENT, &ongoing_flip) != 0) {

@@ -1,0 +1,16 @@
+package com.dby.accpair;
+
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.util.Log;
+
+public class BootReceiver extends BroadcastReceiver {
+    private static final String TAG = "DbyAccPair";
+
+    @Override
+    public void onReceive(Context context, Intent intent) {
+        Log.i(TAG, "BootReceiver triggered: " + (intent != null ? intent.getAction() : "null"));
+        context.startService(new Intent(context, PencilService.class));
+    }
+}

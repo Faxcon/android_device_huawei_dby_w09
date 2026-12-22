@@ -1,0 +1,8 @@
+cc_binary {
+    name: "dby_acc_pair",
+    srcs: ["dby_acc_pair.cpp"],
+    shared_libs: [
+        "libbase",
+        "liblog",
+    ],
+}

@@ -1,0 +1,15 @@
+# Wireless accessory (M-Pencil / Keyboard) uevent pairing + HPP sync daemon
+type dby_acc_pair, domain, coredomain;
+type dby_acc_pair_exec, exec_type, system_file_type, file_type;
+init_daemon_domain(dby_acc_pair)
+
+allow dby_acc_pair self:netlink_kobject_uevent_socket create_socket_perms_no_ioctl;
+allow dby_acc_pair self:unix_stream_socket create_stream_socket_perms;
+allow dby_acc_pair shell_exec:file rx_file_perms;
+allow dby_acc_pair system_file:file rx_file_perms;
+allow dby_acc_pair system_app:unix_stream_socket { read write getattr };
+allow system_app dby_acc_pair:unix_stream_socket connectto;
+binder_use(dby_acc_pair)
+binder_call(dby_acc_pair, servicemanager)
+binder_call(dby_acc_pair, system_server)
+allow dby_acc_pair activity_service:service_manager find;

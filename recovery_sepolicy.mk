@@ -1,3 +1,9 @@
+#
+# Copyright (C) 2026 Faxcon
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
 # SELinux policy for the recovery ramdisk.
 #
 # Huawei's recovery_vendor ramdisk ends up on top of ours. It carries Huawei's

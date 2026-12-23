@@ -1,3 +1,9 @@
+#
+# Copyright (C) 2026 Faxcon
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
 """OTA packaging hooks for DBY-W09.
 
 - super also holds hw_product and cust, which this build does not produce. A stock full OTA starts

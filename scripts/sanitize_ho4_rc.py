@@ -1,4 +1,10 @@
 #!/usr/bin/env python3
+#
+# Copyright (C) 2026 Faxcon
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
 """Sanitize Huawei HarmonyOS 4.2 vendor/odm init .rc files for Android 12.1 host_init_verifier."""
 import pathlib
 import re

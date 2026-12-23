@@ -1,3 +1,9 @@
+/*
+ * Copyright (C) 2026 Faxcon
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 android_app {
     name: "DbyAccPair",
     srcs: ["src/**/*.java"],

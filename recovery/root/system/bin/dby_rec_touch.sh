@@ -1,4 +1,10 @@
 #!/system/bin/sh
+#
+# Copyright (C) 2026 Faxcon
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
 LOG=/tmp/dby_rec_touch.log
 echo "=== dby_rec_touch start $(date) ===" > "$LOG"
 ls -la /vendor /vendor/bin/aptouch_daemon /dev/thp /dev/input >> "$LOG" 2>&1

@@ -1,4 +1,10 @@
 #!/bin/bash
+#
+# Copyright (C) 2026 Faxcon
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
 # Apply required LineageOS 19.1 source patches for DBY-W09.
 # Usage: ./scripts/apply_patches.sh [LINEAGE_ROOT]
 

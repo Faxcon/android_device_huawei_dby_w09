@@ -1,3 +1,9 @@
+/*
+ * Copyright (C) 2026 Faxcon
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 #pragma once
 
 #include <aidl/vendor/lineage/health/BnChargingControl.h>

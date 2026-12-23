@@ -1,4 +1,10 @@
 #!/usr/bin/env python3
+#
+# Copyright (C) 2026 Faxcon
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
 """Pre-flash audit of a built vendor tree.
 
 1. Every rc service must have an exec label with an init domain transition (init refuses it otherwise).

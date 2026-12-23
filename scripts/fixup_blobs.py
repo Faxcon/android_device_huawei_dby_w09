@@ -1,4 +1,10 @@
 #!/usr/bin/env python3
+#
+# Copyright (C) 2026 Faxcon
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
 """Point HO4 blobs at library versions that no longer exist under their original names.
 
 libjsoncpp:      VNDK 32 dropped Json::Value::operator=(Value) and Value(long long); ship the VNDK 30 build.

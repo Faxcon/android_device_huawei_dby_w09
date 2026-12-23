@@ -1,3 +1,9 @@
+#
+# Copyright (C) 2026 Faxcon
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
 LOCAL_PATH := device/huawei/dby_w09
 
 # Shipping / VNDK API levels (stock first_api_level=29, vendor=30, system=31)

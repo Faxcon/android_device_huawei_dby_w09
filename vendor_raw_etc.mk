@@ -1,3 +1,9 @@
+#
+# Copyright (C) 2026 Faxcon
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
 # Non-standard Huawei XML-extension files installed verbatim (skip xmllint).
 ifneq ($(wildcard vendor/huawei/dby_w09/proprietary/vendor/etc/native_packages.xml),)
 include $(CLEAR_VARS)

@@ -1,5 +1,11 @@
 #!/vendor/bin/sh
 #
+# Copyright (C) 2026 Faxcon
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+#
 # Writes the LineageOS Recovery shipped in /vendor/etc/recovery to the recovery
 # partitions. Started by init when "Update recovery" is enabled in the Updater.
 #

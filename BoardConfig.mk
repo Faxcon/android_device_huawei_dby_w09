@@ -1,3 +1,9 @@
+#
+# Copyright (C) 2026 Faxcon
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
 DEVICE_PATH := device/huawei/dby_w09
 
 # Architecture
@@ -118,6 +124,5 @@ TARGET_HEALTH_CHARGING_CONTROL_CHARGING_PATH := /sys/class/power_supply/battery/
 TARGET_HEALTH_CHARGING_CONTROL_CHARGING_ENABLED := 1
 TARGET_HEALTH_CHARGING_CONTROL_CHARGING_DISABLED := 0
 
-# Initial bring-up: keep permissive only while debugging recovery/first boot if needed
-# (remove once sepolicy is complete)
+# The bootloader is unlocked and the stock vbmeta stays in place
 BOARD_AVB_ENABLE := false

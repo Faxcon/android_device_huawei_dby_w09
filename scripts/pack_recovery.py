@@ -1,4 +1,10 @@
 #!/usr/bin/env python3
+#
+# Copyright (C) 2026 Faxcon
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
 """Put the recovery images shipped for "Update recovery" into prebuilt/recovery.
 
 usage: pack_recovery.py <tested recovery kernel image>

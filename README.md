@@ -36,6 +36,11 @@
    ```bash
    source build/envsetup.sh
    breakfast dby_w09
+   # Before an incremental full build, force a new version number (all three steps are needed).
+   # Otherwise Android does not notice the new ROM and keeps its package cache.
+   touch device/huawei/dby_w09/device.mk
+   rm -rf out/target/product/dby_w09/obj/PACKAGING/system_build_prop_intermediates
+   find out/target/product/dby_w09 -name build.prop -not -path "*/obj/*" -delete
    mka bacon         # full OTA; needs prebuilt/boot.img (tested boot image, not in git)
    ```
 
@@ -45,7 +50,6 @@
 |---|---|---|
 | `0001-minui-dual-plane-atomic.patch` | `bootable/recovery` | Dual-plane atomic DRM flip (800×2560 × 2, below 460 MHz SDE clock limit) |
 | `0002-init-nfc-fscrypt-compat.patch` | `system/core` | Skip legacy plain `mkdir /data/*` paths for fscrypt compatibility |
-| `0003-sepolicy-perf-event-cap2.patch` | `system/sepolicy` | Add `perf_event` to `common cap2` for HO4 vendor sepolicy compatibility |
 | `0004-build-hybrid-vintf-warning.patch` | `frameworks/base` | Suppress hybrid VINTF mismatch dialog during Phase A bring-up |
 | `0005-bt-bta-hh-le-rewrite-ccc-on-reconnect.patch` | `system/bt` | Rewrite BLE HID CCC descriptors on cached reconnect (Huawei keyboard) |
 | `0006-display-use-backlight-minimum.patch` | `frameworks/base` | Honor `DisplayDeviceConfig.getBacklightMinimum()` in `DisplayPowerController` |
@@ -55,7 +59,7 @@
 
 Daily use with the full OTA, installed from TWRP v29. Known gaps:
 
-- The shipped `boot.img` still bypasses SELinux denials in the kernel; rules for enforcing are in progress (`sepolicy/vendor/huawei_enforcing.te`).
+- SELinux is enforcing: `prebuilt/boot.img` is built from the kernel branch `lineage-19.1-4.19.157`; device rules are in `sepolicy/vendor/huawei_enforcing.te`.
 - GPS sees satellites but has no assistance data source, and there is no network location provider.
 - Builds are signed with the public test keys. Use private keys before sharing builds.
 

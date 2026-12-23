@@ -54,6 +54,25 @@ for f, (off, old, new) in CODE.items():
             h.seek(off)
             h.write(new)
             print("patched code:", f)
+# Folders of HarmonyOS services. init wants every top-level folder in /data to have an encryption
+# policy and goes to recovery if it can not set one, so do not create what LineageOS does not use.
+FOLDERS = {
+    "init.huawei.wcnss.rc": ("/data/nfc", "/data/nfc/param"),
+    "init.huawei.nfc.rc": ("/data/nfc_socket",),
+    "init.huawei.os.rc": ("/data/update", "/data/share"),
+    "hw/init.qcom.rc": ("/data/core",),
+}
+for f, folders in FOLDERS.items():
+    path = os.path.join(prop, "vendor/etc/init", f)
+    lines = open(path, newline="").read().split("\n")
+    for folder in folders:
+        assert any(folder in line.split() for line in lines), (f, folder)
+    new = ["    #" + line.strip() if set(line.split()) & set(folders)
+           and not line.strip().startswith("#") else line for line in lines]
+    if new != lines:
+        with open(path, "w", newline="") as out:
+            out.write("\n".join(new))
+        print("patched: folders in", f)
 # Port and route from the odm policy, limited to the outputs that exist in the vendor one.
 policy = os.path.join(prop, "vendor/etc/audio_policy_configuration.xml")
 text = open(policy).read()

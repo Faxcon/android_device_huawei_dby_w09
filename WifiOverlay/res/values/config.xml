@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- QCA6390: 2.4 and 5 GHz, Wi-Fi 6 -->
+    <bool name="config_wifi5ghzSupport">true</bool>
+    <bool name="config_wifiSoftapIeee80211axSupported">true</bool>
+
+    <!-- Hotspot channels in the 5 GHz band that do not need radar detection -->
+    <string name="config_wifiSoftap5gChannelList">36-48,149-165</string>
+</resources>

@@ -1,0 +1,7 @@
+runtime_resource_overlay {
+    name: "DbyWifiOverlay",
+    certificate: "platform",
+    resource_dirs: ["res"],
+    soc_specific: true,
+    sdk_version: "current",
+}

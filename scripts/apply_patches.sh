@@ -23,8 +23,6 @@ apply_one() {
     git -C "${repo}" apply "${patch_path}"
 }
 
-apply_one "bootable/recovery" "0001-minui-dual-plane-atomic.patch"
-apply_one "system/core"       "0002-init-nfc-fscrypt-compat.patch"
-apply_one "frameworks/base"   "0004-build-hybrid-vintf-warning.patch"
+apply_one "system/core"       "0002-init-no-policy-for-data-nfc.patch"
 
 echo "Done."

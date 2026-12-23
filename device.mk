@@ -10,9 +10,6 @@ PRODUCT_USE_DYNAMIC_PARTITIONS := true
 # Device overlay (120Hz Smooth Display, auto-brightness)
 DEVICE_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay
 
-# The HO4 4.19.157 kernel lacks configs required by the matrices (e.g. CONFIG_DEBUG_LIST)
-PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
-
 # Tablet / Display
 PRODUCT_CHARACTERISTICS := tablet,nosdcard
 PRODUCT_AAPT_CONFIG := normal
@@ -34,6 +31,7 @@ PRODUCT_PACKAGES += \
     vendor.lineage.health-service.dby \
     dby_acc_pair \
     DbyAccPair \
+    DbyWifiOverlay \
     native_packages.xml \
     sched_config_cust.xml
 

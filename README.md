@@ -48,9 +48,7 @@
 
 | Patch | Target Repo | Purpose |
 |---|---|---|
-| `0001-minui-dual-plane-atomic.patch` | `bootable/recovery` | Dual-plane atomic DRM flip (800×2560 × 2, below 460 MHz SDE clock limit) |
-| `0002-init-nfc-fscrypt-compat.patch` | `system/core` | Skip legacy plain `mkdir /data/*` paths for fscrypt compatibility |
-| `0004-build-hybrid-vintf-warning.patch` | `frameworks/base` | Suppress hybrid VINTF mismatch dialog during Phase A bring-up |
+| `0002-init-no-policy-for-data-nfc.patch` | `system/core` | Accept a `/data/nfc` without an encryption policy, left over from earlier installs. Not needed after a factory reset |
 
 ## Status
 

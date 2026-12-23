@@ -1,0 +1,49 @@
+diff --git a/services/core/java/com/android/server/display/WifiDisplayController.java b/services/core/java/com/android/server/display/WifiDisplayController.java
+index 1b381af7..b5768c1a 100644
+--- a/services/core/java/com/android/server/display/WifiDisplayController.java
++++ b/services/core/java/com/android/server/display/WifiDisplayController.java
+@@ -28,6 +28,7 @@ import android.hardware.display.WifiDisplayStatus;
+ import android.media.RemoteDisplay;
+ import android.net.NetworkInfo;
+ import android.net.Uri;
++import android.net.wifi.WifiManager;
+ import android.net.wifi.WpsInfo;
+ import android.net.wifi.p2p.WifiP2pConfig;
+ import android.net.wifi.p2p.WifiP2pDevice;
+@@ -73,7 +74,8 @@ final class WifiDisplayController implements DumpUtils.Dump {
+ 
+     private static final int DEFAULT_CONTROL_PORT = 7236;
+     private static final int MAX_THROUGHPUT = 50;
+-    private static final int CONNECTION_TIMEOUT_SECONDS = 30;
++    // Includes the time to accept the connection on the TV.
++    private static final int CONNECTION_TIMEOUT_SECONDS = 60;
+     private static final int RTSP_TIMEOUT_SECONDS = 30;
+     private static final int RTSP_TIMEOUT_SECONDS_CERT_MODE = 120;
+ 
+@@ -421,6 +423,13 @@ final class WifiDisplayController implements DumpUtils.Dump {
+             }
+         });
+ 
++        // A sink that already runs a group on a 5 GHz channel is easily missed, because P2P scans
++        // dwell there only briefly. wpa_supplicant also reads peers from regular scan results.
++        final WifiManager wifiManager = mContext.getSystemService(WifiManager.class);
++        if (wifiManager != null) {
++            wifiManager.startScan();
++        }
++
+         // Retry discover peers periodically until stopped.
+         mHandler.postDelayed(mDiscoverPeers, DISCOVER_PEERS_INTERVAL_MILLIS);
+     }
+@@ -744,7 +753,11 @@ final class WifiDisplayController implements DumpUtils.Dump {
+             WpsInfo wps = new WpsInfo();
+             if (mWifiDisplayWpsConfig != WpsInfo.INVALID) {
+                 wps.setup = mWifiDisplayWpsConfig;
+-            } else if (mConnectingDevice.wpsPbcSupported()) {
++            } else if (mConnectingDevice.wpsPbcSupported()
++                    || !(mConnectingDevice.wpsDisplaySupported()
++                            || mConnectingDevice.wpsKeypadSupported())) {
++                // The methods are unknown if only a beacon of the peer was received. Push button
++                // is mandatory for Wi-Fi Display devices.
+                 wps.setup = WpsInfo.PBC;
+             } else if (mConnectingDevice.wpsDisplaySupported()) {
+                 // We do keypad if peer does display

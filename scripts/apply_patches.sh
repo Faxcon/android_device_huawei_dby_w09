@@ -29,5 +29,6 @@ apply_one "system/sepolicy"   "0003-sepolicy-perf-event-cap2.patch"
 apply_one "frameworks/base"   "0004-build-hybrid-vintf-warning.patch"
 apply_one "system/bt"         "0005-bt-bta-hh-le-rewrite-ccc-on-reconnect.patch"
 apply_one "frameworks/base"   "0006-display-use-backlight-minimum.patch"
+apply_one "frameworks/base"   "0007-wifi-display-find-and-pair-5ghz-sinks.patch"
 
 echo "Done."

@@ -83,3 +83,8 @@
 /data/vendor/log/airoha(/.*)?   u:object_r:airoha_data_file:s0
 /(vendor|system/vendor)/bin/libqmi_oem_main u:object_r:libqmi_oem_main_exec:s0
 /data/vendor/bluedroid(/.*)?    u:object_r:vendor_bluedroid_data_file:s0
+/dev/block/platform/soc/1d84000\.ufshc/by-name/nvme          u:object_r:nve_block_device:s0
+/dev/block/platform/soc/1d84000\.ufshc/by-name/log           u:object_r:hw_log_block_device:s0
+/dev/block/platform/soc/1d84000\.ufshc/by-name/bootfail_info u:object_r:bootfail_info_block_device:s0
+/(vendor|system/vendor)/bin/mmem u:object_r:ddr_inspect_exec:s0
+/(vendor|system/vendor)/bin/hw/vendor\.huawei\.hardware\.hwfactoryinterface@1\.1-service u:object_r:hal_hwfactoryinterface_default_exec:s0

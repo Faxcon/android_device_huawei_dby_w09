@@ -1,0 +1,2 @@
+# Miracast source: looks up the calling package
+allow mediaserver package_native_service:service_manager find;

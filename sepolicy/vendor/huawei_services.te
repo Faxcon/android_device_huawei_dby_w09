@@ -52,7 +52,7 @@ type signtool_qcom_hwservice, hwservice_manager_type, vendor_hwservice_type;
 type teecdaemon_hwservice, hwservice_manager_type, vendor_hwservice_type;
 type untrusted_app_visible_qcom_hwservice, hwservice_manager_type, vendor_hwservice_type;
 
-type aptouch_daemon_service, service_manager_type, vendor_service;
+type aptouch_daemon_service, vndservice_manager_type;
 type battery_soh_service, service_manager_type, vendor_service;
 
 vendor_restricted_prop(hal_gnss_unicore_prop)

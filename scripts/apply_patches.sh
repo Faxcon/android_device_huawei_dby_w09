@@ -29,6 +29,6 @@ apply_one() {
     git -C "${repo}" apply "${patch_path}"
 }
 
-apply_one "system/core"       "0002-init-no-policy-for-data-nfc.patch"
+# None at the moment. Example: apply_one "system/core" "0001-name.patch"
 
 echo "Done."

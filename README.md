@@ -79,14 +79,7 @@ Put this in `.repo/local_manifests/dby_w09.xml`:
    | `libcamera_metadata_v30_ho4.so` | Stock `system/lib64/libcamera_metadata.so`, needed by the camera HAL |
    | `recovery/` | Optional, images for "Update recovery", made by `scripts/pack_recovery.py` |
 
-3. Shared code. One patch is left, and only for tablets that have a `/data/nfc` without an encryption policy
-   from an earlier installation. After a factory reset you do not need it:
-
-   ```bash
-   ./device/huawei/dby_w09/scripts/apply_patches.sh
-   ```
-
-4. Build:
+3. Build:
 
    ```bash
    source build/envsetup.sh

@@ -1,0 +1,4 @@
+# Files that vendor_raw_etc.mk installs. They end in .xml but hold something else, and PRODUCT_COPY_FILES
+# would run xmllint on them. extract-files.sh copies them, setup-makefiles.sh does not write rules for them.
+vendor/etc/native_packages.xml
+vendor/etc/xml/sched_config_cust.xml

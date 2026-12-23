@@ -13,6 +13,7 @@ libwifi-hal:     HO4 wifi@1.3-service (serves IWifi and starts the built-in driv
                  /proc/wifi_built_in) needs the Huawei build; the name clashes with the AOSP module.
 camera.postproc: asks for 4 HIDL threads after the provider started 6; VNDK 32 aborts on shrinking.
 audio policy:    HO4 loads odm/etc/audio, AOSP loads vendor/etc, whose copy has no HDMI (DisplayPort) output.
+hdr_engine.xml:  a misspelled closing tag and an encoding that xmllint does not know break the build.
 Old and new names have equal length, so the dynamic string table can be edited in place.
 Safe to run repeatedly.
 usage: fixup_blobs.py <ANDROID_ROOT> <proprietary dir>
@@ -60,6 +61,13 @@ for f, (off, old, new) in CODE.items():
             h.seek(off)
             h.write(new)
             print("patched code:", f)
+hdr = os.path.join(prop, "odm/etc/display/effect/algorithm/hdr_engine.xml")
+data = open(hdr, "rb").read()
+new = data.replace(b'encoding="gb2312"', b'encoding="utf-8"').replace(b"</subverison>", b"</subversion>")
+assert b'encoding="utf-8"' in new and b"</subversion>" in new, hdr
+if new != data:
+    open(hdr, "wb").write(new)
+    print("patched: hdr_engine.xml")
 # Folders of HarmonyOS services. init wants every top-level folder in /data to have an encryption
 # policy and goes to recovery if it can not set one, so do not create what LineageOS does not use.
 FOLDERS = {

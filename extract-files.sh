@@ -65,6 +65,7 @@ function blob_fixup() {
 setup_vendor "${DEVICE}" "${VENDOR}" "${ANDROID_ROOT}" false "${CLEAN_VENDOR}"
 
 extract "${MY_DIR}/proprietary-files.txt" "${SRC}" "${KANG}" --section "${SECTION}"
+extract "${MY_DIR}/proprietary-files-raw.txt" "${SRC}" "${KANG}" --section "${SECTION}"
 
 python3 "${MY_DIR}/scripts/sanitize_ho4_rc.py" "${ANDROID_ROOT}/vendor/${VENDOR}/${DEVICE}/proprietary"
 

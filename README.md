@@ -38,7 +38,7 @@ In daily use on one tablet, with SELinux enforcing.
 |:---|:---|:---|
 | `device/huawei/dby_w09` | `Faxcon/android_device_huawei_dby_w09` | `lineage-19.1` |
 | `kernel/huawei/dby_w09` | [`Faxcon/dby-w09-4.0`](https://github.com/Faxcon/dby-w09-4.0) | `lineage-19.1-4.19.157` |
-| `vendor/huawei/dby_w09` | not published, make it with `extract-files.sh` | |
+| `vendor/huawei/dby_w09` | not published, make it with `extract-from-ota.sh` | |
 
 Put this in `.repo/local_manifests/dby_w09.xml`:
 
@@ -54,12 +54,18 @@ Put this in `.repo/local_manifests/dby_w09.xml`:
 
 ## Building
 
-1. Proprietary files. Use a dump of your own tablet's stock firmware, a directory with `vendor/` and `odm/`:
+1. Proprietary files. They come from Huawei's full OTA package `update_full_base.zip` of HarmonyOS 4.2.0.208
+   (C00E100) for `DBY-W09`, 4,788,537,569 bytes. Other versions do not work, the script checks the SHA-256
+   `65c6039f24f9ba9c040e1ba9cf050e1720bf37f9ab293de7b16e7d004bc02213`. It needs `erofs-utils` (1.9 is tested),
+   14 GB of free space and about 8 minutes, and it does not touch the tablet:
 
    ```bash
-   cd device/huawei/dby_w09
-   ./extract-files.sh /path/to/dump
+   ./device/huawei/dby_w09/extract-from-ota.sh /path/to/update_full_base.zip
    ```
+
+   This replaces `vendor/huawei/dby_w09/proprietary` and adds `prebuilt/libcamera_metadata_v30_ho4.so`.
+   With a dump of your own tablet, a directory with `vendor/` and `odm/`, use
+   `extract-files.sh /path/to/dump` instead.
 
 2. Files in `prebuilt/`. They are not in this repository because they contain the kernel or parts of the
    stock firmware:

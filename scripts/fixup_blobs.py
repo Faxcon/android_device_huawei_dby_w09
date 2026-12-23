@@ -6,6 +6,7 @@ libprotobuf-cpp: the unsuffixed stock HO4 build clashes with an AOSP module (whi
 libwifi-hal:     HO4 wifi@1.3-service (serves IWifi and starts the built-in driver through
                  /proc/wifi_built_in) needs the Huawei build; the name clashes with the AOSP module.
 camera.postproc: asks for 4 HIDL threads after the provider started 6; VNDK 32 aborts on shrinking.
+audio policy:    HO4 loads odm/etc/audio, AOSP loads vendor/etc, whose copy has no HDMI (DisplayPort) output.
 Old and new names have equal length, so the dynamic string table can be edited in place.
 Safe to run repeatedly.
 usage: fixup_blobs.py <ANDROID_ROOT> <proprietary dir>
@@ -51,3 +52,24 @@ for f, (off, old, new) in CODE.items():
             h.seek(off)
             h.write(new)
             print("patched code:", f)
+# Port and route from the odm policy, limited to the outputs that exist in the vendor one.
+policy = os.path.join(prop, "vendor/etc/audio_policy_configuration.xml")
+text = open(policy).read()
+if 'tagName="HDMI"' not in text:
+    for anchor, add in (
+        ('''                <devicePort tagName="USB Device Out"''',
+         '''                <devicePort tagName="HDMI" type="AUDIO_DEVICE_OUT_AUX_DIGITAL" role="sink">
+                    <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
+                             samplingRates="8000,11025,16000,22050,32000,44100,48000,64000,88200,96000,128000,176400,192000" channelMasks="dynamic"/>
+                </devicePort>
+'''),
+        ('''                <route type="mix" sink="USB Device Out"''',
+         '''                <route type="mix" sink="HDMI"
+                       sources="primary output,deep_buffer,compressed_offload,voip_rx"/>
+'''),
+    ):
+        assert text.count(anchor) == 1, anchor
+        text = text.replace(anchor, add + anchor)
+    with open(policy, "w") as out:
+        out.write(text)
+    print("patched: audio policy HDMI output")

@@ -1,0 +1,14 @@
+# Installed as zz_*.rc so it is parsed after the files it overrides.
+
+# base_vendor.mk adds configstore, but HO4 has no such HAL and does not declare it in VINTF, so it
+# aborts and restarts every 5 seconds. SurfaceFlinger uses its ro.surface_flinger.* properties.
+service vendor.configstore-hal /vendor/bin/true
+    override
+    disabled
+    oneshot
+
+# Huawei storage telemetry: runs every 10 minutes and has nowhere to report to on LineageOS.
+service storage_info /vendor/bin/true
+    override
+    disabled
+    oneshot

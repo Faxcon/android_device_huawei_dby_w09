@@ -54,4 +54,26 @@
         <item>240</item>
         <item>255</item>
     </integer-array>
+
+    <!-- The motor does not spin up in the AOSP default 10-30 ms. Stock timings
+         (odm/etc/vibrator/vibrator_effect_config.xml): click and tick 42 ms, long press 60 ms. -->
+    <integer-array name="config_virtualKeyVibePattern">
+        <item>0</item>
+        <item>42</item>
+    </integer-array>
+    <integer-array name="config_longPressVibePattern">
+        <item>0</item>
+        <item>60</item>
+    </integer-array>
+    <integer-array name="config_clockTickVibePattern">
+        <item>0</item>
+        <item>42</item>
+    </integer-array>
+    <integer-array name="config_calendarDateVibePattern">
+        <item>0</item>
+        <item>42</item>
+    </integer-array>
+
+    <!-- Double tap to wake: DbyAccPair passes the setting to the THP touch driver -->
+    <bool name="config_supportDoubleTapWake">true</bool>
 </resources>

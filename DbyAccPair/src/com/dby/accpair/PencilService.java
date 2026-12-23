@@ -17,12 +17,15 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.database.ContentObserver;
 import android.net.LocalSocket;
 import android.net.LocalSocketAddress;
 import android.os.Handler;
 import android.os.HandlerThread;
 import android.os.IBinder;
 import android.os.SystemClock;
+import android.os.UserHandle;
+import android.provider.Settings;
 import android.util.Log;
 
 import java.io.BufferedReader;
@@ -156,6 +159,10 @@ public class PencilService extends Service {
         filter.addAction(BluetoothHidHost.ACTION_CONNECTION_STATE_CHANGED);
         registerReceiver(mBtReceiver, filter);
 
+        getContentResolver().registerContentObserver(
+                Settings.Secure.getUriFor(Settings.Secure.DOUBLE_TAP_TO_WAKE), false,
+                mTapToWakeObserver, UserHandle.USER_ALL);
+
         Thread ipcThread = new Thread(this::ipcLoop, "DbyAccPairIpc");
         ipcThread.setDaemon(true);
         ipcThread.start();
@@ -179,6 +186,7 @@ public class PencilService extends Service {
         try {
             unregisterReceiver(mBtReceiver);
         } catch (Throwable ignored) {}
+        getContentResolver().unregisterContentObserver(mTapToWakeObserver);
         disconnectGatt("service destroy");
         mPopup.hide();
         if (mThread != null) {
@@ -195,6 +203,7 @@ public class PencilService extends Service {
                 Log.i(TAG, "Connected to daemon socket " + SOCKET_NAME);
                 mSocketOut = sock.getOutputStream();
 
+                sendTapToWake();
                 synchronized (mLock) {
                     if (mHppReady) {
                         sendDaemonCmd("STYLUS 2");
@@ -217,6 +226,20 @@ public class PencilService extends Service {
                 try { Thread.sleep(2000); } catch (InterruptedException ignored) {}
             }
         }
+    }
+
+    private final ContentObserver mTapToWakeObserver = new ContentObserver(null) {
+        @Override
+        public void onChange(boolean selfChange) {
+            sendTapToWake();
+        }
+    };
+
+    /** The power HAL is a stock blob without tap to wake, so the daemon sets the touch driver. */
+    private void sendTapToWake() {
+        boolean on = Settings.Secure.getIntForUser(getContentResolver(),
+                Settings.Secure.DOUBLE_TAP_TO_WAKE, 0, UserHandle.USER_CURRENT) != 0;
+        sendDaemonCmd("DT2W " + (on ? 1 : 0));
     }
 
     private void sendDaemonCmd(String cmd) {

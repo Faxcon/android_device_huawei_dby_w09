@@ -1,8 +1,9 @@
 # AOSP v2 fstab for Huawei MatePad 11 (DBY-W09) — LineageOS 19.1
+# system, vendor and odm are built as ext4 (BoardConfig.mk); hw_product and cust are the stock EROFS images.
 # <src>                                         <mnt_point>            <type>  <mnt_flags and options>                                                                                                   <fs_mgr_flags>
-system                                          /system                erofs   ro                                                                                                                        wait,logical,first_stage_mount
-vendor                                          /vendor                erofs   ro                                                                                                                        wait,logical,first_stage_mount
-odm                                             /odm                   erofs   ro                                                                                                                        wait,logical,first_stage_mount
+system                                          /system                ext4    ro                                                                                                                        wait,logical,first_stage_mount
+vendor                                          /vendor                ext4    ro                                                                                                                        wait,logical,first_stage_mount
+odm                                             /odm                   ext4    ro                                                                                                                        wait,logical,first_stage_mount
 hw_product                                      /hw_product            erofs   ro                                                                                                                        wait,logical,first_stage_mount
 cust                                            /cust                  erofs   ro                                                                                                                        wait,logical,first_stage_mount
 /dev/block/bootdevice/by-name/metadata          /metadata              ext4    noatime,nosuid,nodev,discard                                                                                              wait,check,formattable,first_stage_mount

@@ -11,12 +11,13 @@ P, RE = sys.argv[1:3]
 VNDK = P + "/system/apex/com.android.vndk.current"
 LL = set(open(glob.glob(VNDK + "/etc/llndk.libraries.*.txt")[0]).read().split())
 LL |= {"ld-android.so", "libdl_android.so"}
-# Not startable on stock HO4 either
-LABEL_OK = {"/vendor/bin/poweropt-service"}
+# poweropt-service: not startable on stock HO4 either. true: services disabled by our zz_*.rc overrides.
+LABEL_OK = {"/vendor/bin/poweropt-service", "/vendor/bin/true"}
 
 def labels():
     svc = {}
-    for f in glob.glob(P + "/vendor/etc/init/**/*.rc", recursive=True) + glob.glob(P + "/odm/etc/init/**/*.rc", recursive=True):
+    # init parses each directory in name order, so a later override wins
+    for f in sorted(glob.glob(P + "/vendor/etc/init/**/*.rc", recursive=True)) + sorted(glob.glob(P + "/odm/etc/init/**/*.rc", recursive=True)):
         cur = None
         for l in open(f, errors="replace"):
             t = l.split()

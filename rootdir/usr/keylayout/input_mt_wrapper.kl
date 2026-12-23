@@ -1,0 +1,6 @@
+# Huawei THP touchscreen. The driver reports a double tap on the sleeping screen as F1.
+key 59    WAKEUP
+key 113   VOLUME_MUTE
+key 114   VOLUME_DOWN
+key 115   VOLUME_UP
+key 116   POWER

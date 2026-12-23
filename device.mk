@@ -25,6 +25,8 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/rootdir/etc/dby_w09.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/dby_w09.rc \
     $(LOCAL_PATH)/rootdir/etc/dby_camera_provider.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/dby_camera_provider.rc \
     $(LOCAL_PATH)/rootdir/etc/dby_no_recovery_update.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/zz_dby_no_recovery_update.rc \
+    $(LOCAL_PATH)/rootdir/etc/dby_disabled_services.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/zz_dby_disabled_services.rc \
+    $(LOCAL_PATH)/rootdir/usr/keylayout/input_mt_wrapper.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/input_mt_wrapper.kl \
     $(LOCAL_PATH)/DbyAccPair/privapp-permissions-dby-accpair.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/privapp-permissions-dby-accpair.xml
 
 PRODUCT_PACKAGES += \

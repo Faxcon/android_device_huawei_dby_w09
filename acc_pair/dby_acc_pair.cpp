@@ -24,6 +24,7 @@
 static constexpr const char* kSocketName = "dby_acc_pair";
 static constexpr const char* kThpDev = "/dev/input_mt_wrapper";
 static constexpr const char* kStylusWakeupSysfs = "/sys/touchscreen/stylus_wakeup_ctrl";
+static constexpr const char* kEasyWakeupSysfs = "/sys/touchscreen/easy_wakeup_gesture";
 
 struct tp_callback_event {
     int event_class;
@@ -117,6 +118,21 @@ static void setStylusStatus(unsigned int val) {
         }
         close(sfd);
     }
+}
+
+// Bit 0 of the gesture mask is double tap; 0 lets the panel power off in suspend.
+static void setDoubleTapToWake(bool enable) {
+    int fd = open(kEasyWakeupSysfs, O_WRONLY | O_CLOEXEC);
+    if (fd < 0) {
+        PLOG(ERROR) << "open(" << kEasyWakeupSysfs << ") failed";
+        return;
+    }
+    if (write(fd, enable ? "1\n" : "0\n", 2) < 0) {
+        PLOG(ERROR) << "write(" << kEasyWakeupSysfs << ") failed";
+    } else {
+        LOG(INFO) << "Double tap to wake " << (enable ? "on" : "off");
+    }
+    close(fd);
 }
 
 static void ueventThread() {
@@ -319,6 +335,8 @@ static void handleClient(int cfd) {
             if (line.rfind("STYLUS ", 0) == 0) {
                 unsigned int val = static_cast<unsigned int>(strtoul(line.c_str() + 7, nullptr, 0));
                 setStylusStatus(val);
+            } else if (line.rfind("DT2W ", 0) == 0) {
+                setDoubleTapToWake(line.substr(5) == "1");
             }
         }
     }

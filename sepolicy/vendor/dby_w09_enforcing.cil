@@ -1,7 +1,7 @@
 ;; DBY-W09 LineageOS 19.1 Enforcing additions (appended to HO4 vendor_sepolicy.cil)
 ;; Verified with host secilc (exit=0) against API 32 plat_sepolicy + system_ext_sepolicy.
 
-;; dby_acc_pair -> /dev/input_mt_wrapper (imw_device) & /sys/touchscreen/stylus_wakeup_ctrl
+;; dby_acc_pair -> /dev/input_mt_wrapper (imw_device) & /sys/touchscreen/{stylus_wakeup_ctrl,easy_wakeup_gesture}
 (allow dby_acc_pair imw_device (chr_file (ioctl open read write)))
 (allow dby_acc_pair sysfs_touchscreen (dir (search)))
 (allow dby_acc_pair sysfs_touchscreen (file (open write)))

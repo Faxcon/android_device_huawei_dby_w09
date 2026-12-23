@@ -5,16 +5,17 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-"""Write the super image inside a Huawei full OTA (update_full_base.zip) to a raw image.
+"""Unpack super.img (raw), BOOT.img and DTBO.img from a Huawei full OTA (update_full_base.zip).
 
 UPDATE.APP is a list of records: header (its length differs per record), data, padding to 4 bytes.
 The size field has 32 bits, so super comes as several sparse images. Each of them describes the whole
 partition and leaves the parts of the others out: write them over each other, not one after the other.
-usage: unpack_ota.py <update_full_base.zip> <super.img>
+usage: unpack_ota.py <update_full_base.zip> <output dir>
 """
-import struct, sys, zipfile
+import os, struct, sys, zipfile
 MAGIC = b"\x55\xaa\x5a\xa5"
 BUF = 4 << 20
+WANTED = ("BOOT", "DTBO")
 
 
 class Limited:
@@ -73,8 +74,8 @@ def write_sparse(src, out):
 
 def main():
     ota, target = sys.argv[1:3]
-    supers = set()
-    with zipfile.ZipFile(ota) as z, z.open("UPDATE.APP") as app, open(target, "wb") as out:
+    supers, found = set(), set()
+    with zipfile.ZipFile(ota) as z, z.open("UPDATE.APP") as app, open(os.path.join(target, "super.img"), "wb") as out:
         rest = Limited(app, z.getinfo("UPDATE.APP").file_size)
         rest.read(92)
         while rest.left >= 98:
@@ -94,6 +95,11 @@ def main():
                     pass
                 supers.add(full)
                 print(f"  -> {written} of {full} bytes", flush=True)
+            elif name in WANTED:
+                with open(os.path.join(target, name + ".img"), "wb") as image:
+                    for data in rest.pieces(size):
+                        image.write(data)
+                found.add(name)
             else:
                 for _ in rest.pieces(size):
                     pass
@@ -105,6 +111,8 @@ def main():
         if len(supers) != 1:
             sys.exit(f"Error: expected SUPER images of one size, found {sorted(supers)}")
         out.truncate(supers.pop())
+    if found != set(WANTED):
+        sys.exit(f"Error: only found {sorted(found)}")
 
 
 main()

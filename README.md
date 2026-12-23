@@ -55,28 +55,39 @@ Put this in `.repo/local_manifests/dby_w09.xml`:
 ## Building
 
 1. Proprietary files. They come from Huawei's full OTA package `update_full_base.zip` of HarmonyOS 4.2.0.208
-   (C00E100) for `DBY-W09`, 4,788,537,569 bytes. Other versions do not work, the script checks the SHA-256
-   `65c6039f24f9ba9c040e1ba9cf050e1720bf37f9ab293de7b16e7d004bc02213`. It needs `erofs-utils` (1.9 is tested),
-   14 GB of free space and about 8 minutes, and it does not touch the tablet:
+   (C00E100) for `DBY-W09`. The script gets the package from Huawei's server (4.8 GB):
+
+   ```bash
+   ./device/huawei/dby_w09/extract-from-ota.sh --download
+   ```
+
+   If you have the package already, or the server does not offer it any more:
 
    ```bash
    ./device/huawei/dby_w09/extract-from-ota.sh /path/to/update_full_base.zip
    ```
 
-   This replaces `vendor/huawei/dby_w09/proprietary` and adds `prebuilt/libcamera_metadata_v30_ho4.so`.
-   With a dump of your own tablet, a directory with `vendor/` and `odm/`, use
-   `extract-files.sh /path/to/dump` instead.
+   Other versions do not work, the script checks the SHA-256
+   `65c6039f24f9ba9c040e1ba9cf050e1720bf37f9ab293de7b16e7d004bc02213`. It needs `curl`, `erofs-utils` (1.9 is
+   tested) and 14 GB of free space, 19 GB with the download. It takes about 8 minutes after the download and
+   does not touch the tablet. It replaces `vendor/huawei/dby_w09/proprietary`.
 
 2. Files in `prebuilt/`. They are not in this repository because they contain the kernel or parts of the
-   stock firmware:
+   stock firmware. `extract-from-ota.sh` makes these:
+
+   | File | Content |
+   |:---|:---|
+   | `dtb.dtb` | Stock DTB with a `ramoops@b0500000` node |
+   | `recovery_dtbo` | Stock `dtbo` image |
+   | `boot_ramdisk.gz` | Ramdisk of the stock `boot` image, for `boot.img` below |
+   | `libcamera_metadata_v30_ho4.so` | Stock `system/lib64/libcamera_metadata.so`, needed by the camera HAL |
+
+   These you still have to make yourself:
 
    | File | Content |
    |:---|:---|
    | `Image.gz` | Kernel from the branch above, `vendor/dby_w09_defconfig` |
-   | `boot.img` | Header version 2 image with that kernel, the stock ramdisk and the DTB. It goes into the OTA as it is |
-   | `dtb.img`, `dtb.dtb` | Stock DTB with a `ramoops@b0500000` node |
-   | `recovery_dtbo` | From the stock `recovery` partition |
-   | `libcamera_metadata_v30_ho4.so` | Stock `system/lib64/libcamera_metadata.so`, needed by the camera HAL |
+   | `boot.img` | Header version 2 image with `Image.gz`, `boot_ramdisk.gz` and `dtb.dtb`. It goes into the OTA as it is |
    | `recovery/` | Optional, images for "Update recovery", made by `scripts/pack_recovery.py` |
 
 3. Build:

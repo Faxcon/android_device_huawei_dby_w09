@@ -8,22 +8,55 @@
 
 - super also holds hw_product and cust, which this build does not produce. A stock full OTA starts
   with remove_all_groups and would delete them, so only resize system, vendor and odm.
-- Ship the tested boot image (kernel + stock ramdisk). The boot.img assembled by the build system
-  has a different kernel and an AOSP ramdisk.
+- The boot image needs the stock ramdisk, but the build system puts an AOSP one into it. Ship
+  prebuilt/boot.img if there is one, else pack the kernel of this build with the stock ramdisk.
 - addon.d scripts use here-documents, for which sh writes to /data/local by default. TWRP cannot
   decrypt /data, so point it to /tmp.
 """
 import os
+import re
 
 import common
 
 # This file runs from its copy in target_files META/; the build runs from the top of the tree.
-BOOT_IMAGE = "device/huawei/dby_w09/prebuilt/boot.img"
+PREBUILT = "device/huawei/dby_w09/prebuilt/"
+BOOT_IMAGE = PREBUILT + "boot.img"
+BOOT_RAMDISK = PREBUILT + "boot_ramdisk.gz"
+BOOT_SIZE = 96 << 20
+
+
+def make_boot_image(info):
+    """Pack kernel, dtb and command line of this build with the stock ramdisk."""
+    parts = {}
+    for name in ("kernel", "dtb", "cmdline"):
+        parts[name] = common.MakeTempFile(prefix="boot-", suffix="-" + name)
+        with open(parts[name], "wb") as out:
+            out.write(info.input_zip.read("BOOT/" + name))
+    with open(parts["cmdline"]) as f:
+        # The build system adds its own variant to the one of the stock command line
+        cmdline = re.sub(r"( buildvariant=user) buildvariant=\S+$", r"\1", f.read().strip())
+    image = common.MakeTempFile(prefix="boot-", suffix=".img")
+    common.RunAndCheckOutput([
+        "mkbootimg", "--header_version", "2", "--kernel", parts["kernel"], "--ramdisk", BOOT_RAMDISK,
+        "--dtb", parts["dtb"], "--cmdline", cmdline, "--pagesize", "4096", "--base", "0",
+        "--kernel_offset", "0x8000", "--ramdisk_offset", "0x2000000", "--second_offset", "0",
+        "--tags_offset", "0x100", "--dtb_offset", "0x1f00000", "--os_version", "12.1.0",
+        "--os_patch_level", "2022-09", "--output", image])
+    if os.path.getsize(image) > BOOT_SIZE:
+        raise common.ExternalError("DBY-W09: boot.img is too big")
+    return image
 
 
 def FullOTA_Assertions(info):
-    if not os.path.isfile(BOOT_IMAGE):
-        raise common.ExternalError("DBY-W09: %s is missing (run from the source root)" % BOOT_IMAGE)
+    # A kernel in prebuilt/ is the tested one and belongs to the tested boot image. Never mix them.
+    if os.path.isfile(PREBUILT + "Image.gz") != os.path.isfile(BOOT_IMAGE):
+        raise common.ExternalError("DBY-W09: prebuilt/ needs both Image.gz and boot.img, or none of them")
+    if os.path.isfile(BOOT_IMAGE):
+        boot_image = BOOT_IMAGE
+    elif os.path.isfile(BOOT_RAMDISK):
+        boot_image = make_boot_image(info)
+    else:
+        raise common.ExternalError("DBY-W09: %s is missing, run extract-from-ota.sh" % BOOT_RAMDISK)
     init = common.DynamicPartitionsDifference.__init__
     get_image = common.GetBootableImage
 
@@ -31,9 +64,9 @@ def FullOTA_Assertions(info):
         kwargs["build_without_vendor"] = True
         init(self, *args, **kwargs)
 
-    def tested_boot_image(name, *args, **kwargs):
+    def our_boot_image(name, *args, **kwargs):
         if name == "boot.img":
-            return common.File.FromLocalFile(name, BOOT_IMAGE)
+            return common.File.FromLocalFile(name, boot_image)
         return get_image(name, *args, **kwargs)
 
     script_type = type(info.script)
@@ -52,7 +85,7 @@ def FullOTA_Assertions(info):
 
     script_type.RunBackup = run_backup_in_tmp
     common.DynamicPartitionsDifference.__init__ = resize_only_init
-    common.GetBootableImage = tested_boot_image
+    common.GetBootableImage = our_boot_image
 
 
 def IncrementalOTA_Assertions(info):

@@ -83,13 +83,14 @@ Put this in `.repo/local_manifests/dby_w09.xml`:
    | `boot_ramdisk.gz` | Ramdisk of the stock `boot` image, for `boot.img` below |
    | `libcamera_metadata_v30_ho4.so` | Stock `system/lib64/libcamera_metadata.so`, needed by the camera HAL |
 
-   These you still have to make yourself:
+   `recovery/` is optional: images for "Update recovery", made by `scripts/pack_recovery.py`.
 
-   | File | Content |
-   |:---|:---|
-   | `Image.gz` | Kernel from the branch above, `vendor/dby_w09_defconfig`. The tested one was built with clang 21.1.8, the clang 12.0.7 of the LineageOS tree has not been tried |
-   | `boot.img` | Header version 2 image with `Image.gz`, `boot_ramdisk.gz` and `dtb.dtb`. It goes into the OTA as it is |
-   | `recovery/` | Optional, images for "Update recovery", made by `scripts/pack_recovery.py` |
+   The kernel is built from source with the clang of the LineageOS tree, and `releasetools.py` packs it with the
+   stock ramdisk into the `boot.img` of the OTA. To ship a kernel that you have already tested, put both its
+   `Image.gz` and the complete `boot.img` into `prebuilt/`. Then the kernel is not built.
+
+   The kernel built this way (clang 12.0.7) has not been tried on the tablet yet. The one in daily use comes from the
+   same source, built with clang 21.1.8.
 
 3. Build:
 

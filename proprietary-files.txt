@@ -9,6 +9,7 @@
 #     (tracked in device/huawei/dby_w09/vintf/ via DEVICE_MANIFEST_FILE / ODM_MANIFEST_FILES)
 #   - 329 source-built AOSP/QCOM-CAF modules excluded (audio/camera/display/wifi/etc., see git history)
 #   - vendor/etc/selinux/* (managed separately during Enforcing sepolicy integration)
+#   - vendor/lib/modules/* (they do not load into a kernel that was not built by Huawei; ours brings its own)
 #   - Symlinks (toybox_vendor, rfs/*, Adreno EGL, wlanmdsp, WCNSS_qcom_cfg.ini, vendor/odm)
 #     are recreated in build rules / extract-files post-steps.
 #
@@ -1362,21 +1363,6 @@ vendor/etc/init/vppservice.rc
 vendor/etc/init/wfdvndservice.rc
 
 # Vendor - Legacy Kernel Modules (unused on custom 4.19 kernel)
-vendor/lib/modules/gspca_main.ko
-vendor/lib/modules/lcd.ko
-vendor/lib/modules/llcc_perfmon.ko
-vendor/lib/modules/modules.alias
-vendor/lib/modules/modules.dep
-vendor/lib/modules/modules.load
-vendor/lib/modules/modules.softdep
-vendor/lib/modules/mpq-adapter.ko
-vendor/lib/modules/mpq-dmx-hw-plugin.ko
-vendor/lib/modules/msm_11ad_proxy.ko
-vendor/lib/modules/rdbg.ko
-vendor/lib/modules/rmnet_perf.ko
-vendor/lib/modules/rmnet_shs.ko
-vendor/lib/modules/wigig_sensing.ko
-vendor/lib/modules/wil6210.ko
 
 # Vendor - Libraries (32-bit)
 vendor/lib/KmInstallKeyboxVerify.so

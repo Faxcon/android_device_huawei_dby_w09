@@ -27,7 +27,7 @@ TARGET_BOARD_PLATFORM := kona
 TARGET_BOARD_SUFFIX := _64
 TARGET_OTA_ASSERT_DEVICE := dby_w09,HWDBY,DBY-W09
 
-# Bootloader & Kernel (Header v2, prebuilt clean no_fbcon 4.19.157 + ramoops DTB)
+# Bootloader & Kernel (Header v2, stock DTB + ramoops)
 TARGET_NO_BOOTLOADER := true
 TARGET_BOOTLOADER_BOARD_NAME := kona
 BOARD_BOOTIMG_HEADER_VERSION := 2
@@ -41,11 +41,14 @@ BOARD_KERNEL_PAGESIZE := 4096
 # Clean cmdline matching stock (no tty0/fbcon, no loglevel=7 — prevents console_sem deadlock w/ aptouch_daemon)
 BOARD_KERNEL_CMDLINE := earlycon=msm_geni_serial,0xa90000 androidboot.hardware=qcom androidboot.console=ttyMSM0 androidboot.memcg=1 lpm_levels.sleep_disabled=1 video=vfb:640x400,bpp=32,memsize=3072000 msm_rtb.filter=0x237 service_locator.enable=1 androidboot.usbcontroller=a600000.dwc3 swiotlb=2048 loop.max_part=7 cgroup.memory=nokmem,nosocket reboot=panic_warm unmovable_isolate1=2:256M,3:312M,4:348M buildvariant=user
 
-# Kernel (source tree linked for generated_kernel_includes; remove TARGET_FORCE_PREBUILT_KERNEL for inline build)
+# Kernel: built from source, unless there is a tested one in prebuilt/ (then releasetools.py also wants its boot.img)
 TARGET_KERNEL_SOURCE := kernel/huawei/dby_w09
-TARGET_KERNEL_CONFIG := merge_kona_defconfig
+TARGET_KERNEL_CONFIG := vendor/dby_w09_defconfig
+BOARD_KERNEL_IMAGE_NAME := Image.gz
+ifneq ($(wildcard $(DEVICE_PATH)/prebuilt/Image.gz),)
 TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/prebuilt/Image.gz
 TARGET_FORCE_PREBUILT_KERNEL := true
+endif
 BOARD_PREBUILT_DTBIMAGE_DIR := $(DEVICE_PATH)/prebuilt
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
 BOARD_INCLUDE_RECOVERY_DTBO := true

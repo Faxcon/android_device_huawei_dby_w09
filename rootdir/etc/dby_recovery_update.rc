@@ -1,0 +1,9 @@
+# "Update recovery" in the Updater. Huawei splits recovery into recovery + recovery_ramdisk, but the
+# script the build generates (/vendor/bin/install-recovery.sh) knows a single recovery partition.
+# Run ours instead. vendor_flash_recovery.rc starts the service when persist.vendor.recovery_update
+# is true. Parsed after that file (installed as zz_*.rc).
+service vendor_flash_recovery /vendor/bin/dby_update_recovery.sh
+    class main
+    override
+    disabled
+    oneshot

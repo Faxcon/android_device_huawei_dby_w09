@@ -1,7 +1,0 @@
-# Huawei splits recovery into recovery + recovery_ramdisk; the AOSP updater would write a combined
-# image to "recovery". Neutralise it even if "Update recovery" is enabled in Settings.
-# Parsed after /vendor/etc/init/vendor_flash_recovery.rc (installed as zz_*.rc).
-service vendor_flash_recovery /vendor/bin/true
-    override
-    disabled
-    oneshot

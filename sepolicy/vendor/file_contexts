@@ -81,6 +81,8 @@
 /dev/oinv(/.*)?             u:object_r:oeminfo_file:s0
 /dev/socket/oeminfo_nvm     u:object_r:oeminfo_nvm_socket:s0
 /dev/block/platform/soc/1d84000\.ufshc/by-name/oeminfo u:object_r:oeminfo_nvm_device:s0
+/dev/block/platform/soc/1d84000\.ufshc/by-name/recovery_ramdisk u:object_r:recovery_block_device:s0
+/(vendor|system/vendor)/bin/dby_update_recovery\.sh u:object_r:vendor_install_recovery_exec:s0
 /data/vendor/airoha(/.*)?       u:object_r:airoha_data_file:s0
 /data/vendor/log/airoha(/.*)?   u:object_r:airoha_data_file:s0
 /(vendor|system/vendor)/bin/libqmi_oem_main u:object_r:libqmi_oem_main_exec:s0

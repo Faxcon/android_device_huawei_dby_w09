@@ -4,3 +4,4 @@ prebuilt/
 *.dtb
 recovery_dtbo
 recovery/root/adb_keys
+recovery/adb_keys

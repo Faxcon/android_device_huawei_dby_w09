@@ -21,7 +21,7 @@ TARGET_SCREEN_WIDTH := 1600
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/rootdir/etc/dby_w09.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/dby_w09.rc \
     $(LOCAL_PATH)/rootdir/etc/dby_camera_provider.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/dby_camera_provider.rc \
-    $(LOCAL_PATH)/rootdir/etc/dby_no_recovery_update.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/zz_dby_no_recovery_update.rc \
+    $(LOCAL_PATH)/rootdir/etc/dby_recovery_update.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/zz_dby_recovery_update.rc \
     $(LOCAL_PATH)/rootdir/etc/dby_disabled_services.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/zz_dby_disabled_services.rc \
     $(LOCAL_PATH)/rootdir/etc/displayconfig/display_port_129.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/display_port_129.xml \
     $(LOCAL_PATH)/rootdir/usr/keylayout/input_mt_wrapper.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/input_mt_wrapper.kl \
@@ -44,15 +44,27 @@ PRODUCT_PACKAGES += \
     android.hardware.fastboot@1.0-impl-mock \
     fastbootd
 
-# Recovery fstab, init rc, touch helper, and optional local adb_keys
+# Recovery fstab, init rc and touch helper
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/recovery.fstab:$(TARGET_COPY_OUT_RECOVERY)/root/system/etc/recovery.fstab \
     $(LOCAL_PATH)/recovery/root/init.recovery.qcom.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.qcom.rc \
     $(LOCAL_PATH)/recovery/root/system/bin/dby_rec_touch.sh:$(TARGET_COPY_OUT_RECOVERY)/root/system/bin/dby_rec_touch.sh
 
-ifneq ($(wildcard $(LOCAL_PATH)/recovery/root/adb_keys),)
+# Development only: a personal key must not end up in a recovery that is given to others. Keep it
+# out of recovery/root, the build copies that directory as a whole.
+ifeq ($(DBY_RECOVERY_ADB_KEYS),true)
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/recovery/root/adb_keys:$(TARGET_COPY_OUT_RECOVERY)/root/adb_keys
+    $(LOCAL_PATH)/recovery/adb_keys:$(TARGET_COPY_OUT_RECOVERY)/root/adb_keys
+endif
+
+# "Update recovery" in the Updater: images made by scripts/pack_recovery.py
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/rootdir/bin/dby_update_recovery.sh:$(TARGET_COPY_OUT_VENDOR)/bin/dby_update_recovery.sh
+
+ifneq ($(wildcard $(LOCAL_PATH)/prebuilt/recovery/sha256sums),)
+PRODUCT_COPY_FILES += \
+    $(foreach f,recovery.img recovery_ramdisk.img sha256sums, \
+        $(LOCAL_PATH)/prebuilt/recovery/$(f):$(TARGET_COPY_OUT_VENDOR)/etc/recovery/$(f))
 endif
 
 # System properties (must use PRODUCT_SYSTEM_PROPERTIES so they land in system/build.prop

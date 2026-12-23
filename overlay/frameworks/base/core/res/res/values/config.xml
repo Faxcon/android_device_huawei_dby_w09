@@ -79,4 +79,9 @@
 
     <!-- Double tap to wake: DbyAccPair passes the setting to the THP touch driver -->
     <bool name="config_supportDoubleTapWake">true</bool>
+
+    <!-- Wi-Fi only: without these com.android.phone waits for a modem and hangs on every boot -->
+    <bool name="config_voice_capable">false</bool>
+    <bool name="config_sms_capable">false</bool>
+    <bool name="config_mobile_data_capable">false</bool>
 </resources>

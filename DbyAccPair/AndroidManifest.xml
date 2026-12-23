@@ -9,6 +9,9 @@
     <uses-permission android:name="android.permission.BLUETOOTH_PRIVILEGED" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
+    <!-- Sent by PencilKeyHandler from system_server -->
+    <protected-broadcast android:name="com.huawei.stylus.action.BUTTON_DOUBLE_PRESSED" />
+
     <application
         android:name=".AccPairApp"
         android:label="DBY Accessory Pairing"

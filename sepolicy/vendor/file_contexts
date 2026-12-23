@@ -76,6 +76,8 @@
 /dev/motionhub              u:object_r:sensors_device:s0
 /dev/dsm                    u:object_r:dsm_device:s0
 /dev/hwlog_exception        u:object_r:hwlog_exception_device:s0
+/dev/hwlog_(dubai|jank|tag)  u:object_r:hwlog_exception_device:s0
+/dev/nve0                   u:object_r:nve_device:s0
 /dev/oinv(/.*)?             u:object_r:oeminfo_file:s0
 /dev/socket/oeminfo_nvm     u:object_r:oeminfo_nvm_socket:s0
 /dev/block/platform/soc/1d84000\.ufshc/by-name/oeminfo u:object_r:oeminfo_nvm_device:s0

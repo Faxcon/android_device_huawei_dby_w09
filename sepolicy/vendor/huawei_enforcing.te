@@ -14,6 +14,7 @@ type hw_log_block_device, dev_type;
 type hwlog_exception_device, dev_type;
 type libqmi_oem_main_exec, exec_type, vendor_file_type, file_type;
 type nve_block_device, dev_type;
+type nve_device, dev_type;
 type oeminfo_file, file_type;
 type oeminfo_nvm_socket, file_type;
 type proc_bootdevice, fs_type, proc_type;
@@ -53,6 +54,7 @@ allow dby_acc_pair sysfs_touchscreen:file rw_file_perms;
 # oeminfo: device information kept in its own partition and cached in /dev/oinv
 allow oeminfo_nvm block_device:dir search;
 allow oeminfo_nvm oeminfo_nvm_device:blk_file rw_file_perms;
+allowxperm oeminfo_nvm oeminfo_nvm_device:blk_file ioctl { 0x1260 BLKGETSIZE64 BLKSSZGET };
 type_transition oeminfo_nvm device:dir oeminfo_file "oinv";
 type_transition oeminfo_nvm socket_device:sock_file oeminfo_nvm_socket;
 allow oeminfo_nvm { device socket_device }:dir { write add_name };
@@ -147,6 +149,8 @@ allow hwemerffu_service vendor_data_file:dir rw_dir_perms;
 allow hwemerffu_service vendor_data_file:file create_file_perms;
 
 allow hwsched self:global_capability_class_set sys_nice;
+# /proc/self/rtg: related thread groups of the scheduler
+allowxperm hwsched self:file ioctl 0xab21;
 allow fsck hw_log_block_device:blk_file rw_file_perms;
 
 # The NV driver reads its partition from a kernel thread
@@ -201,3 +205,29 @@ allow hal_camera_default sysfs_huawei_sensor:file r_file_perms;
 allow hal_camera_default vendor_sysfs_battery_supply:dir search;
 allow hal_camera_default vendor_sysfs_battery_supply:file r_file_perms;
 allow hal_camera_default vendor_xdsp_device:chr_file ioctl;
+
+# First-stage links of these partitions are relabelled when ueventd starts
+allow init { bootfail_info_block_device cache_block_device }:lnk_file relabelto;
+
+# init.huawei.os.rc waits for this node; a denial would cost the wait timeout
+allow vendor_init nve_device:chr_file { getattr setattr };
+
+# Stock scripts prepare HarmonyOS folders and nodes that LineageOS does not use
+dontaudit vendor_init { system_data_file wifi_data_file }:dir { getattr ioctl open read search setattr };
+dontaudit vendor_init block_device:lnk_file setattr;
+dontaudit vendor_init userdata_block_device:blk_file setattr;
+
+# Huawei black box: copies the previous kernel log to /data/log/bbox
+dontaudit kernel block_device:blk_file rw_file_perms;
+dontaudit kernel system_data_file:dir rw_dir_perms;
+dontaudit kernel system_data_file:file { create_file_perms };
+dontaudit kernel self:global_capability_class_set fsetid;
+
+dontaudit { fsck toolbox vdc } self:global_capability_class_set kill;
+
+get_prop(hal_wifi_supplicant_default, vendor_wifichiptype_prop)
+# Optional tuning values; vendor may not read core properties and the HAL has defaults
+dontaudit hal_audio_default { config_prop system_prop }:file r_file_perms;
+
+# Unlabelled properties; none of the values these look for exist on LineageOS
+dontaudit { bms fusd hal_audio_default hal_displayengine_default hal_wifi_default hal_wifi_supplicant_default hisecd oeminfo_nvm vendor_qti_init_shell } default_prop:file r_file_perms;

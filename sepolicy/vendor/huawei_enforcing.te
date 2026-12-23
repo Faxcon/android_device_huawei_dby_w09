@@ -238,3 +238,11 @@ dontaudit hal_audio_default { config_prop system_prop }:file r_file_perms;
 
 # Unlabelled properties; none of the values these look for exist on LineageOS
 dontaudit { bms fusd hal_audio_default hal_displayengine_default hal_wifi_default hal_wifi_supplicant_default hisecd oeminfo_nvm vendor_qti_init_shell } default_prop:file r_file_perms;
+
+# Recovery: Huawei's recovery_vendor ramdisk starts these two. Files there are
+# labelled rootfs. oeminfo_nvm is critical, so init reboots to the bootloader if
+# it cannot start.
+recovery_only(`
+  domain_trans(init, rootfs, oeminfo_nvm)
+  domain_trans(init, rootfs, bms)
+')

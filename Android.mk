@@ -75,4 +75,6 @@ ALL_DEFAULT_INSTALLED_MODULES += $(DBY_VENDOR_MOUNT_POINTS)
 
 include $(LOCAL_PATH)/vendor_raw_etc.mk
 endif
+
+include $(LOCAL_PATH)/recovery_sepolicy.mk
 endif

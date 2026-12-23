@@ -104,6 +104,7 @@ ODM_MANIFEST_FILES += $(DEVICE_PATH)/vintf/odm_manifest.xml
 # SELinux policies (private system_ext + clean source-compiled vendor policy)
 include device/qcom/sepolicy_vndr/SEPolicy.mk
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private
+SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/public
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 
 # Allow Hexagon/QDSP6 and closed-source HO4 ELF blobs in PRODUCT_COPY_FILES during bring-up

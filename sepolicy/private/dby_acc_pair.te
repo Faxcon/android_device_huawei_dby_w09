@@ -1,5 +1,5 @@
 # Wireless accessory (M-Pencil / Keyboard) uevent pairing + HPP sync daemon
-type dby_acc_pair, domain, coredomain;
+typeattribute dby_acc_pair coredomain;
 type dby_acc_pair_exec, exec_type, system_file_type, file_type;
 init_daemon_domain(dby_acc_pair)
 
@@ -8,5 +8,4 @@ allow dby_acc_pair self:unix_stream_socket create_stream_socket_perms;
 allow dby_acc_pair system_app:unix_stream_socket { read write getattr };
 allow system_app dby_acc_pair:unix_stream_socket connectto;
 
-# Note: vendor-type rules (imw_device, sysfs_touchscreen) are defined in
-# sepolicy/vendor/dby_w09_enforcing.cil and appended to vendor_sepolicy.cil.
+# Rules for vendor types are in sepolicy/vendor/huawei_enforcing.te

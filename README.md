@@ -36,7 +36,7 @@
    ```bash
    source build/envsetup.sh
    breakfast dby_w09
-   mka systemimage   # or mka bacon for full OTA (Phase B)
+   mka bacon         # full OTA; needs prebuilt/boot.img (tested boot image, not in git)
    ```
 
 ## Included Patches (`patches/`)
@@ -49,3 +49,13 @@
 | `0004-build-hybrid-vintf-warning.patch` | `frameworks/base` | Suppress hybrid VINTF mismatch dialog during Phase A bring-up |
 | `0005-bt-bta-hh-le-rewrite-ccc-on-reconnect.patch` | `system/bt` | Rewrite BLE HID CCC descriptors on cached reconnect (Huawei keyboard) |
 | `0006-display-use-backlight-minimum.patch` | `frameworks/base` | Honor `DisplayDeviceConfig.getBacklightMinimum()` in `DisplayPowerController` |
+
+## Status
+
+Daily use with the full OTA, installed from TWRP v29. Known gaps:
+
+- The shipped `boot.img` still bypasses SELinux denials in the kernel; rules for enforcing are in progress (`sepolicy/vendor/huawei_enforcing.te`).
+- GPS sees satellites but has no assistance data source, and there is no network location provider.
+- Builds are signed with the public test keys. Use private keys before sharing builds.
+
+Do not run a stock full OTA generator: `releasetools.py` keeps the stock `hw_product` and `cust` partitions in `super`.

@@ -74,6 +74,9 @@
         <item>42</item>
     </integer-array>
 
+    <!-- Miracast source (libstagefright_wfd over Wi-Fi Direct) -->
+    <bool name="config_enableWifiDisplay">true</bool>
+
     <!-- Double tap to wake: DbyAccPair passes the setting to the THP touch driver -->
     <bool name="config_supportDoubleTapWake">true</bool>
 </resources>

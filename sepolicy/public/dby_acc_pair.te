@@ -1,0 +1,2 @@
+# Public so that the vendor policy can grant access to the touch nodes
+type dby_acc_pair, domain;

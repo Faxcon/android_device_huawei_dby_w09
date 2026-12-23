@@ -1,0 +1,155 @@
+# Permissions the closed-source HO4 services need once the kernel enforces policy.
+# Derived from denials on the running tablet and checked against stock HO4 vendor_sepolicy.cil.
+
+type airoha_data_file, file_type, data_file_type;
+type boxID_device, dev_type;
+type ddr_sanecheck_device, dev_type;
+type dsm_device, dev_type;
+type gps_device, dev_type;
+type gps_tty_device, dev_type;
+type hwlog_exception_device, dev_type;
+type libqmi_oem_main_exec, exec_type, vendor_file_type, file_type;
+type oeminfo_file, file_type;
+type oeminfo_nvm_socket, file_type;
+type proc_bootdevice, fs_type, proc_type;
+type proc_hisecd, fs_type, proc_type;
+type proc_wifi_built_in, fs_type, proc_type;
+type proc_wlan_feature, fs_type, proc_type;
+type sysfs_app_info, fs_type, sysfs_type;
+type sysfs_huawei_audio_info, fs_type, sysfs_type;
+type sysfs_huawei_camera_info, fs_type, sysfs_type;
+type sysfs_huawei_sensor, fs_type, sysfs_type;
+
+# GPS (Airoha AG3335)
+allow airoha_anld gps_device:chr_file rw_file_perms;
+allow airoha_anld gps_tty_device:chr_file rw_file_perms;
+allow airoha_anld airoha_data_file:dir create_dir_perms;
+allow airoha_anld airoha_data_file:file create_file_perms;
+allow airoha_anld vendor_log_file:dir search;
+allow airoha_gnss_hal airoha_anld:unix_stream_socket connectto;
+allow airoha_gnss_hal airoha_data_file:dir rw_dir_perms;
+allow airoha_gnss_hal airoha_data_file:file create_file_perms;
+
+# Touch
+vndbinder_use(aptouch_daemon)
+allow aptouch_daemon proc_cmdline:file r_file_perms;
+allow aptouch_daemon { dsm_device hwlog_exception_device }:chr_file rw_file_perms;
+allow aptouch_daemon self:global_capability_class_set sys_nice;
+allow hal_tp_default sysfs_touchscreen:dir search;
+allow hal_tp_default sysfs_touchscreen:file rw_file_perms;
+
+# Pen / keyboard pairing and double tap to wake
+allow dby_acc_pair imw_device:chr_file rw_file_perms;
+allow dby_acc_pair sysfs_touchscreen:dir search;
+allow dby_acc_pair sysfs_touchscreen:file rw_file_perms;
+
+# oeminfo: device information kept in its own partition and cached in /dev/oinv
+allow oeminfo_nvm block_device:dir search;
+allow oeminfo_nvm oeminfo_nvm_device:blk_file rw_file_perms;
+allow oeminfo_nvm oeminfo_file:dir create_dir_perms;
+allow oeminfo_nvm oeminfo_file:file create_file_perms;
+allow oeminfo_nvm self:global_capability_class_set { chown fowner fsetid };
+define(`oeminfo_client', `
+  allow $1 oeminfo_nvm_socket:sock_file write;
+  allow $1 oeminfo_nvm:unix_stream_socket connectto;
+  allow $1 oeminfo_file:dir rw_dir_perms;
+  allow $1 oeminfo_file:file create_file_perms;
+')
+oeminfo_client(hal_audio_default)
+oeminfo_client(hisecd)
+oeminfo_client(mac_addr_normalization)
+oeminfo_client(powerct)
+
+# Audio
+allow hal_audio_default { boxID_device smartpa_device dsm_device }:chr_file rw_file_perms;
+allow hal_audio_default sysfs_huawei_audio_info:dir r_dir_perms;
+allow hal_audio_default sysfs_huawei_audio_info:file r_file_perms;
+allow hal_audio_default vendor_log_file:dir search;
+
+# Battery, charging, power
+allow bms self:netlink_kobject_uevent_socket create_socket_perms_no_ioctl;
+allow hal_lineage_health_default vendor_sysfs_battery_supply:dir r_dir_perms;
+allow hal_lineage_health_default vendor_sysfs_battery_supply:file rw_file_perms;
+allow powerct self:netlink_generic_socket create_socket_perms_no_ioctl;
+allow powerct sysfs_power:dir r_dir_perms;
+allow powerct sysfs_power:file rw_file_perms;
+allow vendor_hal_perf_default vendor_sysfs_battery_supply:dir r_dir_perms;
+allow vendor_hal_perf_default vendor_sysfs_battery_supply:file r_file_perms;
+
+# Display engine
+allow hal_displayengine_default graphics_device:dir search;
+allow hal_displayengine_default graphics_device:chr_file rw_file_perms;
+allow hal_displayengine_default vendor_hal_display_color_default:binder call;
+binder_call(hal_graphics_composer_default, hal_displayengine_default)
+
+# Sensors
+allow hal_sensors_default sensors_device:chr_file rw_file_perms;
+allow hal_sensors_default sysfs_huawei_sensor:dir r_dir_perms;
+allow hal_sensors_default sysfs_huawei_sensor:file rw_file_perms;
+allow vendor_sensors sysfs_huawei_sensor:dir r_dir_perms;
+allow vendor_sensors sysfs_huawei_sensor:file r_file_perms;
+allow vendor_sensors sysfs_touchscreen:dir search;
+allow vendor_sensors sysfs_touchscreen:file r_file_perms;
+
+# Vibrator
+allow hal_vibrator_default sysfs_vibrator:dir r_dir_perms;
+allow hal_vibrator_default sysfs_vibrator:file rw_file_perms;
+
+# Wi-Fi: the built-in qcacld driver is started through /proc
+allow hal_wifi_default proc_wifi_built_in:dir search;
+allow hal_wifi_default proc_wifi_built_in:file rw_file_perms;
+allow wlan_detect proc_wlan_feature:dir search;
+allow wlan_detect proc_wlan_feature:file r_file_perms;
+
+# Health and security monitors
+allow ddr_inspect ddr_sanecheck_device:chr_file rw_file_perms;
+allow ddr_inspect self:global_capability_class_set ipc_lock;
+allow hisecd self:netlink_kobject_uevent_socket create_socket_perms_no_ioctl;
+allow hisecd kmsg_device:chr_file w_file_perms;
+allow hisecd proc_hisecd:file rw_file_perms;
+allow hisecd sysfs_dm:dir r_dir_perms;
+allow hisecd sysfs_dm:file r_file_perms;
+
+# Started by init with an explicit seclabel
+allow init blkcginit:process { transition siginh rlimitinh };
+dontaudit init blkcginit:process noatsecure;
+allow blkcginit vendor_shell_exec:file { entrypoint rx_file_perms };
+allow blkcginit vendor_toolbox_exec:file rx_file_perms;
+allow blkcginit sysfs:file r_file_perms;
+dontaudit blkcginit self:global_capability_class_set dac_override;
+
+init_daemon_domain(libqmi_oem_main)
+allow libqmi_oem_main self:qipcrtr_socket create_socket_perms_no_ioctl;
+
+# Bluetooth / Wi-Fi MAC address set-up
+type vendor_bluedroid_data_file, file_type, data_file_type;
+allow mac_addr_normalization self:global_capability_class_set { chown fowner };
+allow mac_addr_normalization proc_wifi_built_in:dir search;
+allow mac_addr_normalization proc_wifi_built_in:file rw_file_perms;
+allow mac_addr_normalization proc_bootdevice:dir search;
+allow mac_addr_normalization proc_bootdevice:file r_file_perms;
+allow mac_addr_normalization vendor_bluedroid_data_file:dir rw_dir_perms;
+allow mac_addr_normalization vendor_bluedroid_data_file:file create_file_perms;
+allow hal_bluetooth_default vendor_bluedroid_data_file:dir search;
+allow hal_bluetooth_default vendor_bluedroid_data_file:file r_file_perms;
+
+allow hal_audio_default vendor_sysfs_battery_supply:dir search;
+allow hal_audio_default vendor_sysfs_battery_supply:file r_file_perms;
+allow hal_camera_default sysfs_huawei_camera_info:dir r_dir_perms;
+allow hal_camera_default sysfs_huawei_camera_info:file r_file_perms;
+allow hal_sensors_default sysfs_app_info:dir search;
+allow hal_sensors_default sysfs_app_info:file rw_file_perms;
+
+# Writes MAC addresses, thermal and battery nodes' ownership at boot
+allow vendor_qti_init_shell { proc_bootdevice vendor_sysfs_battery_supply }:file setattr;
+
+allow hal_wifi_supplicant_default default_supplicant_hwservice:hwservice_manager find;
+get_prop(hal_wifi_supplicant_default, vendor_system_prop)
+set_prop(vendor_init, vendor_bms_prop)
+
+# Not needed: write tests on the log directory, NFC (absent on this tablet)
+dontaudit hal_sensors_default vendor_log_file:dir write;
+dontaudit vendor_init nfc_data_file:dir { getattr search };
+
+# The camera HAL walks every property area and does not need them
+dontaudit hal_camera_default property_type:file r_file_perms;

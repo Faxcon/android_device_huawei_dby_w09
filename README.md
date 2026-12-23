@@ -30,6 +30,7 @@ In daily use on one tablet, with SELinux enforcing.
 | "Update recovery" in the Updater app | yes |
 | Miracast | partly, some sessions drop after a few seconds |
 | GPS | finds satellites; no assistance data and no network location |
+| Night Light | enabled in the source, not tested on the tablet yet |
 | HDMI output, off-mode charging screen, DSU | not tested with the current build |
 
 ## Related repositories
@@ -86,7 +87,7 @@ Put this in `.repo/local_manifests/dby_w09.xml`:
 
    | File | Content |
    |:---|:---|
-   | `Image.gz` | Kernel from the branch above, `vendor/dby_w09_defconfig` |
+   | `Image.gz` | Kernel from the branch above, `vendor/dby_w09_defconfig`. The tested one was built with clang 21.1.8, the clang 12.0.7 of the LineageOS tree has not been tried |
    | `boot.img` | Header version 2 image with `Image.gz`, `boot_ramdisk.gz` and `dtb.dtb`. It goes into the OTA as it is |
    | `recovery/` | Optional, images for "Update recovery", made by `scripts/pack_recovery.py` |
 

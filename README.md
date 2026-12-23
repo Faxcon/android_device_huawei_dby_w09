@@ -51,9 +51,6 @@
 | `0001-minui-dual-plane-atomic.patch` | `bootable/recovery` | Dual-plane atomic DRM flip (800×2560 × 2, below 460 MHz SDE clock limit) |
 | `0002-init-nfc-fscrypt-compat.patch` | `system/core` | Skip legacy plain `mkdir /data/*` paths for fscrypt compatibility |
 | `0004-build-hybrid-vintf-warning.patch` | `frameworks/base` | Suppress hybrid VINTF mismatch dialog during Phase A bring-up |
-| `0005-bt-bta-hh-le-rewrite-ccc-on-reconnect.patch` | `system/bt` | Rewrite BLE HID CCC descriptors on cached reconnect (Huawei keyboard) |
-| `0006-display-use-backlight-minimum.patch` | `frameworks/base` | Honor `DisplayDeviceConfig.getBacklightMinimum()` in `DisplayPowerController` |
-| `0007-wifi-display-find-and-pair-5ghz-sinks.patch` | `frameworks/base` | Miracast: find sinks that run a 5 GHz group, use push button if their WPS methods are unknown |
 
 ## Status
 

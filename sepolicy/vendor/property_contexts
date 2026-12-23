@@ -46,3 +46,4 @@ odm.thp. u:object_r:vendor_aptouch_daemon_prop:s0
 persist.vendor.thp. u:object_r:vendor_aptouch_daemon_prop:s0
 persist.odm.uniperf.system_mode u:object_r:vendor_hal_uniperf_prop:s0
 odm.conn.pmfenable u:object_r:vendor_conn_pmfenable_prop:s0
+vendor.hwwifi. u:object_r:vendor_huawei_wifi_prop:s0

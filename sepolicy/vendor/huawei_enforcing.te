@@ -226,6 +226,13 @@ dontaudit kernel self:global_capability_class_set fsetid;
 dontaudit { fsck toolbox vdc } self:global_capability_class_set kill;
 
 get_prop(hal_wifi_supplicant_default, vendor_wifichiptype_prop)
+
+# Switches of the Huawei Wi-Fi HAL, set in vendor/build.prop
+vendor_internal_prop(vendor_huawei_wifi_prop)
+set_prop(vendor_init, vendor_huawei_wifi_prop)
+get_prop(hal_wifi_default, vendor_huawei_wifi_prop)
+# Read when the hotspot starts
+get_prop(hal_wifi_default, vendor_wifichiptype_prop)
 # Optional tuning values; vendor may not read core properties and the HAL has defaults
 dontaudit hal_audio_default { config_prop system_prop }:file r_file_perms;
 

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Built-in panel. Its lowest usable backlight is 0.0023 (9 of 3932); below that the screen is
+     black. The first point must not be above config_screenBrightnessSettingMinimumFloat (0.0023),
+     which cuts the curve there and maps brightness 0 to it. The luminance values are estimates. -->
+<displayConfiguration>
+    <screenBrightnessMap>
+        <point>
+            <value>0.0</value>
+            <nits>0.0</nits>
+        </point>
+        <point>
+            <value>1.0</value>
+            <nits>500.0</nits>
+        </point>
+    </screenBrightnessMap>
+</displayConfiguration>

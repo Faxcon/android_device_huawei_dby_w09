@@ -17,6 +17,8 @@ RENAMES = {
     b"libprotobuf-cpp-lite.so\0": b"libprotobuf-ho4-lite.so\0",
     b"libprotobuf-cpp-full.so\0": b"libprotobuf-ho4-full.so\0",
     b"libwifi-hal.so\0": b"libwifi-ho4.so\0",
+    # Vendor properties need a vendor prefix to get an SELinux label
+    b"hw_mc.wifi.support_sapcoexist\0": b"vendor.hwwifi.sap_sta_coexist\0",
 }
 assert all(len(a) == len(b) for a, b in RENAMES.items())
 # configureRpcThreadpool(4, true) -> (6, true): mov w0,#4 / mov w1,#1

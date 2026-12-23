@@ -125,6 +125,8 @@ public class PencilService extends Service {
     private int mBatteryPct = -1;
     private boolean mCharging = false;
     private BatteryPopup mPopup;
+    private KeyboardHelper mKeyboard;
+    private MiracastHelper mMiracast;
     private long mPopupUntil = 0;
 
     private TpEvent mLastTpParam;
@@ -159,6 +161,11 @@ public class PencilService extends Service {
         filter.addAction(BluetoothHidHost.ACTION_CONNECTION_STATE_CHANGED);
         registerReceiver(mBtReceiver, filter);
 
+        mKeyboard = new KeyboardHelper(this, mHandler);
+        mKeyboard.start();
+        mMiracast = new MiracastHelper(this, mHandler);
+        mMiracast.start();
+
         getContentResolver().registerContentObserver(
                 Settings.Secure.getUriFor(Settings.Secure.DOUBLE_TAP_TO_WAKE), false,
                 mTapToWakeObserver, UserHandle.USER_ALL);
@@ -188,6 +195,8 @@ public class PencilService extends Service {
         } catch (Throwable ignored) {}
         getContentResolver().unregisterContentObserver(mTapToWakeObserver);
         disconnectGatt("service destroy");
+        mKeyboard.stop();
+        mMiracast.stop();
         mPopup.hide();
         if (mThread != null) {
             mThread.quitSafely();

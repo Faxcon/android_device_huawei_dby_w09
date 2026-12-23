@@ -127,6 +127,7 @@ public class PencilService extends Service {
     private BatteryPopup mPopup;
     private KeyboardHelper mKeyboard;
     private MiracastHelper mMiracast;
+    private WifiCountryHelper mWifiCountry;
     private long mPopupUntil = 0;
 
     private TpEvent mLastTpParam;
@@ -165,6 +166,8 @@ public class PencilService extends Service {
         mKeyboard.start();
         mMiracast = new MiracastHelper(this, mHandler);
         mMiracast.start();
+        mWifiCountry = new WifiCountryHelper(this, mHandler);
+        mWifiCountry.start();
 
         getContentResolver().registerContentObserver(
                 Settings.Secure.getUriFor(Settings.Secure.DOUBLE_TAP_TO_WAKE), false,
@@ -197,6 +200,7 @@ public class PencilService extends Service {
         disconnectGatt("service destroy");
         mKeyboard.stop();
         mMiracast.stop();
+        mWifiCountry.stop();
         mPopup.hide();
         if (mThread != null) {
             mThread.quitSafely();

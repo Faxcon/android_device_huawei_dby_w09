@@ -45,6 +45,11 @@ ifneq ($(wildcard $(LOCAL_PATH)/prebuilt/libcamera_metadata_v30_ho4.so),)
 PRODUCT_PACKAGES += libcamera_metadata_v30_ho4
 endif
 
+# Histen for the speakers (effect and service in histen/)
+PRODUCT_PACKAGES += \
+    dby_histen \
+    libdbyhisten
+
 # Recovery / Fastbootd
 PRODUCT_PACKAGES += \
     android.hardware.fastboot@1.0-impl-mock \

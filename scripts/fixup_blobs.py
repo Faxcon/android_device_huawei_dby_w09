@@ -14,12 +14,14 @@ libwifi-hal:     HO4 wifi@1.3-service (serves IWifi and starts the built-in driv
 camera.postproc: asks for 4 HIDL threads after the provider started 6; VNDK 32 aborts on shrinking.
 audio policy:    HO4 loads odm/etc/audio, AOSP loads vendor/etc, whose copy has no HDMI (DisplayPort) output.
 hdr_engine.xml:  a misspelled closing tag and an encoding that xmllint does not know break the build.
+libhistenmobile: names libaudioclient, which vendor code can not load and which it does not use.
+audio effects:   add the Histen effect of histen/.
 display service: Huawei emptied SetColorTransform and RestoreColorTransform, so Night Light has no effect.
 Old and new names have equal length, so the dynamic string table can be edited in place.
 Safe to run repeatedly.
 usage: fixup_blobs.py <ANDROID_ROOT> <proprietary dir>
 """
-import glob, hashlib, os, sys
+import glob, hashlib, os, struct, sys
 RENAMES = {
     b"libjsoncpp.so\0": b"libjsonv30.so\0",
     b"libprotobuf-cpp-lite.so\0": b"libprotobuf-ho4-lite.so\0",
@@ -137,3 +139,36 @@ if 'tagName="HDMI"' not in text:
     with open(policy, "w") as out:
         out.write(text)
     print("patched: audio policy HDMI output")
+# DT_NEEDED entry of libaudioclient.so -> liblog.so, which is needed anyway
+bridge = os.path.join(prop, "vendor/lib64/libhistenmobile7_0.so")
+data = open(bridge, "rb").read()
+shoff, = struct.unpack_from("<Q", data, 40)
+shentsize, shnum = struct.unpack_from("<HH", data, 58)
+sections = [struct.unpack_from("<IIQQQQIIQQ", data, shoff + i * shentsize) for i in range(shnum)]
+dynamic, = [s for s in sections if s[1] == 6]
+strings = sections[dynamic[6]]
+needed = {}
+for at in range(dynamic[4], dynamic[4] + dynamic[5], 16):
+    tag, value = struct.unpack_from("<QQ", data, at)
+    if tag == 1:
+        start = strings[4] + value
+        needed[data[start:data.index(b"\0", start)]] = (at, value)
+if b"libaudioclient.so" in needed:
+    new = bytearray(data)
+    struct.pack_into("<QQ", new, needed[b"libaudioclient.so"][0], 1, needed[b"liblog.so"][1])
+    open(bridge, "wb").write(new)
+    print("patched: libhistenmobile7_0.so")
+effects = os.path.join(prop, "vendor/etc/audio_effects.xml")
+text = open(effects).read()
+if "libdbyhisten.so" not in text:
+    for anchor, add in (
+        ("    </libraries>", '''        <library name="dby_histen" path="libdbyhisten.so"/>
+'''),
+        ("    </effects>", '''        <effect name="dby_histen" library="dby_histen" uuid="2b9d6e52-7c84-4d0e-8f3a-51c0d7e4b902"/>
+'''),
+    ):
+        assert text.count(anchor) == 1, anchor
+        text = text.replace(anchor, add + anchor)
+    with open(effects, "w") as out:
+        out.write(text)
+    print("patched: audio effects")

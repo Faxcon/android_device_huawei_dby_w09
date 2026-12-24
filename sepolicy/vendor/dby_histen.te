@@ -1,0 +1,7 @@
+# Histen for the speakers, see histen/
+type dby_histen, domain;
+type dby_histen_exec, exec_type, vendor_file_type, file_type;
+type dby_histen_socket, file_type;
+
+init_daemon_domain(dby_histen)
+unix_socket_connect(hal_audio_default, dby_histen, dby_histen)

@@ -82,6 +82,13 @@ if [ ! -f "${METADATA_LIB}" ]; then
     cp "${WORK}/metadata.so" "${METADATA_LIB}"
 fi
 
+# Two files of the stock system partition, see the end of proprietary-files.txt
+mkdir -p "${WORK}/dump/system/lib64"
+for lib in libhistenmobile7_0.so libimedia_histen_7_0_armv8.so; do
+    dump.erofs --cat --path="/system/lib64/${lib}" "${WORK}/system.img" > "${WORK}/dump/system/lib64/${lib}"
+    [ "$(head -c 4 "${WORK}/dump/system/lib64/${lib}" | tail -c 3)" = ELF ] || { echo "Error: ${lib} not read"; exit 1; }
+done
+
 echo "[4/4] Copying the files, takes a few minutes"
 # extract_utils.sh deletes ${TMPDIR} when it ends, so do not hand over the one of the user
 if ! env -u TMPDIR "${MY_DIR}/extract-files.sh" "${WORK}/dump" > "${WORK}/log" 2>&1; then

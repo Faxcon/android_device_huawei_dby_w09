@@ -3324,3 +3324,7 @@ vendor/etc/wifi/wigig_p2p_supplicant.conf
 vendor/etc/wifi/wigig_supplicant.conf
 vendor/etc/wifi/wpa_supplicant.conf
 vendor/etc/wifi/wpa_supplicant_overlay.conf
+
+# System - Histen (stock system.img, not vendor.img). Used by histen/
+system/lib64/libhistenmobile7_0.so:vendor/lib64/libhistenmobile7_0.so
+system/lib64/libimedia_histen_7_0_armv8.so:vendor/lib64/libimedia_histen_7_0_armv8.so

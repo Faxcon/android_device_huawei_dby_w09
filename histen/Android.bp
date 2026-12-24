@@ -1,0 +1,43 @@
+//
+// Copyright (C) 2026 Faxcon
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// Huawei Histen for the speakers. The audio HAL is 32-bit, but the Histen library exists only as
+// 64-bit code. So the effect sends the samples to a small service, which also keeps a crash of the
+// closed library away from the audio HAL.
+
+cc_defaults {
+    name: "dby_histen_defaults",
+    vendor: true,
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
+    shared_libs: [
+        "libcutils",
+        "liblog",
+    ],
+}
+
+cc_library_shared {
+    name: "libdbyhisten",
+    defaults: ["dby_histen_defaults"],
+    srcs: ["HistenEffect.cpp"],
+    compile_multilib: "32",
+    relative_install_path: "soundfx",
+    cflags: ["-fvisibility=hidden"],
+    header_libs: [
+        "libaudioeffects",
+        "libhardware_headers",
+    ],
+}
+
+cc_binary {
+    name: "dby_histen",
+    defaults: ["dby_histen_defaults"],
+    srcs: ["HistenService.cpp"],
+    compile_multilib: "64",
+    init_rc: ["dby_histen.rc"],
+}

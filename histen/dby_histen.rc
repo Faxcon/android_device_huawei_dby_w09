@@ -1,0 +1,6 @@
+service dby_histen /vendor/bin/dby_histen
+    class late_start
+    user audioserver
+    group audio
+    priority -19
+    socket dby_histen seqpacket 0600 audioserver audio

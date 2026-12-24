@@ -30,7 +30,7 @@ In daily use on one tablet, with SELinux enforcing.
 | "Update recovery" in the Updater app | yes |
 | Miracast | partly, some sessions drop after a few seconds |
 | GPS | finds satellites; no assistance data and no network location |
-| Night Light | enabled in the source, not tested on the tablet yet |
+| Night Light, in the display hardware | yes |
 | HDMI output, off-mode charging screen, DSU | not tested with the current build |
 
 ## Related repositories

@@ -14,11 +14,12 @@ libwifi-hal:     HO4 wifi@1.3-service (serves IWifi and starts the built-in driv
 camera.postproc: asks for 4 HIDL threads after the provider started 6; VNDK 32 aborts on shrinking.
 audio policy:    HO4 loads odm/etc/audio, AOSP loads vendor/etc, whose copy has no HDMI (DisplayPort) output.
 hdr_engine.xml:  a misspelled closing tag and an encoding that xmllint does not know break the build.
+display service: Huawei emptied SetColorTransform and RestoreColorTransform, so Night Light has no effect.
 Old and new names have equal length, so the dynamic string table can be edited in place.
 Safe to run repeatedly.
 usage: fixup_blobs.py <ANDROID_ROOT> <proprietary dir>
 """
-import glob, os, sys
+import glob, hashlib, os, sys
 RENAMES = {
     b"libjsoncpp.so\0": b"libjsonv30.so\0",
     b"libprotobuf-cpp-lite.so\0": b"libprotobuf-ho4-lite.so\0",
@@ -32,6 +33,25 @@ assert all(len(a) == len(b) for a, b in RENAMES.items())
 CODE = {
     "vendor/lib64/vendor.qti.hardware.camera.postproc@1.0-service-impl.so":
         (0x652C, bytes.fromhex("8000805221008052"), bytes.fromhex("c000805221008052")),
+}
+# HWCDisplayBuiltIn::RestoreColorTransform() and ::SetColorTransform(matrix, hint) only write a log line in the
+# stock file. The new code does what the open source display HAL does, without the log line:
+#   Set:      convert the 16 floats to color_mode_->color_matrix_ (+392, +48), then as below;
+#             color_transform_failed_ (+388) = validated_ (+8) = false
+#   Restore:  display_intf_->SetColorTransform(16, color_matrix_) (+72, slot 248); callbacks_->Refresh(id_)
+# As long as no color was asked for (the diagonal of the old and the new matrix is 1, 1, 1) only Refresh is
+# called, like in the stock file. Source: scripts/composer_color_transform.S
+# The stock code is known by its SHA-256.
+FUNCTIONS = {
+    "vendor/bin/hw/vendor.qti.hardware.display.composer-service": (
+        0x74A7C, "7f895cd6f624ff3a8162fb2cda66d220b498f48270928d4f18e9399bcbd34251", bytes.fromhex(
+        "ffc300d1fd7b01a9f31300f9fd430091f30300aa68c640f9480100b4602640f9000100b40f000094ca00003402c10091"
+        "01028052090040f9297d40f920013fd6601240f9611e40f994400094f31340f9fd7b41a9e0031f2affc30091c0035fd6"
+        "101940fd112d40fd124140fd13106e1e0022731e2006731e4006731eea079f1ac0035fd680008052c0035fd600000000"
+        "0000000000000000000000000000000021ffffb4ffc300d1fd7b01a9f31300f9fd430091f30300aa68c640f9480300b4"
+        "e8ffff97eb030a2a200440ad220c41ad02c100910478610e0578614e2678610e2778614e441400ad461c01ad4478610e"
+        "4578614e6678610e6778614e441402ad461c03add7ffff974a010b2aca000034602640f901028052090040f9297d40f9"
+        "20013fd6601240f9611e40f95b4000947f1206397f220039f31340f9fd7b41a9e0031f2affc30091c0035fd600000000")),
 }
 root, prop = sys.argv[1:3]
 for arch, lib in (("arch-arm64-armv8-a", "lib64"), ("arch-arm-armv8-a", "lib")):
@@ -68,6 +88,15 @@ assert b'encoding="utf-8"' in new and b"</subversion>" in new, hdr
 if new != data:
     open(hdr, "wb").write(new)
     print("patched: hdr_engine.xml")
+for f, (off, old, new) in FUNCTIONS.items():
+    with open(os.path.join(prop, f), "r+b") as h:
+        h.seek(off)
+        cur = h.read(len(new))
+        if cur != new:
+            assert hashlib.sha256(cur).hexdigest() == old, f
+            h.seek(off)
+            h.write(new)
+            print("patched function:", f)
 # Folders of HarmonyOS services. init wants every top-level folder in /data to have an encryption
 # policy and goes to recovery if it can not set one, so do not create what LineageOS does not use.
 FOLDERS = {

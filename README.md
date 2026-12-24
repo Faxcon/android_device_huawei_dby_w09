@@ -30,7 +30,8 @@ In daily use on one tablet, with SELinux enforcing.
 | "Update recovery" in the Updater app | yes |
 | Miracast | partly, some sessions drop after a few seconds |
 | GPS | finds satellites; no assistance data and no network location |
-| Night Light, in the display hardware | yes |
+| Night Light and Extra dim, in the display hardware | yes |
+| Google apps (MindTheGapps 12.1.0 arm64), installed before the first start | yes, an update of the ROM keeps them |
 | HDMI output, off-mode charging screen, DSU | not tested with the current build |
 
 ## Related repositories
@@ -87,10 +88,10 @@ Put this in `.repo/local_manifests/dby_w09.xml`:
 
    The kernel is built from source with the clang of the LineageOS tree, and `releasetools.py` packs it with the
    stock ramdisk into the `boot.img` of the OTA. To ship a kernel that you have already tested, put both its
-   `Image.gz` and the complete `boot.img` into `prebuilt/`. Then the kernel is not built.
+   `Image.gz` and the complete `boot.img` into `prebuilt/`. Then the kernel is not built,
+   and the ROM has no kernel modules. Nothing we use needs them.
 
-   The kernel built this way (clang 12.0.7) has not been tried on the tablet yet. The one in daily use comes from the
-   same source, built with clang 21.1.8.
+   The kernel in daily use was built this way, with clang 12.0.7.
 
 3. Build:
 
@@ -109,7 +110,39 @@ Put this in `.repo/local_manifests/dby_w09.xml`:
    find out/target/product/dby_w09 -name build.prop -not -path "*/obj/*" -delete
    ```
 
-Builds are signed with the public test keys. Use private keys before you share a build.
+## Signing
+
+`mka bacon` signs with the public test keys. Everybody has them, so do not share such a build and do not keep it
+for daily use. Sign the finished build with your own keys:
+
+1. Make the keys once, see [Signing Builds](https://wiki.lineageos.org/signing_builds). `releasekey`, `platform`,
+   `shared`, `media` and `networkstack` are enough, the APEX modules of this build are flattened. Never put them
+   into a repository, and do not lose them: updates have to come from the same keys.
+2. The images for "Update recovery" have their own list of accepted keys, and `sign_target_files_apks` does not
+   look into them. Before the build:
+
+   ```bash
+   ./device/huawei/dby_w09/scripts/pack_recovery.py <tested recovery kernel image> --ota-cert <keys>/releasekey.x509.pem
+   ```
+
+3. After the build, from the top of the tree. It needs `java`, for example from `prebuilts/jdk/jdk11/linux-x86/bin`:
+
+   ```bash
+   sign_target_files_apks -o -d <keys> \
+       -e ServiceConnectivityResources.apk,ServiceWifiResources.apk,OsuLogin.apk=<keys>/releasekey \
+       out/target/product/dby_w09/obj/PACKAGING/target_files_intermediates/*-target_files-*.zip signed-target_files.zip
+   ota_from_target_files -k <keys>/releasekey --block --backup=true signed-target_files.zip signed-ota.zip
+   ```
+
+Going from test keys to private keys worked on the tablet without a wipe and without a migration build: Android
+kept the data of all system apps. `CtsShimPrebuilt` and `CtsShimPrivPrebuilt` keep the signature of Google.
+
+The builds of the maintainer are signed with this certificate (SHA-256 of `releasekey`). Builds with another
+one come from somebody else:
+
+```
+98:79:A8:3E:BA:A4:92:22:9B:0D:3E:39:68:4C:C0:B9:FE:0A:51:D0:FE:0F:22:D2:C1:5D:A0:4C:6C:63:D6:8B
+```
 
 ## What is special about this tablet
 

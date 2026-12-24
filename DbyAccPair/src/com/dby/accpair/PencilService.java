@@ -86,6 +86,10 @@ public class PencilService extends Service {
     /** How long after docking a level that arrives late may still open the popup. */
     private static final long POPUP_WAIT_MS = 10_000;
 
+    /** The pen sends its level right after its notifications are enabled. If not, ask again. */
+    private static final long BATTERY_WAIT_MS = 5_000;
+    private static final int BATTERY_MAX_RETRIES = 3;
+
     private enum OpType { WRITE_CHAR, WRITE_DESC }
 
     private static final class GattOp {
@@ -130,6 +134,9 @@ public class PencilService extends Service {
     private int mRetryCount = 0;
     private int mBatteryPct = -1;
     private boolean mCharging = false;
+    private BluetoothGattDescriptor mBatteryCccd;
+    private int mBatteryRetries = 0;
+    private final Runnable mBatteryCheckRunnable = this::checkBattery;
     private BatteryPopup mPopup;
     private KeyboardHelper mKeyboard;
     private MiracastHelper mMiracast;
@@ -423,6 +430,9 @@ public class PencilService extends Service {
         mHppWriteChar = null;
         mBatteryPct = -1;
         mCharging = false;
+        mHandler.removeCallbacks(mBatteryCheckRunnable);
+        mBatteryCccd = null;
+        mBatteryRetries = 0;
         if (mGatt != null) {
             Log.i(TAG, "Closing GATT (" + reason + ")");
             try { mGatt.disconnect(); } catch (Throwable ignored) {}
@@ -494,6 +504,22 @@ public class PencilService extends Service {
         }
     }
 
+    /** After the first pairing the request can get lost, and the level stays unknown until a reconnect. */
+    private void checkBattery() {
+        synchronized (mLock) {
+            if (mGatt == null || mBatteryCccd == null || mBatteryPct >= 0) return;
+            if (mBatteryRetries >= BATTERY_MAX_RETRIES) {
+                Log.w(TAG, "No battery level from the pen");
+                return;
+            }
+            mBatteryRetries++;
+            Log.i(TAG, "No battery level yet, enabling notifications again (#" + mBatteryRetries + ")");
+            enqueueOpLocked(new GattOp(OpType.WRITE_DESC, null, mBatteryCccd,
+                    BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE));
+            mHandler.postDelayed(mBatteryCheckRunnable, BATTERY_WAIT_MS);
+        }
+    }
+
     private void onChargingChanged(BluetoothDevice dev, boolean charging) {
         synchronized (mLock) {
             mCharging = charging;
@@ -509,6 +535,11 @@ public class PencilService extends Service {
                 mPopup.show(mBatteryPct, mCharging);
             } else {
                 mPopupUntil = SystemClock.elapsedRealtime() + POPUP_WAIT_MS;
+                if (connected) {
+                    mBatteryRetries = 0;
+                    mHandler.removeCallbacks(mBatteryCheckRunnable);
+                    mHandler.post(mBatteryCheckRunnable);
+                }
             }
         }
     }
@@ -644,6 +675,9 @@ public class PencilService extends Service {
                         gatt.setCharacteristicNotification(batCh, true);
                         enqueueOpLocked(new GattOp(OpType.WRITE_DESC, null, cccd,
                                 BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE));
+                        mBatteryCccd = cccd;
+                        mHandler.removeCallbacks(mBatteryCheckRunnable);
+                        mHandler.postDelayed(mBatteryCheckRunnable, BATTERY_WAIT_MS);
                     }
                 } else {
                     Log.w(TAG, "Battery service 180f not found");

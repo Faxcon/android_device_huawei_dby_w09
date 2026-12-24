@@ -14,7 +14,7 @@ libwifi-hal:     HO4 wifi@1.3-service (serves IWifi and starts the built-in driv
 camera.postproc: asks for 4 HIDL threads after the provider started 6; VNDK 32 aborts on shrinking.
 audio policy:    HO4 loads odm/etc/audio, AOSP loads vendor/etc, whose copy has no HDMI (DisplayPort) output.
 hdr_engine.xml:  a misspelled closing tag and an encoding that xmllint does not know break the build.
-libhistenmobile: names libaudioclient, which vendor code can not load and which it does not use.
+Histen:          two libraries name one that vendor code can not load and that they do not use.
 audio effects:   add the Histen effect of histen/.
 display service: Huawei emptied SetColorTransform and RestoreColorTransform, so Night Light has no effect.
 Old and new names have equal length, so the dynamic string table can be edited in place.
@@ -139,25 +139,31 @@ if 'tagName="HDMI"' not in text:
     with open(policy, "w") as out:
         out.write(text)
     print("patched: audio policy HDMI output")
-# DT_NEEDED entry of libaudioclient.so -> liblog.so, which is needed anyway
-bridge = os.path.join(prop, "vendor/lib64/libhistenmobile7_0.so")
-data = open(bridge, "rb").read()
-shoff, = struct.unpack_from("<Q", data, 40)
-shentsize, shnum = struct.unpack_from("<HH", data, 58)
-sections = [struct.unpack_from("<IIQQQQIIQQ", data, shoff + i * shentsize) for i in range(shnum)]
-dynamic, = [s for s in sections if s[1] == 6]
-strings = sections[dynamic[6]]
-needed = {}
-for at in range(dynamic[4], dynamic[4] + dynamic[5], 16):
-    tag, value = struct.unpack_from("<QQ", data, at)
-    if tag == 1:
-        start = strings[4] + value
-        needed[data[start:data.index(b"\0", start)]] = (at, value)
-if b"libaudioclient.so" in needed:
-    new = bytearray(data)
-    struct.pack_into("<QQ", new, needed[b"libaudioclient.so"][0], 1, needed[b"liblog.so"][1])
-    open(bridge, "wb").write(new)
-    print("patched: libhistenmobile7_0.so")
+# Libraries that vendor code can not load and that are named without being used. Point the DT_NEEDED
+# entry at another library of the same file.
+UNUSED = {
+    "vendor/lib64/libhistenmobile7_0.so": (b"libaudioclient.so", b"liblog.so"),
+    "vendor/lib64/libimedia_histen_7_0_armv8.so": (b"libstdc++.so", b"libm.so"),
+}
+for f, (unused, other) in UNUSED.items():
+    path = os.path.join(prop, f)
+    data = open(path, "rb").read()
+    shoff, = struct.unpack_from("<Q", data, 40)
+    shentsize, shnum = struct.unpack_from("<HH", data, 58)
+    sections = [struct.unpack_from("<IIQQQQIIQQ", data, shoff + i * shentsize) for i in range(shnum)]
+    dynamic, = [s for s in sections if s[1] == 6]
+    strings = sections[dynamic[6]]
+    needed = {}
+    for at in range(dynamic[4], dynamic[4] + dynamic[5], 16):
+        tag, value = struct.unpack_from("<QQ", data, at)
+        if tag == 1:
+            start = strings[4] + value
+            needed[data[start:data.index(b"\0", start)]] = (at, value)
+    if unused in needed:
+        new = bytearray(data)
+        struct.pack_into("<QQ", new, needed[unused][0], 1, needed[other][1])
+        open(path, "wb").write(new)
+        print("patched:", os.path.basename(f))
 effects = os.path.join(prop, "vendor/etc/audio_effects.xml")
 text = open(effects).read()
 if "libdbyhisten.so" not in text:

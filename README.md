@@ -54,7 +54,7 @@ the tablet. Without the script they are gone after every update: install the pac
 |:---|:---|:---|
 | `device/huawei/dby_w09` | `Faxcon/android_device_huawei_dby_w09` | `lineage-19.1` |
 | `kernel/huawei/dby_w09` | [`Faxcon/dby-w09-4.0`](https://github.com/Faxcon/dby-w09-4.0) | `lineage-19.1-4.19.157` |
-| `vendor/huawei/dby_w09` | not published, make it with `extract-from-ota.sh` | |
+| `vendor/huawei/dby_w09` | make it with `extract-from-ota.sh`, or [`faxcon/proprietary_vendor_huawei_dby_w09`](https://gitlab.com/faxcon/proprietary_vendor_huawei_dby_w09) on GitLab, if you have access | `lineage-19.1` |
 
 Put this in `.repo/local_manifests/dby_w09.xml`:
 
@@ -87,6 +87,9 @@ Put this in `.repo/local_manifests/dby_w09.xml`:
    `65c6039f24f9ba9c040e1ba9cf050e1720bf37f9ab293de7b16e7d004bc02213`. It needs `curl`, `erofs-utils` (1.9 is
    tested) and 14 GB of free space, 19 GB with the download. It takes about 8 minutes after the download and
    does not touch the tablet. It replaces `vendor/huawei/dby_w09/proprietary`.
+
+   With the vendor repository on GitLab you do not need the package or the script. Its README has the lines for
+   the local manifest, they also put the stock files of step 2 into `prebuilt/`.
 
 2. Files in `prebuilt/`. They are not in this repository because they contain the kernel or parts of the
    stock firmware. `extract-from-ota.sh` makes these:

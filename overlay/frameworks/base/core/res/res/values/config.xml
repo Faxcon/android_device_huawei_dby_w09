@@ -87,4 +87,7 @@
     <bool name="config_voice_capable">false</bool>
     <bool name="config_sms_capable">false</bool>
     <bool name="config_mobile_data_capable">false</bool>
+
+    <!-- There is a notification LED -->
+    <bool name="config_intrusiveNotificationLed">true</bool>
 </resources>

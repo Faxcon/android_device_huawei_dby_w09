@@ -11,4 +11,9 @@
         <item>org.lineageos.lineageparts.gestures.KeyHandler</item>
         <item>com.dby.accpair.PencilKeyHandler</item>
     </string-array>
+
+    <!-- Lights: 2 (battery LED with colors) + 8 (LED can pulsate) + 64 (battery LED).
+         The LED shows red, green and yellow, but no blue. Without 1 (notification LED with colors),
+         notifications use the default color. Else blue icons would give an invisible light. -->
+    <integer name="config_deviceLightCapabilities">74</integer>
 </resources>

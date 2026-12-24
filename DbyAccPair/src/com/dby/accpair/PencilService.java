@@ -23,12 +23,14 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.content.res.Configuration;
 import android.database.ContentObserver;
 import android.net.LocalSocket;
 import android.net.LocalSocketAddress;
 import android.os.Handler;
 import android.os.HandlerThread;
 import android.os.IBinder;
+import android.os.LocaleList;
 import android.os.SystemClock;
 import android.os.UserHandle;
 import android.provider.Settings;
@@ -39,6 +41,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
+import java.text.NumberFormat;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedList;
@@ -138,6 +141,10 @@ public class PencilService extends Service {
     private int mBatteryRetries = 0;
     private final Runnable mBatteryCheckRunnable = this::checkBattery;
     private BatteryPopup mPopup;
+    private BluetoothPrompt mBtPrompt;
+    private LocaleList mLocales;
+    private String mPendingMac;
+    private String mPendingModel;
     private KeyboardHelper mKeyboard;
     private MiracastHelper mMiracast;
     private WifiCountryHelper mWifiCountry;
@@ -156,16 +163,12 @@ public class PencilService extends Service {
         mHandler = new Handler(mThread.getLooper());
 
         mPopup = new BatteryPopup(this);
+        mBtPrompt = new BluetoothPrompt(this);
+        CoverSettingsProvider.updateVisibility(this);
 
+        mLocales = getResources().getConfiguration().getLocales();
         mNotifMgr = getSystemService(NotificationManager.class);
-        if (mNotifMgr != null) {
-            NotificationChannel ch = new NotificationChannel(
-                    CHANNEL_ID, "M-Pencil Status", NotificationManager.IMPORTANCE_LOW);
-            ch.setShowBadge(false);
-            ch.setSound(null, null);
-            ch.enableVibration(false);
-            mNotifMgr.createNotificationChannel(ch);
-        }
+        createNotificationChannel();
 
         IntentFilter filter = new IntentFilter();
         filter.addAction(BluetoothAdapter.ACTION_STATE_CHANGED);
@@ -193,6 +196,28 @@ public class PencilService extends Service {
         mHandler.postDelayed(this::scanBondedDevices, 2000);
     }
 
+    private void createNotificationChannel() {
+        if (mNotifMgr == null) return;
+        NotificationChannel ch = new NotificationChannel(
+                CHANNEL_ID, getString(R.string.pen_channel), NotificationManager.IMPORTANCE_LOW);
+        ch.setShowBadge(false);
+        ch.setSound(null, null);
+        ch.enableVibration(false);
+        mNotifMgr.createNotificationChannel(ch);
+    }
+
+    /** The language may have changed. */
+    @Override
+    public void onConfigurationChanged(Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        if (mLocales.equals(newConfig.getLocales())) return;
+        mLocales = newConfig.getLocales();
+        createNotificationChannel();
+        synchronized (mLock) {
+            notifyBatteryLocked();
+        }
+    }
+
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
         return START_STICKY;
@@ -215,6 +240,7 @@ public class PencilService extends Service {
         mMiracast.stop();
         mWifiCountry.stop();
         mPopup.hide();
+        mBtPrompt.reset();
         if (mThread != null) {
             mThread.quitSafely();
         }
@@ -302,7 +328,12 @@ public class PencilService extends Service {
                 }
                 onPencilDocked(mac);
             }
-            initiateBond(mac, model);
+            BluetoothAdapter adapter = BluetoothAdapter.getDefaultAdapter();
+            if (adapter != null && !adapter.isEnabled()) {
+                onDockedWithoutBluetooth(mac, model, devno);
+            } else {
+                initiateBond(mac, model);
+            }
         } else if ("TP_EVENT".equals(parts[0]) && parts.length >= 4) {
             try {
                 int evClass = Integer.parseInt(parts[1]);
@@ -314,6 +345,51 @@ public class PencilService extends Service {
                 Log.w(TAG, "Invalid TP_EVENT: " + line);
             }
         }
+    }
+
+    private void onDockedWithoutBluetooth(String mac, String model, String devno) {
+        boolean pen;
+        synchronized (mLock) {
+            pen = mKnownPencilMacs.contains(mac);
+        }
+        // Set while Bluetooth is still starting, for example during boot.
+        if (Settings.Global.getInt(getContentResolver(), Settings.Global.BLUETOOTH_ON, 0) != 0
+                && Settings.Global.getInt(getContentResolver(),
+                        Settings.Global.AIRPLANE_MODE_ON, 0) == 0) {
+            connectWhenBluetoothIsOn(mac, model);
+        } else if (pen || "2".equals(devno)) {
+            mBtPrompt.show(mac, pen, () -> {
+                connectWhenBluetoothIsOn(mac, model);
+                boolean ok = BluetoothAdapter.getDefaultAdapter().enable();
+                Log.i(TAG, "Turning on Bluetooth -> " + ok);
+            });
+        } else {
+            Log.w(TAG, "BT disabled; cannot pair " + mac);
+        }
+    }
+
+    private void connectWhenBluetoothIsOn(String mac, String model) {
+        synchronized (mLock) {
+            mPendingMac = mac;
+            mPendingModel = model;
+        }
+    }
+
+    private void connectPending() {
+        String mac;
+        String model;
+        boolean pen;
+        synchronized (mLock) {
+            mac = mPendingMac;
+            model = mPendingModel;
+            mPendingMac = null;
+            pen = mKnownPencilMacs.contains(mac);
+        }
+        if (mac == null) return;
+        if (pen) {
+            onPencilDocked(mac);
+        }
+        initiateBond(mac, model);
     }
 
     private void initiateBond(String mac, String model) {
@@ -563,17 +639,21 @@ public class PencilService extends Service {
                 Log.w(TAG, "setMetadata(battery) failed", t);
             }
         }
-        if (mNotifMgr != null) {
-            Notification n = new Notification.Builder(this, CHANNEL_ID)
-                    .setSmallIcon(android.R.drawable.ic_menu_edit)
-                    .setContentTitle("M-Pencil")
-                    .setContentText("Battery: " + mBatteryPct + "%"
-                            + (mCharging ? " (charging)" : ""))
-                    .setOngoing(true)
-                    .setOnlyAlertOnce(true)
-                    .build();
-            mNotifMgr.notify(NOTIF_ID, n);
-        }
+        notifyBatteryLocked();
+    }
+
+    private void notifyBatteryLocked() {
+        if (mNotifMgr == null || mBatteryPct < 0) return;
+        String pct = NumberFormat.getPercentInstance().format(mBatteryPct / 100.0);
+        Notification n = new Notification.Builder(this, CHANNEL_ID)
+                .setSmallIcon(android.R.drawable.ic_menu_edit)
+                .setContentTitle("M-Pencil")
+                .setContentText(getString(mCharging
+                        ? R.string.pen_battery_charging : R.string.pen_battery, pct))
+                .setOngoing(true)
+                .setOnlyAlertOnce(true)
+                .build();
+        mNotifMgr.notify(NOTIF_ID, n);
     }
 
     private final BluetoothGattCallback mGattCallback = new BluetoothGattCallback() {
@@ -721,7 +801,9 @@ public class PencilService extends Service {
             if (BluetoothAdapter.ACTION_STATE_CHANGED.equals(action)) {
                 int state = intent.getIntExtra(BluetoothAdapter.EXTRA_STATE, BluetoothAdapter.ERROR);
                 if (state == BluetoothAdapter.STATE_ON) {
+                    mBtPrompt.reset();
                     mHandler.postDelayed(PencilService.this::scanBondedDevices, 1500);
+                    mHandler.postDelayed(PencilService.this::connectPending, 1500);
                 } else if (state == BluetoothAdapter.STATE_TURNING_OFF || state == BluetoothAdapter.STATE_OFF) {
                     disconnectGatt("bt off");
                 }

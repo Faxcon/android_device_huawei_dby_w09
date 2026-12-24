@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 Faxcon
+
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="app_name">قلم اور کی بورڈ</string>
+    <string name="bt_prompt_pen">M-Pencil منسلک کرنے کے لیے بلوٹوتھ آن کریں</string>
+    <string name="bt_prompt_keyboard">کی بورڈ منسلک کرنے کے لیے بلوٹوتھ آن کریں</string>
+    <string name="bt_prompt_connect">منسلک کریں</string>
+    <string name="bt_prompt_close">بند کریں</string>
+    <string name="cover_sleep_title">کور سے اسکرین بند کریں</string>
+    <string name="cover_sleep_summary">کی بورڈ کور بند ہونے پر اسکرین بند ہو جاتی ہے</string>
+    <string name="pen_channel">M-Pencil کی بیٹری</string>
+    <string name="pen_battery">بیٹری: %1$s</string>
+    <string name="pen_battery_charging">بیٹری: %1$s (چارج ہو رہی ہے)</string>
+    <string name="pairing_accessory">لوازم کا جوڑا بنایا جا رہا ہے (%1$s)</string>
+</resources>

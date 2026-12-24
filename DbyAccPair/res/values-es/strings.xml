@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 Faxcon
+
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="app_name">Lápiz y teclado</string>
+    <string name="bt_prompt_pen">Activa el Bluetooth para conectar el M-Pencil</string>
+    <string name="bt_prompt_keyboard">Activa el Bluetooth para conectar el teclado</string>
+    <string name="bt_prompt_connect">Conectar</string>
+    <string name="bt_prompt_close">Cerrar</string>
+    <string name="cover_sleep_title">Apagar pantalla con la funda</string>
+    <string name="cover_sleep_summary">La pantalla se apaga al cerrar la funda con teclado</string>
+    <string name="pen_channel">Batería del M-Pencil</string>
+    <string name="pen_battery">Batería: %1$s</string>
+    <string name="pen_battery_charging">Batería: %1$s (cargando)</string>
+    <string name="pairing_accessory">Vinculando accesorio (%1$s)</string>
+</resources>

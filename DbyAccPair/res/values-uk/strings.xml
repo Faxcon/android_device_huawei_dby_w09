@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 Faxcon
+
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="app_name">Стилус і клавіатура</string>
+    <string name="bt_prompt_pen">Увімкніть Bluetooth, щоб підключити M-Pencil</string>
+    <string name="bt_prompt_keyboard">Увімкніть Bluetooth, щоб підключити клавіатуру</string>
+    <string name="bt_prompt_connect">Підключити</string>
+    <string name="bt_prompt_close">Закрити</string>
+    <string name="cover_sleep_title">Вимикати екран чохлом</string>
+    <string name="cover_sleep_summary">Екран вимикається, коли чохол із клавіатурою закрито</string>
+    <string name="pen_channel">Заряд M-Pencil</string>
+    <string name="pen_battery">Заряд: %1$s</string>
+    <string name="pen_battery_charging">Заряд: %1$s (заряджається)</string>
+    <string name="pairing_accessory">Підключення аксесуара (%1$s)</string>
+</resources>

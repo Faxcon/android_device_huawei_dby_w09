@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 Faxcon
+
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="app_name">Stift und Tastatur</string>
+    <string name="bt_prompt_pen">Bluetooth einschalten, um den M-Pencil zu verbinden</string>
+    <string name="bt_prompt_keyboard">Bluetooth einschalten, um die Tastatur zu verbinden</string>
+    <string name="bt_prompt_connect">Verbinden</string>
+    <string name="bt_prompt_close">Schließen</string>
+    <string name="cover_sleep_title">Display mit Hülle ausschalten</string>
+    <string name="cover_sleep_summary">Das Display geht aus, wenn die Tastaturhülle geschlossen wird</string>
+    <string name="pen_channel">M-Pencil-Akku</string>
+    <string name="pen_battery">Akku: %1$s</string>
+    <string name="pen_battery_charging">Akku: %1$s (wird geladen)</string>
+    <string name="pairing_accessory">Zubehör wird gekoppelt (%1$s)</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 Faxcon
+
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="app_name">ปากกาและแป้นพิมพ์</string>
+    <string name="bt_prompt_pen">เปิดบลูทูธเพื่อเชื่อมต่อ M-Pencil</string>
+    <string name="bt_prompt_keyboard">เปิดบลูทูธเพื่อเชื่อมต่อแป้นพิมพ์</string>
+    <string name="bt_prompt_connect">เชื่อมต่อ</string>
+    <string name="bt_prompt_close">ปิด</string>
+    <string name="cover_sleep_title">ปิดหน้าจอด้วยฝาปิด</string>
+    <string name="cover_sleep_summary">หน้าจอจะดับเมื่อปิดเคสแป้นพิมพ์</string>
+    <string name="pen_channel">แบตเตอรี่ M-Pencil</string>
+    <string name="pen_battery">แบตเตอรี่: %1$s</string>
+    <string name="pen_battery_charging">แบตเตอรี่: %1$s (กำลังชาร์จ)</string>
+    <string name="pairing_accessory">กำลังจับคู่อุปกรณ์เสริม (%1$s)</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 Faxcon
+
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="app_name">Rysik i klawiatura</string>
+    <string name="bt_prompt_pen">Włącz Bluetooth, aby połączyć M-Pencil</string>
+    <string name="bt_prompt_keyboard">Włącz Bluetooth, aby połączyć klawiaturę</string>
+    <string name="bt_prompt_connect">Połącz</string>
+    <string name="bt_prompt_close">Zamknij</string>
+    <string name="cover_sleep_title">Wyłączaj ekran etui</string>
+    <string name="cover_sleep_summary">Ekran wyłącza się po zamknięciu etui z klawiaturą</string>
+    <string name="pen_channel">Bateria M-Pencil</string>
+    <string name="pen_battery">Bateria: %1$s</string>
+    <string name="pen_battery_charging">Bateria: %1$s (ładowanie)</string>
+    <string name="pairing_accessory">Parowanie akcesorium (%1$s)</string>
+</resources>

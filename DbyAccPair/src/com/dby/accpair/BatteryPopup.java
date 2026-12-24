@@ -22,6 +22,8 @@ import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 
+import java.text.NumberFormat;
+
 /** Small overlay with the pen's battery level, shown for a moment when the pen is docked. */
 final class BatteryPopup {
     private static final String TAG = "DbyPencilPopup";
@@ -77,7 +79,8 @@ final class BatteryPopup {
     }
 
     private void bind(int pct, boolean charging) {
-        mText.setText("M-Pencil   " + (charging ? "\u26A1 " : "") + pct + "%");
+        mText.setText("M-Pencil   " + (charging ? "\u26A1 " : "")
+                + NumberFormat.getPercentInstance().format(pct / 100.0));
         mBar.setProgress(pct);
         mBar.setProgressTintList(ColorStateList.valueOf(
                 !charging && pct <= LOW_PCT ? 0xFFFF5252 : 0xFF4CAF50));

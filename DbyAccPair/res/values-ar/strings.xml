@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 Faxcon
+
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="app_name">القلم ولوحة المفاتيح</string>
+    <string name="bt_prompt_pen">شغِّل البلوتوث لتوصيل M-Pencil</string>
+    <string name="bt_prompt_keyboard">شغِّل البلوتوث لتوصيل لوحة المفاتيح</string>
+    <string name="bt_prompt_connect">توصيل</string>
+    <string name="bt_prompt_close">إغلاق</string>
+    <string name="cover_sleep_title">إيقاف الشاشة عند إغلاق الغطاء</string>
+    <string name="cover_sleep_summary">تنطفئ الشاشة عند إغلاق غطاء لوحة المفاتيح</string>
+    <string name="pen_channel">بطارية M-Pencil</string>
+    <string name="pen_battery">البطارية: %1$s</string>
+    <string name="pen_battery_charging">البطارية: %1$s (جارٍ الشحن)</string>
+    <string name="pairing_accessory">جارٍ إقران الملحق (%1$s)</string>
+</resources>

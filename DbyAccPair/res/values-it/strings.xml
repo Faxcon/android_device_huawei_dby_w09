@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 Faxcon
+
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="app_name">Penna e tastiera</string>
+    <string name="bt_prompt_pen">Attiva il Bluetooth per collegare la M-Pencil</string>
+    <string name="bt_prompt_keyboard">Attiva il Bluetooth per collegare la tastiera</string>
+    <string name="bt_prompt_connect">Connetti</string>
+    <string name="bt_prompt_close">Chiudi</string>
+    <string name="cover_sleep_title">Spegni lo schermo con la cover</string>
+    <string name="cover_sleep_summary">Lo schermo si spegne quando la cover con tastiera viene chiusa</string>
+    <string name="pen_channel">Batteria della M-Pencil</string>
+    <string name="pen_battery">Batteria: %1$s</string>
+    <string name="pen_battery_charging">Batteria: %1$s (in carica)</string>
+    <string name="pairing_accessory">Accoppiamento accessorio (%1$s)</string>
+</resources>

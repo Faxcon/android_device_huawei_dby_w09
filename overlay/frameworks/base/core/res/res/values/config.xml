@@ -90,4 +90,7 @@
 
     <!-- There is a notification LED -->
     <bool name="config_intrusiveNotificationLed">true</bool>
+
+    <!-- Sleep when the keyboard cover is closed. Default of the switch in Settings > Display -->
+    <bool name="config_lidControlsSleep">true</bool>
 </resources>

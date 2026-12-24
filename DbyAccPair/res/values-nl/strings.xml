@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 Faxcon
+
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="app_name">Pen en toetsenbord</string>
+    <string name="bt_prompt_pen">Zet bluetooth aan om de M-Pencil te verbinden</string>
+    <string name="bt_prompt_keyboard">Zet bluetooth aan om het toetsenbord te verbinden</string>
+    <string name="bt_prompt_connect">Verbinden</string>
+    <string name="bt_prompt_close">Sluiten</string>
+    <string name="cover_sleep_title">Scherm uitzetten met hoes</string>
+    <string name="cover_sleep_summary">Het scherm gaat uit als de toetsenbordhoes wordt gesloten</string>
+    <string name="pen_channel">M-Pencil-batterij</string>
+    <string name="pen_battery">Batterij: %1$s</string>
+    <string name="pen_battery_charging">Batterij: %1$s (wordt opgeladen)</string>
+    <string name="pairing_accessory">Accessoire koppelen (%1$s)</string>
+</resources>

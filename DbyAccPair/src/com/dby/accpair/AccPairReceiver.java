@@ -51,7 +51,7 @@ public class AccPairReceiver extends BroadcastReceiver {
                 final boolean ok = device.createBond(BluetoothDevice.TRANSPORT_AUTO);
                 Log.i(TAG, "createBond(" + mac + ") returned " + ok);
                 Toast.makeText(context,
-                        "Pairing accessory (" + (model != null ? model : mac) + ")",
+                        context.getString(R.string.pairing_accessory, model != null ? model : mac),
                         Toast.LENGTH_SHORT).show();
             } else {
                 Log.i(TAG, "Device " + mac + " bondState=" + bondState + " (skipping createBond)");

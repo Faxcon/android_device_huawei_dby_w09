@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 Faxcon
+
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="app_name">কলম ও কীবোর্ড</string>
+    <string name="bt_prompt_pen">M-Pencil কানেক্ট করতে ব্লুটুথ চালু করুন</string>
+    <string name="bt_prompt_keyboard">কীবোর্ড কানেক্ট করতে ব্লুটুথ চালু করুন</string>
+    <string name="bt_prompt_connect">কানেক্ট করুন</string>
+    <string name="bt_prompt_close">বন্ধ করুন</string>
+    <string name="cover_sleep_title">কভার দিয়ে স্ক্রিন বন্ধ করুন</string>
+    <string name="cover_sleep_summary">কীবোর্ড কভার বন্ধ করলে স্ক্রিন বন্ধ হয়ে যায়</string>
+    <string name="pen_channel">M-Pencil-এর ব্যাটারি</string>
+    <string name="pen_battery">ব্যাটারি: %1$s</string>
+    <string name="pen_battery_charging">ব্যাটারি: %1$s (চার্জ হচ্ছে)</string>
+    <string name="pairing_accessory">অ্যাক্সেসরি পেয়ার করা হচ্ছে (%1$s)</string>
+</resources>

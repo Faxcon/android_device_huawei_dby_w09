@@ -14,7 +14,7 @@
 
     <application
         android:name=".AccPairApp"
-        android:label="DBY Accessory Pairing"
+        android:label="@string/app_name"
         android:persistent="true"
         android:directBootAware="true"
         android:allowBackup="false">
@@ -43,5 +43,18 @@
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
             </intent-filter>
         </receiver>
+
+        <!-- Enabled by PencilService if the kernel reports the cover -->
+        <provider
+            android:name=".CoverSettingsProvider"
+            android:authorities="com.dby.accpair.settings"
+            android:enabled="false"
+            android:exported="true"
+            android:directBootAware="true"
+            android:permission="android.permission.WRITE_SECURE_SETTINGS">
+            <intent-filter>
+                <action android:name="com.android.settings.action.IA_SETTINGS" />
+            </intent-filter>
+        </provider>
     </application>
 </manifest>

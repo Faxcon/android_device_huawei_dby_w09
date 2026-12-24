@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 Faxcon
+
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="app_name">Bút và bàn phím</string>
+    <string name="bt_prompt_pen">Bật Bluetooth để kết nối M-Pencil</string>
+    <string name="bt_prompt_keyboard">Bật Bluetooth để kết nối bàn phím</string>
+    <string name="bt_prompt_connect">Kết nối</string>
+    <string name="bt_prompt_close">Đóng</string>
+    <string name="cover_sleep_title">Tắt màn hình bằng nắp gập</string>
+    <string name="cover_sleep_summary">Màn hình tắt khi đóng nắp bàn phím</string>
+    <string name="pen_channel">Pin M-Pencil</string>
+    <string name="pen_battery">Pin: %1$s</string>
+    <string name="pen_battery_charging">Pin: %1$s (đang sạc)</string>
+    <string name="pairing_accessory">Đang ghép nối phụ kiện (%1$s)</string>
+</resources>

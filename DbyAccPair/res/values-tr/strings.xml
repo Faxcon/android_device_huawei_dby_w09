@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 Faxcon
+
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="app_name">Kalem ve klavye</string>
+    <string name="bt_prompt_pen">M-Pencil bağlantısı için Bluetooth\'u açın</string>
+    <string name="bt_prompt_keyboard">Klavye bağlantısı için Bluetooth\'u açın</string>
+    <string name="bt_prompt_connect">Bağlan</string>
+    <string name="bt_prompt_close">Kapat</string>
+    <string name="cover_sleep_title">Kapakla ekranı kapat</string>
+    <string name="cover_sleep_summary">Klavyeli kapak kapanınca ekran kapanır</string>
+    <string name="pen_channel">M-Pencil pili</string>
+    <string name="pen_battery">Pil: %1$s</string>
+    <string name="pen_battery_charging">Pil: %1$s (şarj oluyor)</string>
+    <string name="pairing_accessory">Aksesuar eşleniyor (%1$s)</string>
+</resources>

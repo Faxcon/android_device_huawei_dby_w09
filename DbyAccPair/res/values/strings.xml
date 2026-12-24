@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 Faxcon
+
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="app_name">Pen and keyboard</string>
+    <string name="bt_prompt_pen">Turn on Bluetooth to connect the M-Pencil</string>
+    <string name="bt_prompt_keyboard">Turn on Bluetooth to connect the keyboard</string>
+    <string name="bt_prompt_connect">Connect</string>
+    <string name="bt_prompt_close">Close</string>
+    <string name="cover_sleep_title">Turn off screen with cover</string>
+    <string name="cover_sleep_summary">The screen turns off when the keyboard cover is closed</string>
+    <string name="pen_channel">M-Pencil battery</string>
+    <string name="pen_battery">Battery: %1$s</string>
+    <string name="pen_battery_charging">Battery: %1$s (charging)</string>
+    <string name="pairing_accessory">Pairing accessory (%1$s)</string>
+</resources>

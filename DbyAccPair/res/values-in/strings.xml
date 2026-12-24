@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 Faxcon
+
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="app_name">Pena dan keyboard</string>
+    <string name="bt_prompt_pen">Aktifkan Bluetooth untuk menghubungkan M-Pencil</string>
+    <string name="bt_prompt_keyboard">Aktifkan Bluetooth untuk menghubungkan keyboard</string>
+    <string name="bt_prompt_connect">Hubungkan</string>
+    <string name="bt_prompt_close">Tutup</string>
+    <string name="cover_sleep_title">Matikan layar dengan penutup</string>
+    <string name="cover_sleep_summary">Layar mati saat penutup keyboard ditutup</string>
+    <string name="pen_channel">Baterai M-Pencil</string>
+    <string name="pen_battery">Baterai: %1$s</string>
+    <string name="pen_battery_charging">Baterai: %1$s (mengisi daya)</string>
+    <string name="pairing_accessory">Menyambungkan aksesori (%1$s)</string>
+</resources>

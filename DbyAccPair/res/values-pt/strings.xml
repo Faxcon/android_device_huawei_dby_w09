@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 Faxcon
+
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="app_name">Caneta e teclado</string>
+    <string name="bt_prompt_pen">Ative o Bluetooth para conectar a M-Pencil</string>
+    <string name="bt_prompt_keyboard">Ative o Bluetooth para conectar o teclado</string>
+    <string name="bt_prompt_connect">Conectar</string>
+    <string name="bt_prompt_close">Fechar</string>
+    <string name="cover_sleep_title">Desligar a tela com a capa</string>
+    <string name="cover_sleep_summary">A tela desliga quando a capa com teclado é fechada</string>
+    <string name="pen_channel">Bateria da M-Pencil</string>
+    <string name="pen_battery">Bateria: %1$s</string>
+    <string name="pen_battery_charging">Bateria: %1$s (carregando)</string>
+    <string name="pairing_accessory">Pareando acessório (%1$s)</string>
+</resources>

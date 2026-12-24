@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 Faxcon
+
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="app_name">قلم و صفحه‌کلید</string>
+    <string name="bt_prompt_pen">برای اتصال M-Pencil، بلوتوث را روشن کنید</string>
+    <string name="bt_prompt_keyboard">برای اتصال صفحه‌کلید، بلوتوث را روشن کنید</string>
+    <string name="bt_prompt_connect">اتصال</string>
+    <string name="bt_prompt_close">بستن</string>
+    <string name="cover_sleep_title">خاموش کردن صفحه با کاور</string>
+    <string name="cover_sleep_summary">با بسته شدن کاور صفحه‌کلید، صفحه خاموش می‌شود</string>
+    <string name="pen_channel">باتری M-Pencil</string>
+    <string name="pen_battery">باتری: %1$s</string>
+    <string name="pen_battery_charging">باتری: %1$s (در حال شارژ)</string>
+    <string name="pairing_accessory">در حال مرتبط‌سازی لوازم جانبی (%1$s)</string>
+</resources>

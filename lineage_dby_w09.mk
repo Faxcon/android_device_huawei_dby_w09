@@ -25,7 +25,7 @@ PRODUCT_GMS_CLIENTID_BASE := android-huawei
 
 # Stock vendor fingerprint (HarmonyOS 4.2 / Vendor Android 11)
 PRODUCT_BUILD_PROP_OVERRIDES += \
-    PRIVATE_BUILD_DESC="DBY-W09 4.2.0.208(C00E100)" \
+    PRIVATE_BUILD_DESC="DBY-W09-user 104.2.0 HUAWEIDBY-W09 208-CHN-LGRP3 release-keys" \
     PRODUCT_NAME="DBY-W09" \
     TARGET_DEVICE="HWDBY"
 

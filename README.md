@@ -31,8 +31,21 @@ In daily use on one tablet, with SELinux enforcing.
 | Miracast | partly, some sessions drop after a few seconds |
 | GPS | finds satellites; no assistance data and no network location |
 | Night Light and Extra dim, in the display hardware | yes |
-| Google apps (MindTheGapps 12.1.0 arm64), installed before the first start | yes, an update of the ROM keeps them |
-| HDMI output, off-mode charging screen, DSU | not tested with the current build |
+| HDMI output over USB-C | yes |
+| Google apps (GApps), not included | yes, see [Google apps](#google-apps) |
+| Google Cast | yes, needs Google Play services from a GApps package |
+| Off-mode charging screen, DSU | not tested with the current build |
+
+## Google apps
+
+The ROM does not contain Google apps. If you want them, install a GApps package for Android 12.1 (arm64) from
+recovery, after the ROM and before the first start.
+
+**The package must be able to protect itself during ROM updates.** An update writes `system` anew. The ROM does not
+know the files of Google apps and does not save them by itself. It only runs the scripts in `/system/addon.d` before
+and after the update. The GApps package therefore has to put its own backup script there, for example
+`/system/addon.d/30-gapps.sh`. With such a package, updates from LineageOS Recovery and TWRP kept the Google apps on
+the tablet. Without the script they are gone after every update: install the package again before you start Android.
 
 ## Related repositories
 

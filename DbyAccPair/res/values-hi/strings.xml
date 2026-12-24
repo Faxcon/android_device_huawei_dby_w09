@@ -16,4 +16,6 @@
     <string name="pen_battery">बैटरी: %1$s</string>
     <string name="pen_battery_charging">बैटरी: %1$s (चार्ज हो रही है)</string>
     <string name="pairing_accessory">ऐक्सेसरी जोड़ी जा रही है (%1$s)</string>
+    <string name="histen_title">Histen साउंड</string>
+    <string name="histen_summary">बिल्ट-इन स्पीकर से बेहतर और भरपूर आवाज़</string>
 </resources>

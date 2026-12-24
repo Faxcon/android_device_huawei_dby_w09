@@ -56,5 +56,18 @@
                 <action android:name="com.android.settings.action.IA_SETTINGS" />
             </intent-filter>
         </provider>
+
+        <!-- Enabled by HistenHelper if the audio HAL has the effect -->
+        <provider
+            android:name=".HistenSettingsProvider"
+            android:authorities="com.dby.accpair.histen"
+            android:enabled="false"
+            android:exported="true"
+            android:directBootAware="true"
+            android:permission="android.permission.WRITE_SECURE_SETTINGS">
+            <intent-filter>
+                <action android:name="com.android.settings.action.IA_SETTINGS" />
+            </intent-filter>
+        </provider>
     </application>
 </manifest>

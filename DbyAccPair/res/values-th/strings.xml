@@ -16,4 +16,6 @@
     <string name="pen_battery">แบตเตอรี่: %1$s</string>
     <string name="pen_battery_charging">แบตเตอรี่: %1$s (กำลังชาร์จ)</string>
     <string name="pairing_accessory">กำลังจับคู่อุปกรณ์เสริม (%1$s)</string>
+    <string name="histen_title">เสียง Histen</string>
+    <string name="histen_summary">เสียงที่เต็มอิ่มขึ้นจากลำโพงในตัว</string>
 </resources>

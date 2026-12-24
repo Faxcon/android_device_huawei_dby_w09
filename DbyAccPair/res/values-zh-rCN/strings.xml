@@ -16,4 +16,6 @@
     <string name="pen_battery">电量：%1$s</string>
     <string name="pen_battery_charging">电量：%1$s（正在充电）</string>
     <string name="pairing_accessory">正在配对配件（%1$s）</string>
+    <string name="histen_title">Histen 音效</string>
+    <string name="histen_summary">让内置扬声器的声音更饱满</string>
 </resources>

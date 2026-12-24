@@ -16,4 +16,6 @@
     <string name="pen_battery">Baterai: %1$s</string>
     <string name="pen_battery_charging">Baterai: %1$s (mengisi daya)</string>
     <string name="pairing_accessory">Menyambungkan aksesori (%1$s)</string>
+    <string name="histen_title">Suara Histen</string>
+    <string name="histen_summary">Suara lebih penuh dari speaker bawaan</string>
 </resources>

@@ -16,4 +16,6 @@
     <string name="pen_battery">バッテリー: %1$s</string>
     <string name="pen_battery_charging">バッテリー: %1$s（充電中）</string>
     <string name="pairing_accessory">アクセサリをペア設定しています（%1$s）</string>
+    <string name="histen_title">Histen サウンド</string>
+    <string name="histen_summary">内蔵スピーカーの音をより豊かにします</string>
 </resources>

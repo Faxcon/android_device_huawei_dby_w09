@@ -16,4 +16,6 @@
     <string name="pen_battery">Заряд: %1$s</string>
     <string name="pen_battery_charging">Заряд: %1$s (заряжается)</string>
     <string name="pairing_accessory">Подключение аксессуара (%1$s)</string>
+    <string name="histen_title">Звук Histen</string>
+    <string name="histen_summary">Более насыщенный звук встроенных динамиков</string>
 </resources>

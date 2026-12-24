@@ -16,4 +16,6 @@
     <string name="pen_battery">Batterie : %1$s</string>
     <string name="pen_battery_charging">Batterie : %1$s (en charge)</string>
     <string name="pairing_accessory">Association de l\'accessoire (%1$s)</string>
+    <string name="histen_title">Son Histen</string>
+    <string name="histen_summary">Un son plus riche sur les haut-parleurs intégrés</string>
 </resources>

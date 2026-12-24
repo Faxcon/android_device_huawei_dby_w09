@@ -16,4 +16,6 @@
     <string name="pen_battery">بیٹری: %1$s</string>
     <string name="pen_battery_charging">بیٹری: %1$s (چارج ہو رہی ہے)</string>
     <string name="pairing_accessory">لوازم کا جوڑا بنایا جا رہا ہے (%1$s)</string>
+    <string name="histen_title">Histen آواز</string>
+    <string name="histen_summary">بلٹ ان اسپیکرز سے زیادہ بھرپور آواز</string>
 </resources>

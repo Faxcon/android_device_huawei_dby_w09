@@ -16,4 +16,6 @@
     <string name="pen_battery">باتری: %1$s</string>
     <string name="pen_battery_charging">باتری: %1$s (در حال شارژ)</string>
     <string name="pairing_accessory">در حال مرتبط‌سازی لوازم جانبی (%1$s)</string>
+    <string name="histen_title">صدای Histen</string>
+    <string name="histen_summary">صدای پرتر از بلندگوهای داخلی</string>
 </resources>

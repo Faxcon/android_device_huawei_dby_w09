@@ -16,4 +16,6 @@
     <string name="pen_battery">Pin: %1$s</string>
     <string name="pen_battery_charging">Pin: %1$s (đang sạc)</string>
     <string name="pairing_accessory">Đang ghép nối phụ kiện (%1$s)</string>
+    <string name="histen_title">Âm thanh Histen</string>
+    <string name="histen_summary">Âm thanh đầy đặn hơn từ loa tích hợp</string>
 </resources>

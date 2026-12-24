@@ -16,4 +16,6 @@
     <string name="pen_battery">ব্যাটারি: %1$s</string>
     <string name="pen_battery_charging">ব্যাটারি: %1$s (চার্জ হচ্ছে)</string>
     <string name="pairing_accessory">অ্যাক্সেসরি পেয়ার করা হচ্ছে (%1$s)</string>
+    <string name="histen_title">Histen সাউন্ড</string>
+    <string name="histen_summary">বিল্ট-ইন স্পিকার থেকে আরও ভরাট শব্দ</string>
 </resources>

@@ -16,4 +16,6 @@
     <string name="pen_battery">Batterij: %1$s</string>
     <string name="pen_battery_charging">Batterij: %1$s (wordt opgeladen)</string>
     <string name="pairing_accessory">Accessoire koppelen (%1$s)</string>
+    <string name="histen_title">Histen-geluid</string>
+    <string name="histen_summary">Voller geluid uit de ingebouwde luidsprekers</string>
 </resources>

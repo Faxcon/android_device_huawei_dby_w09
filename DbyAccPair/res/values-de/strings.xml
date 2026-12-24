@@ -16,4 +16,6 @@
     <string name="pen_battery">Akku: %1$s</string>
     <string name="pen_battery_charging">Akku: %1$s (wird geladen)</string>
     <string name="pairing_accessory">Zubehör wird gekoppelt (%1$s)</string>
+    <string name="histen_title">Histen-Klang</string>
+    <string name="histen_summary">Vollerer Klang aus den eingebauten Lautsprechern</string>
 </resources>

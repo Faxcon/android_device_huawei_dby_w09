@@ -1,0 +1,111 @@
+/*
+ * Copyright (C) 2026 Faxcon
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+package com.dby.accpair;
+
+import android.content.Context;
+import android.database.ContentObserver;
+import android.media.AudioManager;
+import android.media.audiofx.AudioEffect;
+import android.os.Handler;
+import android.provider.Settings;
+import android.util.Log;
+
+import java.util.UUID;
+
+/** Keeps the Histen effect of the audio HAL on the music output while the setting is on. */
+final class HistenHelper {
+    private static final String TAG = "DbyHisten";
+    static final String SETTING = "dby_histen";
+
+    // Same as in histen/HistenEffect.cpp
+    private static final UUID TYPE = UUID.fromString("f7a4ee1c-3f0b-4c1e-9a55-6d1b6b0f7a01");
+    private static final UUID EFFECT = UUID.fromString("2b9d6e52-7c84-4d0e-8f3a-51c0d7e4b902");
+    private static final int OUTPUT_MIX = 0;
+
+    private final Context mContext;
+    private final Handler mHandler;
+    private final AudioManager mAudio;
+    private final ContentObserver mObserver;
+    private AudioEffect mEffect;
+
+    private final AudioManager.AudioServerStateCallback mServerCallback =
+            new AudioManager.AudioServerStateCallback() {
+                @Override
+                public void onAudioServerUp() {
+                    Log.i(TAG, "Audio server restarted");
+                    release();
+                    update();
+                }
+            };
+
+    HistenHelper(Context context, Handler handler) {
+        mContext = context;
+        mHandler = handler;
+        mAudio = context.getSystemService(AudioManager.class);
+        mObserver = new ContentObserver(handler) {
+            @Override
+            public void onChange(boolean selfChange) {
+                update();
+            }
+        };
+    }
+
+    void start() {
+        mHandler.post(() -> {
+            boolean available = isAvailable();
+            Log.i(TAG, "Effect found: " + available);
+            HistenSettingsProvider.setVisible(mContext, available);
+            if (!available) return;
+            mContext.getContentResolver().registerContentObserver(
+                    Settings.Global.getUriFor(SETTING), false, mObserver);
+            mAudio.setAudioServerStateCallback(mHandler::post, mServerCallback);
+            update();
+        });
+    }
+
+    void stop() {
+        mContext.getContentResolver().unregisterContentObserver(mObserver);
+        mAudio.clearAudioServerStateCallback();
+        mHandler.post(this::release);
+    }
+
+    static boolean isOn(Context context) {
+        return Settings.Global.getInt(context.getContentResolver(), SETTING, 0) != 0;
+    }
+
+    private static boolean isAvailable() {
+        AudioEffect.Descriptor[] effects = AudioEffect.queryEffects();
+        if (effects == null) return false;
+        for (AudioEffect.Descriptor effect : effects) {
+            if (EFFECT.equals(effect.uuid)) return true;
+        }
+        return false;
+    }
+
+    private void update() {
+        boolean on = isOn(mContext);
+        if (on == (mEffect != null)) return;
+        if (!on) {
+            release();
+            return;
+        }
+        try {
+            mEffect = new AudioEffect(TYPE, EFFECT, 0 /* priority */, OUTPUT_MIX);
+            Log.i(TAG, "On, result " + mEffect.setEnabled(true));
+        } catch (RuntimeException e) {
+            Log.e(TAG, "Cannot turn on Histen", e);
+            release();
+        }
+    }
+
+    private void release() {
+        if (mEffect == null) return;
+        mEffect.release();
+        mEffect = null;
+        Log.i(TAG, "Off");
+    }
+}

@@ -16,4 +16,6 @@
     <string name="pen_battery">Pil: %1$s</string>
     <string name="pen_battery_charging">Pil: %1$s (şarj oluyor)</string>
     <string name="pairing_accessory">Aksesuar eşleniyor (%1$s)</string>
+    <string name="histen_title">Histen ses</string>
+    <string name="histen_summary">Dahili hoparlörlerden daha dolgun ses</string>
 </resources>

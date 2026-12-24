@@ -16,4 +16,6 @@
     <string name="pen_battery">البطارية: %1$s</string>
     <string name="pen_battery_charging">البطارية: %1$s (جارٍ الشحن)</string>
     <string name="pairing_accessory">جارٍ إقران الملحق (%1$s)</string>
+    <string name="histen_title">صوت Histen</string>
+    <string name="histen_summary">صوت أغنى من مكبرات الصوت المدمجة</string>
 </resources>

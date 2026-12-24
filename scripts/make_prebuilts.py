@@ -8,16 +8,19 @@
 """Make the files of prebuilt/ that come from the stock BOOT and DTBO images.
 
 recovery_dtbo      the stock dtbo image as it is
-dtb.dtb            the stock device trees; the first one gets a ramoops node, for crash logs in pstore
+dtb.dtb            the stock device trees; the first one gets a ramoops node, for crash logs in pstore, and all
+                   get what Dynamic System Updates (DSU) need, see add_dsu()
 boot_ramdisk.gz    the ramdisk of the stock boot image, a part of prebuilt/boot.img
+boot_vbmeta.img    the AVB signature of the stock boot image, for DSU. releasetools.py puts it into boot.img
 Every result has a fixed SHA-256. Existing files are never replaced.
 usage: make_prebuilts.py <ANDROID_ROOT> <dir with BOOT.img and DTBO.img> <prebuilt dir>
 """
 import hashlib, os, struct, subprocess, sys
 SHA256 = {
     "recovery_dtbo": "51a5d7b81bc149765c1b4038e9aba5917392cd7370e029ea9f1b2933a8970c0c",
-    "dtb.dtb": "05bea6abf7fc790c12105303b1c1a29cbcbf38ea09a6ad5f916a5a6569c23160",
+    "dtb.dtb": "063fffb992161afb0673280d61b19621ddaf68f53ae9fe37d68f5f268ee09bfa",
     "boot_ramdisk.gz": "a4b94ff6bb2d9525fa6ad0010d8efa4c6fe2bd49d36956115c26a656b631af3c",
+    "boot_vbmeta.img": "8087901ad35c4a921f6a63e00dc26853322217a33635d2908a5c8fe97abcbc34",
 }
 NODE = """\t\tramoops@b0500000 {
 \t\t\tcompatible = "ramoops";
@@ -31,6 +34,19 @@ NODE = """\t\tramoops@b0500000 {
 
 """
 ANCHOR = "\t\tkerneldump {\n"
+DSU_NODE = """\t\t\t\tboot_emmc {
+\t\t\t\t\tmnt_point = "/boot";
+\t\t\t\t\tdev = "/dev/block/by-name/boot";
+\t\t\t\t\ttype = "emmc";
+\t\t\t\t\tmnt_flags = "defaults";
+\t\t\t\t\tfsmgr_flags = "nofail";
+\t\t\t\t\tstatus = "ok";
+\t\t\t\t};
+
+"""
+DSU_ANCHOR = "\t\t\t\tsystem_ext4 {\n"
+TA_PARTS = ('\t\t\t\tta_parts = "boot,ramdisk,vbmeta_system,vbmeta_vendor,vbmeta_odm,vbmeta_hw_product,preas,preavs,'
+            'vbmeta_cust,dtbo";\n')
 
 
 def read_boot(data):
@@ -47,30 +63,53 @@ def read_boot(data):
     return parts[1], parts[4]
 
 
-def add_ramoops(dtc, data):
-    size, = struct.unpack_from(">I", data, 4)
-    first, rest = data[:size], data[size:]
-    # After the device trees of the three chip revisions comes a small one with only Huawei's checksums
-    keep = 0
-    for _ in range(2):
-        keep += struct.unpack_from(">I", rest, keep + 4)[0]
+def read_vbmeta(data):
+    """AVB signature of a boot image that fills its partition. The AVB footer is in the last 64 bytes."""
+    magic, _, _, _, offset, size = struct.unpack_from(">4sIIQQQ", data, len(data) - 64)
+    if magic != b"AVBf" or data[offset:offset + 4] != b"AVB0":
+        sys.exit("Error: BOOT has no AVB signature")
+    return data[offset:offset + size]
 
+
+def add_dsu(text):
+    """Let the stock first stage init verify the system image of a DSU.
+
+    It insists on AVB for a DSU, also with an unlocked bootloader, but creates no device for vbmeta. Without
+    vbmeta, libavb takes the signature at the end of the boot partition. So make init create that device and
+    ask for no other partition than boot. The normal start does not use either of them.
+    """
+    if text.count(DSU_ANCHOR) != 1 or text.count(TA_PARTS) != 1:
+        sys.exit("Error: no place for the DSU changes in the stock device tree")
+    return text.replace(DSU_ANCHOR, DSU_NODE + DSU_ANCHOR).replace(TA_PARTS, '\t\t\t\tta_parts = "boot";\n')
+
+
+def patch_dtb(dtc, data):
     def run(source, target, stdin):
         return subprocess.run([dtc, "-q", "-I", source, "-O", target], input=stdin, stdout=subprocess.PIPE,
                               check=True).stdout
-    text = run("dtb", "dts", first).decode()
-    if text.count(ANCHOR) != 1:
-        sys.exit("Error: no place for the ramoops node in the stock device tree")
-    return run("dts", "dtb", text.replace(ANCHOR, NODE + ANCHOR).encode()) + rest[:keep]
+    # After the device trees of the three chip revisions comes a small one with only Huawei's checksums
+    out, pos = b"", 0
+    for i in range(3):
+        size, = struct.unpack_from(">I", data, pos + 4)
+        text = run("dtb", "dts", data[pos:pos + size]).decode()
+        pos += size
+        if i == 0:
+            if text.count(ANCHOR) != 1:
+                sys.exit("Error: no place for the ramoops node in the stock device tree")
+            text = text.replace(ANCHOR, NODE + ANCHOR)
+        out += run("dts", "dtb", add_dsu(text).encode())
+    return out
 
 
 def main():
     root, source, prebuilt = sys.argv[1:4]
-    ramdisk, dtb = read_boot(open(os.path.join(source, "BOOT.img"), "rb").read())
+    boot = open(os.path.join(source, "BOOT.img"), "rb").read()
+    ramdisk, dtb = read_boot(boot)
     files = {
         "recovery_dtbo": open(os.path.join(source, "DTBO.img"), "rb").read(),
-        "dtb.dtb": add_ramoops(os.path.join(root, "prebuilts/misc/linux-x86/dtc/dtc"), dtb),
+        "dtb.dtb": patch_dtb(os.path.join(root, "prebuilts/misc/linux-x86/dtc/dtc"), dtb),
         "boot_ramdisk.gz": ramdisk,
+        "boot_vbmeta.img": read_vbmeta(boot),
     }
     for name, data in files.items():
         if hashlib.sha256(data).hexdigest() != SHA256[name]:

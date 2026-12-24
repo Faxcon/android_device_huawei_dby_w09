@@ -34,7 +34,8 @@ In daily use on one tablet, with SELinux enforcing.
 | HDMI output over USB-C | yes |
 | Google apps (GApps), not included | yes, see [Google apps](#google-apps) |
 | Google Cast | yes, needs Google Play services from a GApps package |
-| Off-mode charging screen, DSU | not tested with the current build |
+| DSU (Dynamic System Updates) | yes, tested with Google's Android 12L image; the camera does not work there |
+| Off-mode charging screen | not tested with the current build |
 
 ## Google apps
 
@@ -92,9 +93,10 @@ Put this in `.repo/local_manifests/dby_w09.xml`:
 
    | File | Content |
    |:---|:---|
-   | `dtb.dtb` | Stock DTB with a `ramoops@b0500000` node |
+   | `dtb.dtb` | Stock DTB with a `ramoops@b0500000` node and the changes for DSU, see below |
    | `recovery_dtbo` | Stock `dtbo` image |
    | `boot_ramdisk.gz` | Ramdisk of the stock `boot` image, for `boot.img` below |
+   | `boot_vbmeta.img` | Signature of the stock `boot` image, for DSU, see below |
    | `libcamera_metadata_v30_ho4.so` | Stock `system/lib64/libcamera_metadata.so`, needed by the camera HAL |
 
    `recovery/` is optional: images for "Update recovery", made by `scripts/pack_recovery.py`.
@@ -167,6 +169,10 @@ one come from somebody else:
 - **Huawei's `recovery_vendor` ramdisk replaces files of ours**, among them the SELinux policy. See
   `recovery_sepolicy.mk`.
 - **`VENDOR_SECURITY_PATCH` must stay at the stock value**, the keys of `/data` are bound to it.
+- **DSU needs the stock signature at the end of the `boot` partition.** The stock first stage `init` checks the
+  system image of a DSU with AVB. The build takes care of it: `scripts/make_prebuilts.py` changes the device tree
+  so that `init` finds the signature, and `releasetools.py` puts the signature into every `boot.img`, whatever the
+  size of the kernel. Never do a factory reset inside a DSU, it may delete the keys of the real `/data`.
 - **Stock files expect VNDK 30.** `extract-files.sh` runs `scripts/fixup_blobs.py`, which adapts them.
 
 ## License

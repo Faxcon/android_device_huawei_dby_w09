@@ -13,6 +13,7 @@ libwifi-hal:     HO4 wifi@1.3-service (serves IWifi and starts the built-in driv
                  /proc/wifi_built_in) needs the Huawei build; the name clashes with the AOSP module.
 camera.postproc: asks for 4 HIDL threads after the provider started 6; VNDK 32 aborts on shrinking.
 audio policy:    HO4 loads odm/etc/audio, AOSP loads vendor/etc, whose copy has no HDMI (DisplayPort) output.
+                 It also sends Bluetooth music to the DSP encoder, which is off.
 hdr_engine.xml:  a misspelled closing tag and an encoding that xmllint does not know break the build.
 Histen:          two libraries name one that vendor code can not load and that they do not use.
 audio effects:   add the Histen effect of histen/.
@@ -21,7 +22,7 @@ Old and new names have equal length, so the dynamic string table can be edited i
 Safe to run repeatedly.
 usage: fixup_blobs.py <ANDROID_ROOT> <proprietary dir>
 """
-import glob, hashlib, os, struct, sys
+import glob, hashlib, os, re, struct, sys
 RENAMES = {
     b"libjsoncpp.so\0": b"libjsonv30.so\0",
     b"libprotobuf-cpp-lite.so\0": b"libprotobuf-ho4-lite.so\0",
@@ -139,6 +140,23 @@ if 'tagName="HDMI"' not in text:
     with open(policy, "w") as out:
         out.write(text)
     print("patched: audio policy HDMI output")
+# The Bluetooth stack encodes the music itself (persist.bluetooth.a2dp_offload.disabled), but this
+# policy sends it to the encoder of the audio DSP, which has no session, and the speakers go on
+# playing. Use the "bluetooth" module of the policy that stock reads.
+text = open(policy).read()
+if '<module name="bluetooth"' not in text:
+    stock = open(os.path.join(prop, "vendor/etc/audio/audio_policy_configuration.xml")).read()
+    module, = re.findall(r'        <module name="bluetooth".*?</module>\n', stock, re.S)
+    text, ports = re.subn(r' *<devicePort tagName="BT A2DP (?:Out|Headphones|Speaker)".*?'
+                          r'</devicePort>\n', "", text, flags=re.S)
+    text, routes = re.subn(r' *<route type="mix" sink="BT A2DP (?:Out|Headphones|Speaker)".*?/>\n',
+                           "", text, flags=re.S)
+    anchor = "        <!-- Usb Audio HAL -->\n"
+    assert (ports, routes, text.count(anchor)) == (3, 3, 1), (ports, routes)
+    text = text.replace(anchor, "        <!-- Bluetooth Audio HAL -->\n" + module + "\n" + anchor)
+    with open(policy, "w") as out:
+        out.write(text)
+    print("patched: audio policy Bluetooth output")
 # Libraries that vendor code can not load and that are named without being used. Point the DT_NEEDED
 # entry at another library of the same file.
 UNUSED = {

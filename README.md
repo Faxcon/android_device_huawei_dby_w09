@@ -36,7 +36,7 @@ In daily use on one tablet, with SELinux enforcing.
 | Google apps (GApps), not included | yes, see [Google apps](#google-apps) |
 | Google Cast | yes, needs Google Play services from a GApps package |
 | DSU (Dynamic System Updates) | yes, tested with Google's Android 12L image; the camera does not work there |
-| Off-mode charging screen | not tested with the current build |
+| Off-mode charging | works with a wall charger and a computer; the kernel chooses the charger mode, because the `abl` of our tablet cannot (`CONFIG_INPUT_QPNP_POWER_ON_OFFLINE_CHARGING`). Charging speed not measured |
 
 ## Google apps
 

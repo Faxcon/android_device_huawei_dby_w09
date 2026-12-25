@@ -101,7 +101,7 @@ Put this in `.repo/local_manifests/dby_w09.xml`:
    | `recovery_dtbo` | Stock `dtbo` image |
    | `boot_ramdisk.gz` | Ramdisk of the stock `boot` image, for `boot.img` below |
    | `boot_vbmeta.img` | Signature of the stock `boot` image, for DSU, see below |
-   | `libcamera_metadata_v30_ho4.so` | Stock `system/lib64/libcamera_metadata.so`, needed by the camera HAL |
+   | `libcamera_metadata_v30_ho4.so` | Stock `system/lib64/libcamera_metadata.so`, needed by the camera HAL on LineageOS 19.1, not used here |
 
    `recovery/` is optional: images for "Update recovery", made by `scripts/pack_recovery.py`.
 

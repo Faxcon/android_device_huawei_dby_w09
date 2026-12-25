@@ -1,2 +1,0 @@
-# Allow init to bind-mount stock 32-section libcamera_metadata_v30_ho4.so
-allow init system_lib_file:file mounton;

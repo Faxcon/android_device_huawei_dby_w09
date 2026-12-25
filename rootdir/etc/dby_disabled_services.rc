@@ -12,3 +12,17 @@ service storage_info /vendor/bin/true
     override
     disabled
     oneshot
+
+# Huawei log collector. It calls Thread::run() on an object that no strong pointer owns, which libutils of
+# Android 15 answers with an abort, every 5 seconds. Nothing on LineageOS uses it; it is not in VINTF either.
+service hwhiview-hal-1-0 /vendor/bin/true
+    override
+    disabled
+    oneshot
+
+# AT commands for a modem, which this tablet does not have. Its seccomp policy lacks gettid(), so it
+# restarts all the time.
+service vendor.atfwd /vendor/bin/true
+    override
+    disabled
+    oneshot

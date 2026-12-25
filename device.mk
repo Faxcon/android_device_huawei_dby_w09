@@ -33,7 +33,7 @@ PRODUCT_AAPT_PREF_CONFIG := xhdpi
 TARGET_SCREEN_HEIGHT := 2560
 TARGET_SCREEN_WIDTH := 1600
 
-# Runtime init script, Lineage Health Phase A service & stock 32-section libcamera_metadata.so
+# Runtime init scripts and configuration
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/rootdir/etc/dby_w09.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/dby_w09.rc \
     $(LOCAL_PATH)/rootdir/etc/dby_camera_provider.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/dby_camera_provider.rc \
@@ -51,10 +51,6 @@ PRODUCT_PACKAGES += \
     DbyWifiOverlay \
     native_packages.xml \
     sched_config_cust.xml
-
-ifneq ($(wildcard $(LOCAL_PATH)/prebuilt/libcamera_metadata_v30_ho4.so),)
-PRODUCT_PACKAGES += libcamera_metadata_v30_ho4
-endif
 
 # Histen for the speakers (effect and service in histen/)
 PRODUCT_PACKAGES += \
@@ -98,6 +94,11 @@ PRODUCT_SYSTEM_PROPERTIES += \
     ro.radio.noril=yes \
     ro.vendor.qti.va_odm.support=1 \
     ro.vendor.qti.va_aosp.support=0
+
+# The stock sensor HAL logs every reading of the light sensor as an error, several per second. That pushes
+# everything else out of the log buffer within minutes. "F" also hides the real errors of this tag.
+PRODUCT_SYSTEM_PROPERTIES += \
+    log.tag.sensors-hal=F
 
 
 # Open-source vendor HALs and libraries (built from LineageOS 22.2 / QCOM-CAF source)

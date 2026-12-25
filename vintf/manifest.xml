@@ -376,16 +376,6 @@
         <fqname>@1.0::IHwfs/default</fqname>
     </hal>
     <hal format="hidl">
-        <name>vendor.huawei.hardware.hwhiview</name>
-        <transport>hwbinder</transport>
-        <version>1.0</version>
-        <interface>
-            <name>IHwHiviewInterface</name>
-            <instance>hwhiview_hal</instance>
-        </interface>
-        <fqname>@1.0::IHwHiviewInterface/hwhiview_hal</fqname>
-    </hal>
-    <hal format="hidl">
         <name>vendor.huawei.hardware.hwsched</name>
         <transport>hwbinder</transport>
         <version>1.0</version>

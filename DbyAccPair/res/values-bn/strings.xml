@@ -18,4 +18,15 @@
     <string name="pairing_accessory">অ্যাক্সেসরি পেয়ার করা হচ্ছে (%1$s)</string>
     <string name="histen_title">Histen সাউন্ড</string>
     <string name="histen_summary">বিল্ট-ইন স্পিকার থেকে আরও ভরাট শব্দ</string>
+    <string name="histen_headphones_title">হেডফোনের জন্য Histen</string>
+    <string name="histen_headphones_summary">USB-C পোর্টের হেডফোন</string>
+    <string name="histen_mode">প্লেব্যাক মোড</string>
+    <string name="histen_mode_auto">স্বয়ংক্রিয়</string>
+    <string name="histen_mode_3d">3D সাউন্ড</string>
+    <string name="histen_mode_standard">স্ট্যান্ডার্ড</string>
+    <string name="histen_field">শব্দ ক্ষেত্র</string>
+    <string name="histen_field_near">কাছে</string>
+    <string name="histen_field_front">সামনে</string>
+    <string name="histen_field_wide">প্রশস্ত</string>
+    <string name="histen_field_grand">বড়</string>
 </resources>

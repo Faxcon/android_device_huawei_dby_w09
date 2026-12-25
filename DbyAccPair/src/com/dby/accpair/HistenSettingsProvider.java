@@ -22,7 +22,8 @@ public class HistenSettingsProvider extends SwitchesProvider {
 
     static void setVisible(Context context, boolean visible) {
         for (Class<?> component : new Class<?>[] {
-                HistenSettingsProvider.class, HistenTileService.class}) {
+                HistenSettingsProvider.class, HistenHeadphonesActivity.class,
+                HistenTileService.class}) {
             context.getPackageManager().setComponentEnabledSetting(
                     new ComponentName(context, component),
                     visible ? PackageManager.COMPONENT_ENABLED_STATE_ENABLED

@@ -18,4 +18,16 @@
     <string name="pairing_accessory">Pairing accessory (%1$s)</string>
     <string name="histen_title">Histen sound</string>
     <string name="histen_summary">Fuller sound from the built-in speakers</string>
+    <string name="histen_headphones_title">Histen for headphones</string>
+    <string name="histen_headphones_summary">Headphones on the USB-C port</string>
+    <string name="histen_mode">Playback mode</string>
+    <string name="histen_mode_auto">Automatic</string>
+    <string name="histen_mode_3d">3D sound</string>
+    <string name="histen_mode_standard">Standard</string>
+    <string name="histen_field">Sound field</string>
+    <string name="histen_field_near">Near</string>
+    <string name="histen_field_front">Front</string>
+    <string name="histen_field_wide">Wide</string>
+    <string name="histen_field_grand">Large</string>
+    <string name="histen_mode_hifi" translatable="false">Hi-Fi</string>
 </resources>

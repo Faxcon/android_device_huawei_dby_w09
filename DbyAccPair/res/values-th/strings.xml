@@ -18,4 +18,15 @@
     <string name="pairing_accessory">กำลังจับคู่อุปกรณ์เสริม (%1$s)</string>
     <string name="histen_title">เสียง Histen</string>
     <string name="histen_summary">เสียงที่เต็มอิ่มขึ้นจากลำโพงในตัว</string>
+    <string name="histen_headphones_title">Histen สำหรับหูฟัง</string>
+    <string name="histen_headphones_summary">หูฟังที่พอร์ต USB-C</string>
+    <string name="histen_mode">โหมดการเล่น</string>
+    <string name="histen_mode_auto">อัตโนมัติ</string>
+    <string name="histen_mode_3d">เสียง 3 มิติ</string>
+    <string name="histen_mode_standard">มาตรฐาน</string>
+    <string name="histen_field">สนามเสียง</string>
+    <string name="histen_field_near">ใกล้</string>
+    <string name="histen_field_front">ด้านหน้า</string>
+    <string name="histen_field_wide">กว้าง</string>
+    <string name="histen_field_grand">ใหญ่</string>
 </resources>

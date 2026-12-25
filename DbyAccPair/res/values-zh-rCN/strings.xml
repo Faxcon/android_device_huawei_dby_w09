@@ -18,4 +18,15 @@
     <string name="pairing_accessory">正在配对配件（%1$s）</string>
     <string name="histen_title">Histen 音效</string>
     <string name="histen_summary">让内置扬声器的声音更饱满</string>
+    <string name="histen_headphones_title">耳机 Histen 音效</string>
+    <string name="histen_headphones_summary">连接到 USB-C 接口的耳机</string>
+    <string name="histen_mode">播放模式</string>
+    <string name="histen_mode_auto">自动</string>
+    <string name="histen_mode_3d">3D 音效</string>
+    <string name="histen_mode_standard">标准</string>
+    <string name="histen_field">声场</string>
+    <string name="histen_field_near">近场</string>
+    <string name="histen_field_front">前方</string>
+    <string name="histen_field_wide">宽广</string>
+    <string name="histen_field_grand">宏大</string>
 </resources>

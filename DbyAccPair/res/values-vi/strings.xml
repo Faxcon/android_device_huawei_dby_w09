@@ -18,4 +18,15 @@
     <string name="pairing_accessory">Đang ghép nối phụ kiện (%1$s)</string>
     <string name="histen_title">Âm thanh Histen</string>
     <string name="histen_summary">Âm thanh đầy đặn hơn từ loa tích hợp</string>
+    <string name="histen_headphones_title">Histen cho tai nghe</string>
+    <string name="histen_headphones_summary">Tai nghe cắm cổng USB-C</string>
+    <string name="histen_mode">Chế độ phát</string>
+    <string name="histen_mode_auto">Tự động</string>
+    <string name="histen_mode_3d">Âm thanh 3D</string>
+    <string name="histen_mode_standard">Tiêu chuẩn</string>
+    <string name="histen_field">Trường âm</string>
+    <string name="histen_field_near">Gần</string>
+    <string name="histen_field_front">Phía trước</string>
+    <string name="histen_field_wide">Rộng</string>
+    <string name="histen_field_grand">Lớn</string>
 </resources>

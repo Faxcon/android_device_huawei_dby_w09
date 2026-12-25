@@ -18,4 +18,15 @@
     <string name="pairing_accessory">액세서리 페어링 중(%1$s)</string>
     <string name="histen_title">Histen 사운드</string>
     <string name="histen_summary">내장 스피커에서 더 풍부한 소리를 냅니다</string>
+    <string name="histen_headphones_title">헤드폰용 Histen</string>
+    <string name="histen_headphones_summary">USB-C 포트의 헤드폰</string>
+    <string name="histen_mode">재생 모드</string>
+    <string name="histen_mode_auto">자동</string>
+    <string name="histen_mode_3d">3D 사운드</string>
+    <string name="histen_mode_standard">표준</string>
+    <string name="histen_field">음장</string>
+    <string name="histen_field_near">가까이</string>
+    <string name="histen_field_front">앞</string>
+    <string name="histen_field_wide">넓게</string>
+    <string name="histen_field_grand">크게</string>
 </resources>

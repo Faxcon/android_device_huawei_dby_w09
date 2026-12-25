@@ -18,4 +18,15 @@
     <string name="pairing_accessory">Aksesuar eşleniyor (%1$s)</string>
     <string name="histen_title">Histen ses</string>
     <string name="histen_summary">Dahili hoparlörlerden daha dolgun ses</string>
+    <string name="histen_headphones_title">Kulaklık için Histen</string>
+    <string name="histen_headphones_summary">USB-C bağlantı noktasındaki kulaklıklar</string>
+    <string name="histen_mode">Oynatma modu</string>
+    <string name="histen_mode_auto">Otomatik</string>
+    <string name="histen_mode_3d">3D ses</string>
+    <string name="histen_mode_standard">Standart</string>
+    <string name="histen_field">Ses alanı</string>
+    <string name="histen_field_near">Yakın</string>
+    <string name="histen_field_front">Ön</string>
+    <string name="histen_field_wide">Geniş</string>
+    <string name="histen_field_grand">Büyük</string>
 </resources>

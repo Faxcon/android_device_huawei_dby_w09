@@ -24,11 +24,17 @@ import java.util.UUID;
 final class HistenHelper {
     private static final String TAG = "DbyHisten";
     static final String SETTING = "dby_histen";
+    static final String SETTING_HEADPHONE_MODE = "dby_histen_headphone_mode";
+    static final String SETTING_HEADPHONE_FIELD = "dby_histen_headphone_field";
+    static final int DEFAULT_HEADPHONE_MODE = 0;
+    static final int DEFAULT_HEADPHONE_FIELD = 1;
 
     // Same as in histen/HistenEffect.cpp
     private static final UUID TYPE = UUID.fromString("09e8ede0-ddde-11db-b4f6-0002a5d5c51b");
     private static final UUID EFFECT = UUID.fromString("2b9d6e52-7c84-4d0e-8f3a-51c0d7e4b902");
     private static final int PARAM_VOLUME = 0;
+    private static final int PARAM_HEADPHONE_MODE = 1;
+    private static final int PARAM_HEADPHONE_FIELD = 2;
     private static final int OUTPUT_MIX = 0;
     private static final float MIN_DB = -96f;
 
@@ -77,8 +83,11 @@ final class HistenHelper {
             Log.i(TAG, "Effect found: " + available);
             HistenSettingsProvider.setVisible(mContext, available);
             if (!available) return;
-            mContext.getContentResolver().registerContentObserver(
-                    Settings.Global.getUriFor(SETTING), false, mObserver);
+            for (String setting : new String[] {
+                    SETTING, SETTING_HEADPHONE_MODE, SETTING_HEADPHONE_FIELD}) {
+                mContext.getContentResolver().registerContentObserver(
+                        Settings.Global.getUriFor(setting), false, mObserver);
+            }
             mAudio.setAudioServerStateCallback(mHandler::post, mServerCallback);
             IntentFilter filter = new IntentFilter(AudioManager.VOLUME_CHANGED_ACTION);
             filter.addAction(AudioManager.STREAM_DEVICES_CHANGED_ACTION);
@@ -117,7 +126,10 @@ final class HistenHelper {
 
     private void update() {
         boolean on = isOn(mContext);
-        if (on == (mEffect != null)) return;
+        if (on == (mEffect != null)) {
+            sendHeadphones();
+            return;
+        }
         if (!on) {
             release();
             return;
@@ -125,6 +137,7 @@ final class HistenHelper {
         try {
             mEffect = new AudioEffect(TYPE, EFFECT, 0 /* priority */, OUTPUT_MIX);
             sendVolume();
+            sendHeadphones();
             Log.i(TAG, "On, result " + mEffect.setEnabled(true));
         } catch (RuntimeException e) {
             Log.e(TAG, "Cannot turn on Histen", e);
@@ -141,6 +154,17 @@ final class HistenHelper {
         db = Math.max(MIN_DB, Math.min(0f, db));
         int result = mEffect.setParameter(PARAM_VOLUME, Math.round(db * 100));
         Log.i(TAG, "Volume " + db + " dB, result " + result);
+    }
+
+    private void sendHeadphones() {
+        if (mEffect == null) return;
+        int mode = Settings.Global.getInt(mContext.getContentResolver(),
+                SETTING_HEADPHONE_MODE, DEFAULT_HEADPHONE_MODE);
+        int field = Settings.Global.getInt(mContext.getContentResolver(),
+                SETTING_HEADPHONE_FIELD, DEFAULT_HEADPHONE_FIELD);
+        Log.i(TAG, "Headphones: mode " + mode + ", field " + field + ", result "
+                + mEffect.setParameter(PARAM_HEADPHONE_MODE, mode) + " "
+                + mEffect.setParameter(PARAM_HEADPHONE_FIELD, field));
     }
 
     private void release() {

@@ -18,4 +18,15 @@
     <string name="pairing_accessory">Association de l\'accessoire (%1$s)</string>
     <string name="histen_title">Son Histen</string>
     <string name="histen_summary">Un son plus riche sur les haut-parleurs intégrés</string>
+    <string name="histen_headphones_title">Histen pour casque</string>
+    <string name="histen_headphones_summary">Casque sur le port USB-C</string>
+    <string name="histen_mode">Mode de lecture</string>
+    <string name="histen_mode_auto">Automatique</string>
+    <string name="histen_mode_3d">Son 3D</string>
+    <string name="histen_mode_standard">Standard</string>
+    <string name="histen_field">Champ sonore</string>
+    <string name="histen_field_near">Proche</string>
+    <string name="histen_field_front">Avant</string>
+    <string name="histen_field_wide">Large</string>
+    <string name="histen_field_grand">Grand</string>
 </resources>

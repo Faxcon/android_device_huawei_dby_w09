@@ -18,4 +18,15 @@
     <string name="pairing_accessory">Parowanie akcesorium (%1$s)</string>
     <string name="histen_title">Dźwięk Histen</string>
     <string name="histen_summary">Pełniejszy dźwięk z wbudowanych głośników</string>
+    <string name="histen_headphones_title">Histen dla słuchawek</string>
+    <string name="histen_headphones_summary">Słuchawki w porcie USB-C</string>
+    <string name="histen_mode">Tryb odtwarzania</string>
+    <string name="histen_mode_auto">Automatyczny</string>
+    <string name="histen_mode_3d">Dźwięk 3D</string>
+    <string name="histen_mode_standard">Standardowy</string>
+    <string name="histen_field">Pole dźwiękowe</string>
+    <string name="histen_field_near">Bliskie</string>
+    <string name="histen_field_front">Przednie</string>
+    <string name="histen_field_wide">Szerokie</string>
+    <string name="histen_field_grand">Duże</string>
 </resources>

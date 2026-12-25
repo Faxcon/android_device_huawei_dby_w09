@@ -18,4 +18,15 @@
     <string name="pairing_accessory">Menyambungkan aksesori (%1$s)</string>
     <string name="histen_title">Suara Histen</string>
     <string name="histen_summary">Suara lebih penuh dari speaker bawaan</string>
+    <string name="histen_headphones_title">Histen untuk headphone</string>
+    <string name="histen_headphones_summary">Headphone di port USB-C</string>
+    <string name="histen_mode">Mode pemutaran</string>
+    <string name="histen_mode_auto">Otomatis</string>
+    <string name="histen_mode_3d">Suara 3D</string>
+    <string name="histen_mode_standard">Standar</string>
+    <string name="histen_field">Medan suara</string>
+    <string name="histen_field_near">Dekat</string>
+    <string name="histen_field_front">Depan</string>
+    <string name="histen_field_wide">Lebar</string>
+    <string name="histen_field_grand">Besar</string>
 </resources>

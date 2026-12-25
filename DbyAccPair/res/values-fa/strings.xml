@@ -18,4 +18,15 @@
     <string name="pairing_accessory">در حال مرتبط‌سازی لوازم جانبی (%1$s)</string>
     <string name="histen_title">صدای Histen</string>
     <string name="histen_summary">صدای پرتر از بلندگوهای داخلی</string>
+    <string name="histen_headphones_title">Histen برای هدفون</string>
+    <string name="histen_headphones_summary">هدفون متصل به درگاه USB-C</string>
+    <string name="histen_mode">حالت پخش</string>
+    <string name="histen_mode_auto">خودکار</string>
+    <string name="histen_mode_3d">صدای سه‌بعدی</string>
+    <string name="histen_mode_standard">استاندارد</string>
+    <string name="histen_field">میدان صدا</string>
+    <string name="histen_field_near">نزدیک</string>
+    <string name="histen_field_front">جلو</string>
+    <string name="histen_field_wide">گسترده</string>
+    <string name="histen_field_grand">بزرگ</string>
 </resources>

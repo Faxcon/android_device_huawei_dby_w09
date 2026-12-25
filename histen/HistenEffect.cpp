@@ -29,8 +29,11 @@ constexpr suseconds_t REPLY_TIMEOUT_US = 10000;
 // After an error, play without the effect for this long before the next try. The first try always
 // fails, because the service needs about 50 ms to load the library.
 constexpr uint32_t RETRY_FRAMES = HISTEN_SAMPLE_RATE / 5;
-// Same as in HistenHelper.java. The value is the music volume in 1/100 dB.
+// Same as in HistenHelper.java. The volume is the one of the music, in 1/100 dB.
 constexpr int32_t PARAM_VOLUME = 0;
+constexpr int32_t PARAM_HEADPHONE_MODE = 1;
+constexpr int32_t PARAM_HEADPHONE_FIELD = 2;
+constexpr int32_t HEADPHONE_MODE_HIFI = 2;
 
 const effect_descriptor_t kDescriptor = {
         // SL_IID_VOLUME. AudioFlinger suspends the effects of the output mix as soon as the session of
@@ -43,7 +46,7 @@ const effect_descriptor_t kDescriptor = {
         .flags = EFFECT_FLAG_TYPE_INSERT | EFFECT_FLAG_INSERT_LAST | EFFECT_FLAG_DEVICE_IND,
         .cpuLoad = 50,
         .memoryUsage = 32,
-        .name = "Histen (speaker)",
+        .name = "Histen",
         .implementor = "Faxcon",
 };
 
@@ -51,12 +54,27 @@ struct HistenContext {
     const effect_interface_s* itfe;
     effect_config_t config;
     bool enabled;
-    bool speaker;
+    int32_t output;
     int fd;
     uint32_t retryFrames;
     bool failed;
     std::atomic<float> volume;
+    std::atomic<int32_t> mode;
+    std::atomic<int32_t> field;
 };
+
+// The stock system offers the headphone modes only for wired headphones.
+int32_t outputOf(uint32_t device) {
+    switch (device) {
+        case AUDIO_DEVICE_OUT_SPEAKER:
+            return HISTEN_OUTPUT_SPEAKER;
+        case AUDIO_DEVICE_OUT_USB_HEADSET:
+        case AUDIO_DEVICE_OUT_USB_DEVICE:
+            return HISTEN_OUTPUT_HEADPHONES;
+        default:
+            return HISTEN_OUTPUT_NONE;
+    }
+}
 
 void disconnect(HistenContext* ctx) {
     if (ctx->fd >= 0) close(ctx->fd);
@@ -91,11 +109,11 @@ bool processChunk(HistenContext* ctx, const float* in, float* out, uint32_t fram
         return false;
     }
     if (ctx->fd < 0 && !connect(ctx)) return false;
-    float volume = ctx->volume;
-    iovec iov[] = {{&volume, sizeof(volume)},
+    HistenParams params = {ctx->volume, ctx->output, ctx->mode, ctx->field};
+    iovec iov[] = {{&params, sizeof(params)},
                    {const_cast<float*>(in), static_cast<size_t>(size)}};
     const msghdr msg = {.msg_iov = iov, .msg_iovlen = 2};
-    if (sendmsg(ctx->fd, &msg, MSG_NOSIGNAL) != size + static_cast<ssize_t>(sizeof(volume))) {
+    if (sendmsg(ctx->fd, &msg, MSG_NOSIGNAL) != size + static_cast<ssize_t>(sizeof(params))) {
         fail(ctx, "send");
         return false;
     }
@@ -116,6 +134,8 @@ int32_t effectProcess(effect_handle_t self, audio_buffer_t* in, audio_buffer_t* 
     }
     if (!ctx->enabled) return -ENODATA;
 
+    const bool process = ctx->output == HISTEN_OUTPUT_SPEAKER ||
+                         (ctx->output == HISTEN_OUTPUT_HEADPHONES && ctx->mode != HEADPHONE_MODE_HIFI);
     const bool accumulate = ctx->config.outputCfg.accessMode == EFFECT_BUFFER_ACCESS_ACCUMULATE;
     float chunk[HISTEN_MAX_FRAMES * HISTEN_CHANNELS];
     for (uint32_t done = 0; done < in->frameCount;) {
@@ -125,7 +145,7 @@ int32_t effectProcess(effect_handle_t self, audio_buffer_t* in, audio_buffer_t* 
         const float* src = in->f32 + done * HISTEN_CHANNELS;
         float* dst = out->f32 + done * HISTEN_CHANNELS;
 
-        if (ctx->speaker && processChunk(ctx, src, chunk, frames)) src = chunk;
+        if (process && processChunk(ctx, src, chunk, frames)) src = chunk;
         if (accumulate) {
             for (uint32_t i = 0; i < samples; i++) dst[i] += src[i];
         } else if (src != dst) {
@@ -171,9 +191,21 @@ int setParameter(HistenContext* ctx, uint32_t size, const void* data) {
     }
     memcpy(&param, p->data, sizeof(param));
     memcpy(&value, p->data + sizeof(param), sizeof(value));
-    if (param != PARAM_VOLUME) return -EINVAL;
-    ctx->volume = value / 100.0f;
-    return 0;
+    switch (param) {
+        case PARAM_VOLUME:
+            ctx->volume = value / 100.0f;
+            return 0;
+        case PARAM_HEADPHONE_MODE:
+            if (value < 0 || value > 3) return -EINVAL;
+            ctx->mode = value;
+            return 0;
+        case PARAM_HEADPHONE_FIELD:
+            if (value < 1 || value > 4) return -EINVAL;
+            ctx->field = value;
+            return 0;
+        default:
+            return -EINVAL;
+    }
 }
 
 int32_t effectCommand(effect_handle_t self, uint32_t cmd, uint32_t cmdSize, void* cmdData,
@@ -219,7 +251,7 @@ int32_t effectCommand(effect_handle_t self, uint32_t cmd, uint32_t cmdSize, void
             break;
         case EFFECT_CMD_SET_DEVICE:
             if (cmdData == nullptr || cmdSize != sizeof(uint32_t)) return -EINVAL;
-            ctx->speaker = *static_cast<const uint32_t*>(cmdData) == AUDIO_DEVICE_OUT_SPEAKER;
+            ctx->output = outputOf(*static_cast<const uint32_t*>(cmdData));
             disconnect(ctx);
             break;
         case EFFECT_CMD_SET_VOLUME:
@@ -248,6 +280,7 @@ int32_t createEffect(const effect_uuid_t* uuid, int32_t /*sessionId*/, int32_t /
     if (ctx == nullptr) return -ENOMEM;
     ctx->itfe = &kInterface;
     ctx->fd = -1;
+    ctx->field = 1;
     setDefaultConfig(ctx);
     *handle = reinterpret_cast<effect_handle_t>(ctx);
     return 0;

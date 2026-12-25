@@ -18,4 +18,15 @@
     <string name="pairing_accessory">Подключение аксессуара (%1$s)</string>
     <string name="histen_title">Звук Histen</string>
     <string name="histen_summary">Более насыщенный звук встроенных динамиков</string>
+    <string name="histen_headphones_title">Histen для наушников</string>
+    <string name="histen_headphones_summary">Наушники в разъёме USB-C</string>
+    <string name="histen_mode">Режим воспроизведения</string>
+    <string name="histen_mode_auto">Авто</string>
+    <string name="histen_mode_3d">Объёмный звук 3D</string>
+    <string name="histen_mode_standard">Стандартный</string>
+    <string name="histen_field">Звуковое поле</string>
+    <string name="histen_field_near">Близкое</string>
+    <string name="histen_field_front">Фронтальное</string>
+    <string name="histen_field_wide">Широкое</string>
+    <string name="histen_field_grand">Большое</string>
 </resources>

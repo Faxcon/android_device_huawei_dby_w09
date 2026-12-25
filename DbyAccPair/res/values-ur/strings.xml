@@ -18,4 +18,15 @@
     <string name="pairing_accessory">لوازم کا جوڑا بنایا جا رہا ہے (%1$s)</string>
     <string name="histen_title">Histen آواز</string>
     <string name="histen_summary">بلٹ ان اسپیکرز سے زیادہ بھرپور آواز</string>
+    <string name="histen_headphones_title">ہیڈ فون کے لیے Histen</string>
+    <string name="histen_headphones_summary">USB-C پورٹ پر ہیڈ فون</string>
+    <string name="histen_mode">پلے بیک موڈ</string>
+    <string name="histen_mode_auto">خودکار</string>
+    <string name="histen_mode_3d">3D آواز</string>
+    <string name="histen_mode_standard">معیاری</string>
+    <string name="histen_field">صوتی میدان</string>
+    <string name="histen_field_near">قریب</string>
+    <string name="histen_field_front">سامنے</string>
+    <string name="histen_field_wide">وسیع</string>
+    <string name="histen_field_grand">بڑا</string>
 </resources>

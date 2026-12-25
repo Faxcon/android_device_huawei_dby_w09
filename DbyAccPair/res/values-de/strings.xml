@@ -18,4 +18,15 @@
     <string name="pairing_accessory">Zubehör wird gekoppelt (%1$s)</string>
     <string name="histen_title">Histen-Klang</string>
     <string name="histen_summary">Vollerer Klang aus den eingebauten Lautsprechern</string>
+    <string name="histen_headphones_title">Histen für Kopfhörer</string>
+    <string name="histen_headphones_summary">Kopfhörer am USB-C-Anschluss</string>
+    <string name="histen_mode">Wiedergabemodus</string>
+    <string name="histen_mode_auto">Automatisch</string>
+    <string name="histen_mode_3d">3D-Klang</string>
+    <string name="histen_mode_standard">Standard</string>
+    <string name="histen_field">Klangfeld</string>
+    <string name="histen_field_near">Nah</string>
+    <string name="histen_field_front">Vorne</string>
+    <string name="histen_field_wide">Breit</string>
+    <string name="histen_field_grand">Groß</string>
 </resources>

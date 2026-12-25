@@ -18,4 +18,15 @@
     <string name="pairing_accessory">Pareando acessório (%1$s)</string>
     <string name="histen_title">Som Histen</string>
     <string name="histen_summary">Som mais encorpado nos alto-falantes integrados</string>
+    <string name="histen_headphones_title">Histen para fones de ouvido</string>
+    <string name="histen_headphones_summary">Fones na porta USB-C</string>
+    <string name="histen_mode">Modo de reprodução</string>
+    <string name="histen_mode_auto">Automático</string>
+    <string name="histen_mode_3d">Som 3D</string>
+    <string name="histen_mode_standard">Padrão</string>
+    <string name="histen_field">Campo sonoro</string>
+    <string name="histen_field_near">Próximo</string>
+    <string name="histen_field_front">Frontal</string>
+    <string name="histen_field_wide">Amplo</string>
+    <string name="histen_field_grand">Grande</string>
 </resources>

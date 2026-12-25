@@ -18,4 +18,15 @@
     <string name="pairing_accessory">ऐक्सेसरी जोड़ी जा रही है (%1$s)</string>
     <string name="histen_title">Histen साउंड</string>
     <string name="histen_summary">बिल्ट-इन स्पीकर से बेहतर और भरपूर आवाज़</string>
+    <string name="histen_headphones_title">हेडफ़ोन के लिए Histen</string>
+    <string name="histen_headphones_summary">USB-C पोर्ट पर लगे हेडफ़ोन</string>
+    <string name="histen_mode">प्लेबैक मोड</string>
+    <string name="histen_mode_auto">अपने-आप</string>
+    <string name="histen_mode_3d">3D साउंड</string>
+    <string name="histen_mode_standard">मानक</string>
+    <string name="histen_field">ध्वनि क्षेत्र</string>
+    <string name="histen_field_near">पास</string>
+    <string name="histen_field_front">सामने</string>
+    <string name="histen_field_wide">चौड़ा</string>
+    <string name="histen_field_grand">बड़ा</string>
 </resources>

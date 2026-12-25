@@ -18,4 +18,15 @@
     <string name="pairing_accessory">Accessoire koppelen (%1$s)</string>
     <string name="histen_title">Histen-geluid</string>
     <string name="histen_summary">Voller geluid uit de ingebouwde luidsprekers</string>
+    <string name="histen_headphones_title">Histen voor hoofdtelefoon</string>
+    <string name="histen_headphones_summary">Hoofdtelefoon op de USB-C-poort</string>
+    <string name="histen_mode">Afspeelmodus</string>
+    <string name="histen_mode_auto">Automatisch</string>
+    <string name="histen_mode_3d">3D-geluid</string>
+    <string name="histen_mode_standard">Standaard</string>
+    <string name="histen_field">Geluidsveld</string>
+    <string name="histen_field_near">Dichtbij</string>
+    <string name="histen_field_front">Voor</string>
+    <string name="histen_field_wide">Breed</string>
+    <string name="histen_field_grand">Groot</string>
 </resources>

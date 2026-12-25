@@ -18,4 +18,15 @@
     <string name="pairing_accessory">アクセサリをペア設定しています（%1$s）</string>
     <string name="histen_title">Histen サウンド</string>
     <string name="histen_summary">内蔵スピーカーの音をより豊かにします</string>
+    <string name="histen_headphones_title">ヘッドホン用 Histen</string>
+    <string name="histen_headphones_summary">USB-C ポートのヘッドホン</string>
+    <string name="histen_mode">再生モード</string>
+    <string name="histen_mode_auto">自動</string>
+    <string name="histen_mode_3d">3D サウンド</string>
+    <string name="histen_mode_standard">標準</string>
+    <string name="histen_field">音場</string>
+    <string name="histen_field_near">近い</string>
+    <string name="histen_field_front">前方</string>
+    <string name="histen_field_wide">広い</string>
+    <string name="histen_field_grand">大ホール</string>
 </resources>

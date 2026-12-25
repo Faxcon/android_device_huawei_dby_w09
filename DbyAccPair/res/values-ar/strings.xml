@@ -18,4 +18,15 @@
     <string name="pairing_accessory">جارٍ إقران الملحق (%1$s)</string>
     <string name="histen_title">صوت Histen</string>
     <string name="histen_summary">صوت أغنى من مكبرات الصوت المدمجة</string>
+    <string name="histen_headphones_title">Histen لسماعات الرأس</string>
+    <string name="histen_headphones_summary">سماعات الرأس في منفذ USB-C</string>
+    <string name="histen_mode">وضع التشغيل</string>
+    <string name="histen_mode_auto">تلقائي</string>
+    <string name="histen_mode_3d">صوت ثلاثي الأبعاد</string>
+    <string name="histen_mode_standard">قياسي</string>
+    <string name="histen_field">المجال الصوتي</string>
+    <string name="histen_field_near">قريب</string>
+    <string name="histen_field_front">أمامي</string>
+    <string name="histen_field_wide">واسع</string>
+    <string name="histen_field_grand">كبير</string>
 </resources>

@@ -12,6 +12,7 @@
 #include <log/log.h>
 #include <string.h>
 #include <sys/socket.h>
+#include <sys/uio.h>
 #include <unistd.h>
 
 #include "HistenProtocol.h"
@@ -30,8 +31,9 @@ class Histen {
             return false;
         }
         mSetInt = reinterpret_cast<SetInt>(dlsym(lib, "SwsParamsSetInt"));
+        mSetFloat = reinterpret_cast<SetFloat>(dlsym(lib, "SwsParamsSetFloat"));
         auto play = reinterpret_cast<Play>(dlsym(lib, "SwsOutProcPlaySamples"));
-        if (mSetInt == nullptr || play == nullptr) {
+        if (mSetInt == nullptr || mSetFloat == nullptr || play == nullptr) {
             ALOGE("Histen has no usable interface");
             return false;
         }
@@ -47,37 +49,49 @@ class Histen {
         mSetInt(KEY_PLAYING, 1);
     }
 
+    // The library has five tunings and chooses one by the volume. It ignores a value it already has.
+    void setVolume(float db) { mSetFloat(KEY_VOLUME_DB, db); }
+
     void process(float* samples, int frames) {
         mPlay(samples, frames, HISTEN_CHANNELS, FORMAT_PCM_FLOAT);
     }
 
   private:
     using SetInt = void (*)(int key, int value);
+    using SetFloat = void (*)(int key, float value);
     using Play = void (*)(void* samples, int frames, int channels, int format);
 
     static constexpr int KEY_ENABLE = 0;
     static constexpr int KEY_LOAD = 1;
+    static constexpr int KEY_VOLUME_DB = 11;
     static constexpr int KEY_OUTPUT = 12;
     static constexpr int KEY_PLAYING = 32;
     static constexpr int OUTPUT_SPEAKER = 1;
     static constexpr int FORMAT_PCM_FLOAT = 5;
 
     SetInt mSetInt = nullptr;
+    SetFloat mSetFloat = nullptr;
     Play mPlay = nullptr;
 };
 
 void serve(Histen& histen, int fd) {
     static float samples[HISTEN_MAX_FRAMES * HISTEN_CHANNELS];
+    float volume;
+    iovec iov[] = {{&volume, sizeof(volume)}, {samples, sizeof(samples)}};
+    msghdr msg = {.msg_iov = iov, .msg_iovlen = 2};
 
     histen.start();
     while (true) {
         // MSG_TRUNC returns the real size of the message
-        const ssize_t size = TEMP_FAILURE_RETRY(recv(fd, samples, sizeof(samples), MSG_TRUNC));
-        if (size <= 0) return;
-        if (size > static_cast<ssize_t>(sizeof(samples)) || size % HISTEN_FRAME_SIZE != 0) {
-            ALOGE("Bad message, %zd bytes", size);
+        const ssize_t total = TEMP_FAILURE_RETRY(recvmsg(fd, &msg, MSG_TRUNC));
+        if (total <= 0) return;
+        const ssize_t size = total - static_cast<ssize_t>(sizeof(volume));
+        if (size <= 0 || size > static_cast<ssize_t>(sizeof(samples)) ||
+            size % HISTEN_FRAME_SIZE != 0) {
+            ALOGE("Bad message, %zd bytes", total);
             return;
         }
+        histen.setVolume(volume);
         histen.process(samples, size / HISTEN_FRAME_SIZE);
         if (TEMP_FAILURE_RETRY(send(fd, samples, size, MSG_NOSIGNAL)) != size) return;
     }

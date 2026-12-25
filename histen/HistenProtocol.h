@@ -8,8 +8,9 @@
 
 #include <stdint.h>
 
-// One message holds up to HISTEN_MAX_FRAMES stereo float frames at 48 kHz. The service answers each
-// message with the same number of frames. A new connection starts with a clean state.
+// One message holds the music volume in dB (float) and up to HISTEN_MAX_FRAMES stereo float frames at
+// 48 kHz. The service answers each message with the same number of frames, without the volume. A new
+// connection starts with a clean state.
 
 #define HISTEN_SOCKET "dby_histen"
 

@@ -13,9 +13,11 @@
 #include <string.h>
 #include <sys/socket.h>
 #include <sys/time.h>
+#include <sys/uio.h>
 #include <unistd.h>
 
 #include <algorithm>
+#include <atomic>
 #include <new>
 
 #include "HistenProtocol.h"
@@ -24,8 +26,11 @@ namespace {
 
 // Longer than Histen needs and shorter than the shortest mixer period (18 ms).
 constexpr suseconds_t REPLY_TIMEOUT_US = 10000;
-// After an error, play without the effect for this long before the next try.
-constexpr uint32_t RETRY_FRAMES = 2 * HISTEN_SAMPLE_RATE;
+// After an error, play without the effect for this long before the next try. The first try always
+// fails, because the service needs about 50 ms to load the library.
+constexpr uint32_t RETRY_FRAMES = HISTEN_SAMPLE_RATE / 5;
+// Same as in HistenHelper.java. The value is the music volume in 1/100 dB.
+constexpr int32_t PARAM_VOLUME = 0;
 
 const effect_descriptor_t kDescriptor = {
         // f7a4ee1c-3f0b-4c1e-9a55-6d1b6b0f7a01
@@ -47,6 +52,8 @@ struct HistenContext {
     bool speaker;
     int fd;
     uint32_t retryFrames;
+    bool failed;
+    std::atomic<float> volume;
 };
 
 void disconnect(HistenContext* ctx) {
@@ -55,7 +62,8 @@ void disconnect(HistenContext* ctx) {
 }
 
 void fail(HistenContext* ctx, const char* what) {
-    ALOGW("%s: %s, playing without Histen", what, strerror(errno));
+    ALOGW_IF(!ctx->failed, "%s: %s, playing without Histen", what, strerror(errno));
+    ctx->failed = true;
     disconnect(ctx);
     ctx->retryFrames = RETRY_FRAMES;
 }
@@ -81,7 +89,11 @@ bool processChunk(HistenContext* ctx, const float* in, float* out, uint32_t fram
         return false;
     }
     if (ctx->fd < 0 && !connect(ctx)) return false;
-    if (send(ctx->fd, in, size, MSG_NOSIGNAL) != size) {
+    float volume = ctx->volume;
+    iovec iov[] = {{&volume, sizeof(volume)},
+                   {const_cast<float*>(in), static_cast<size_t>(size)}};
+    const msghdr msg = {.msg_iov = iov, .msg_iovlen = 2};
+    if (sendmsg(ctx->fd, &msg, MSG_NOSIGNAL) != size + static_cast<ssize_t>(sizeof(volume))) {
         fail(ctx, "send");
         return false;
     }
@@ -89,6 +101,8 @@ bool processChunk(HistenContext* ctx, const float* in, float* out, uint32_t fram
         fail(ctx, "receive");
         return false;
     }
+    ALOGI_IF(ctx->failed, "Playing with Histen again");
+    ctx->failed = false;
     return true;
 }
 
@@ -146,6 +160,20 @@ void setDefaultConfig(HistenContext* ctx) {
     ctx->config.outputCfg.accessMode = EFFECT_BUFFER_ACCESS_WRITE;
 }
 
+int setParameter(HistenContext* ctx, uint32_t size, const void* data) {
+    int32_t param, value;
+    const auto* p = static_cast<const effect_param_t*>(data);
+    if (p == nullptr || size < sizeof(*p) + sizeof(param) + sizeof(value) ||
+        p->psize != sizeof(param) || p->vsize != sizeof(value)) {
+        return -EINVAL;
+    }
+    memcpy(&param, p->data, sizeof(param));
+    memcpy(&value, p->data + sizeof(param), sizeof(value));
+    if (param != PARAM_VOLUME) return -EINVAL;
+    ctx->volume = value / 100.0f;
+    return 0;
+}
+
 int32_t effectCommand(effect_handle_t self, uint32_t cmd, uint32_t cmdSize, void* cmdData,
                       uint32_t* replySize, void* replyData) {
     auto* ctx = reinterpret_cast<HistenContext*>(self);
@@ -182,6 +210,10 @@ int32_t effectCommand(effect_handle_t self, uint32_t cmd, uint32_t cmdSize, void
             ctx->retryFrames = 0;
             disconnect(ctx);
             *static_cast<int32_t*>(replyData) = 0;
+            break;
+        case EFFECT_CMD_SET_PARAM:
+            if (!intReply) return -EINVAL;
+            *static_cast<int32_t*>(replyData) = setParameter(ctx, cmdSize, cmdData);
             break;
         case EFFECT_CMD_SET_DEVICE:
             if (cmdData == nullptr || cmdSize != sizeof(uint32_t)) return -EINVAL;

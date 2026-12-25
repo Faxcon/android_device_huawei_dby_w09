@@ -6,8 +6,12 @@
 
 package com.dby.accpair;
 
+import android.content.BroadcastReceiver;
 import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
 import android.database.ContentObserver;
+import android.media.AudioDeviceInfo;
 import android.media.AudioManager;
 import android.media.audiofx.AudioEffect;
 import android.os.Handler;
@@ -24,13 +28,26 @@ final class HistenHelper {
     // Same as in histen/HistenEffect.cpp
     private static final UUID TYPE = UUID.fromString("f7a4ee1c-3f0b-4c1e-9a55-6d1b6b0f7a01");
     private static final UUID EFFECT = UUID.fromString("2b9d6e52-7c84-4d0e-8f3a-51c0d7e4b902");
+    private static final int PARAM_VOLUME = 0;
     private static final int OUTPUT_MIX = 0;
+    private static final float MIN_DB = -96f;
 
     private final Context mContext;
     private final Handler mHandler;
     private final AudioManager mAudio;
     private final ContentObserver mObserver;
+    private boolean mStarted;
     private AudioEffect mEffect;
+
+    private final BroadcastReceiver mVolumeReceiver = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            if (intent.getIntExtra(AudioManager.EXTRA_VOLUME_STREAM_TYPE, -1)
+                    == AudioManager.STREAM_MUSIC) {
+                sendVolume();
+            }
+        }
+    };
 
     private final AudioManager.AudioServerStateCallback mServerCallback =
             new AudioManager.AudioServerStateCallback() {
@@ -63,6 +80,10 @@ final class HistenHelper {
             mContext.getContentResolver().registerContentObserver(
                     Settings.Global.getUriFor(SETTING), false, mObserver);
             mAudio.setAudioServerStateCallback(mHandler::post, mServerCallback);
+            IntentFilter filter = new IntentFilter(AudioManager.VOLUME_CHANGED_ACTION);
+            filter.addAction(AudioManager.STREAM_DEVICES_CHANGED_ACTION);
+            mContext.registerReceiver(mVolumeReceiver, filter, null, mHandler);
+            mStarted = true;
             update();
         });
     }
@@ -70,7 +91,11 @@ final class HistenHelper {
     void stop() {
         mContext.getContentResolver().unregisterContentObserver(mObserver);
         mAudio.clearAudioServerStateCallback();
-        mHandler.post(this::release);
+        mHandler.post(() -> {
+            if (mStarted) mContext.unregisterReceiver(mVolumeReceiver);
+            mStarted = false;
+            release();
+        });
     }
 
     static boolean isOn(Context context) {
@@ -95,11 +120,23 @@ final class HistenHelper {
         }
         try {
             mEffect = new AudioEffect(TYPE, EFFECT, 0 /* priority */, OUTPUT_MIX);
+            sendVolume();
             Log.i(TAG, "On, result " + mEffect.setEnabled(true));
         } catch (RuntimeException e) {
             Log.e(TAG, "Cannot turn on Histen", e);
             release();
         }
+    }
+
+    /** Histen has a tuning for each range of the volume. */
+    private void sendVolume() {
+        if (mEffect == null) return;
+        float db = mAudio.getStreamVolumeDb(AudioManager.STREAM_MUSIC,
+                mAudio.getStreamVolume(AudioManager.STREAM_MUSIC),
+                AudioDeviceInfo.TYPE_BUILTIN_SPEAKER);
+        db = Math.max(MIN_DB, Math.min(0f, db));
+        int result = mEffect.setParameter(PARAM_VOLUME, Math.round(db * 100));
+        Log.i(TAG, "Volume " + db + " dB, result " + result);
     }
 
     private void release() {

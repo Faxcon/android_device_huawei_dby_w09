@@ -7,7 +7,9 @@
 """OTA packaging hooks for DBY-W09.
 
 - super also holds hw_product and cust, which this build does not produce. A stock full OTA starts
-  with remove_all_groups and would delete them, so only resize system, vendor and odm.
+  with remove_all_groups and would delete them, so only resize system, vendor and odm. LineageOS 22.2 also
+  hands an empty partition table to the updater, which writes it when it can not read the one of the tablet.
+  Do not pass it on: the installation has to stop then.
 - The boot image needs the stock ramdisk, but the build system puts an AOSP one into it. Ship
   prebuilt/boot.img if there is one, else pack the kernel of this build with the stock ramdisk.
 - Dynamic System Updates (DSU) need the stock AVB signature at the end of the boot partition. Put it into
@@ -104,6 +106,7 @@ def FullOTA_Assertions(info):
     def resize_only_init(self, *args, **kwargs):
         kwargs["build_without_vendor"] = True
         init(self, *args, **kwargs)
+        self._have_super_empty = False
 
     def our_boot_image(name, *args, **kwargs):
         if name == "boot.img":

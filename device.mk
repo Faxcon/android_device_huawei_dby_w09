@@ -37,6 +37,7 @@ TARGET_SCREEN_WIDTH := 1600
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/rootdir/etc/dby_w09.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/dby_w09.rc \
     $(LOCAL_PATH)/rootdir/etc/dby_camera_provider.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/dby_camera_provider.rc \
+    $(LOCAL_PATH)/rootdir/etc/dby_charging.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/dby_charging.rc \
     $(LOCAL_PATH)/rootdir/etc/dby_recovery_update.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/zz_dby_recovery_update.rc \
     $(LOCAL_PATH)/rootdir/etc/dby_disabled_services.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/zz_dby_disabled_services.rc \
     $(LOCAL_PATH)/rootdir/etc/displayconfig/display_port_129.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/display_port_129.xml \

@@ -1,0 +1,12 @@
+#
+# Copyright (C) 2026 Faxcon
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# "bms_thermal -m 1" limits the charging current while Android starts (fast charging to 1.5 A).
+# Huawei's bms_thermal.rc lifts the limit after the boot, but only if ro.runmode is "normal". Their
+# system sets that property, ours does not. Do not set it here, several HALs change with it.
+on property:sys.boot_completed=1
+    write /sys/class/hw_power/interface/iin_limit "bms_limit all 0"
+    write /sys/class/hw_power/interface/iin_thermal_all "bms_limit all 0"

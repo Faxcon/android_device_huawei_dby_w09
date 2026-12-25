@@ -37,8 +37,8 @@ with open(raw, "w") as out:
               "DBY_RAW_VENDOR_FILES := \\\n" + " \\\n".join("    " + f for f in sorted(files)) + "\n")
 
 blueprint = open(bp).read()
-for name in re.findall(r'name: "((?!dby_vintf_)[^"]+)"', blueprint):
-    blueprint = blueprint.replace(f'name: "{name}"', f'name: "dby_vintf_{name}"')
+for name in re.findall(r'\tname: "((?!dby_vintf_)[^"]+)"', blueprint):
+    blueprint = blueprint.replace(f'\tname: "{name}"', f'\tname: "dby_vintf_{name}"')
     text, count = re.subn(rf"^    {re.escape(name)}(?=(?: \\)?$)", f"    dby_vintf_{name}", text, flags=re.M)
     assert count == 1, name
 # Their files clash as well. The name of a fragment does not matter.

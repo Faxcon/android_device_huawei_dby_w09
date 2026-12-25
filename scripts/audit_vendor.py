@@ -14,8 +14,8 @@ usage: audit_vendor.py <PRODUCT_OUT> <llvm-readelf>
 import collections, functools, glob, os, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 P, RE = sys.argv[1:3]
-VNDK = P + "/system/apex/com.android.vndk.current"
-LL = set(open(glob.glob(VNDK + "/etc/llndk.libraries.*.txt")[0]).read().split())
+# Android 15 has no VNDK: vendor code sees only /vendor, /odm and the LL-NDK of the system
+LL = set(open(P + "/system/etc/llndk.libraries.txt").read().split())
 LL |= {"ld-android.so", "libdl_android.so"}
 # poweropt-service: not startable on stock HO4 either. true: services disabled by our zz_*.rc overrides.
 LABEL_OK = {"/vendor/bin/poweropt-service", "/vendor/bin/true"}
@@ -54,7 +54,7 @@ def labels():
 def dirs(b):
     l = "lib64" if b == 64 else "lib"
     return [f"{P}/odm/{l}", f"{P}/vendor/{l}", f"{P}/vendor/{l}/hw", f"{P}/vendor/{l}/egl", f"{P}/vendor/{l}/mediadrm",
-            f"{P}/vendor/{l}/mediacas", f"{P}/vendor/{l}/camera", f"{P}/vendor/{l}/soundfx", f"{VNDK}/{l}"]
+            f"{P}/vendor/{l}/mediacas", f"{P}/vendor/{l}/camera", f"{P}/vendor/{l}/soundfx"]
 
 def sysdirs(b):
     l = "lib64" if b == 64 else "lib"
@@ -86,7 +86,7 @@ def audit(f):
     while q:
         c = q.pop(0)
         if c.startswith(P + "/system") or c.startswith(P + "/apex"):
-            if not c.startswith(VNDK): continue          # LL-NDK libs load in their own namespace
+            continue          # LL-NDK libs load in their own namespace
         for n in info(c)[1]:
             p = find(n, b)
             if not p: miss.append((n, os.path.basename(c)))
@@ -128,7 +128,7 @@ for b in hw: print("  HWSERVICE", b)
 exe = elfs("/vendor/bin") + elfs("/odm/bin")
 lib = [f for s in ("/vendor/lib", "/vendor/lib64", "/odm/lib", "/odm/lib64") for f in elfs(s) if ".so" in f]
 with ThreadPoolExecutor(12) as e:
-    list(e.map(info, exe + lib + [f"{VNDK}/{l}/{x}" for l in ("lib", "lib64") for x in os.listdir(f"{VNDK}/{l}") if x.endswith(".so")]))
+    list(e.map(info, exe + lib))
 rc = bool(bad) or any(h.startswith("vendor.huawei") for h in hw)
 for kind, fs in (("PROGRAM", exe), ("KUTUPHANE", lib)):
     cnt = 0; fs = [f for f in fs if info(f)]

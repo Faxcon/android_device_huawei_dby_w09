@@ -93,6 +93,11 @@ public class PencilService extends Service {
     private static final long BATTERY_WAIT_MS = 5_000;
     private static final int BATTERY_MAX_RETRIES = 3;
 
+    /** A pairing that fails this soon after docking is tried again. */
+    private static final long BOND_RETRY_WINDOW_MS = 30_000;
+    private static final long BOND_RETRY_DELAY_MS = 1_500;
+    private static final int BOND_MAX_RETRIES = 2;
+
     private enum OpType { WRITE_CHAR, WRITE_DESC }
 
     private static final class GattOp {
@@ -150,6 +155,9 @@ public class PencilService extends Service {
     private WifiCountryHelper mWifiCountry;
     private HistenHelper mHisten;
     private long mPopupUntil = 0;
+    private String mDockedModel = "";
+    private long mBondRetryUntil = 0;
+    private int mBondRetries = 0;
 
     private TpEvent mLastTpParam;
     private final Map<Integer, TpEvent> mLastFreq = new HashMap<>();
@@ -331,6 +339,7 @@ public class PencilService extends Service {
                     mKnownPencilMacs.add(mac);
                 }
                 onPencilDocked(mac);
+                allowBondRetries(model);
             }
             BluetoothAdapter adapter = BluetoothAdapter.getDefaultAdapter();
             if (adapter != null && !adapter.isEnabled()) {
@@ -392,8 +401,46 @@ public class PencilService extends Service {
         if (mac == null) return;
         if (pen) {
             onPencilDocked(mac);
+            allowBondRetries(model);
         }
         initiateBond(mac, model);
+    }
+
+    private void allowBondRetries(String model) {
+        synchronized (mLock) {
+            mDockedModel = model;
+            mBondRetries = 0;
+            mBondRetryUntil = SystemClock.elapsedRealtime() + BOND_RETRY_WINDOW_MS;
+        }
+    }
+
+    private void onPencilBondChanged(BluetoothDevice dev, int state, int previous, int reason) {
+        if (state == BluetoothDevice.BOND_BONDED) {
+            synchronized (mLock) {
+                // Pairing may take longer than the popup waits for the level.
+                if (SystemClock.elapsedRealtime() < mBondRetryUntil) {
+                    mPopupUntil = SystemClock.elapsedRealtime() + POPUP_WAIT_MS;
+                }
+                mBondRetryUntil = 0;
+            }
+            scheduleConnectGatt(dev, 600);
+        } else if (state == BluetoothDevice.BOND_NONE) {
+            // Our connection would keep the unpaired pen connected and in the way of a new pairing.
+            mHandler.removeCallbacksAndEqualMessages(dev.getAddress());
+            disconnectGatt("not paired");
+            synchronized (mLock) {
+                if (previous != BluetoothDevice.BOND_BONDING
+                        || reason == BluetoothDevice.UNBOND_REASON_REMOVED
+                        || SystemClock.elapsedRealtime() >= mBondRetryUntil
+                        || mBondRetries >= BOND_MAX_RETRIES) {
+                    return;
+                }
+                mBondRetries++;
+                Log.i(TAG, "Pairing failed, trying again (#" + mBondRetries + ")");
+            }
+            mHandler.postDelayed(() -> initiateBond(dev.getAddress(), mDockedModel),
+                    BOND_RETRY_DELAY_MS);
+        }
     }
 
     private void initiateBond(String mac, String model) {
@@ -410,7 +457,7 @@ public class PencilService extends Service {
                 Log.i(TAG, "createBond(" + mac + ", model=" + model + ") -> " + ok);
             } else {
                 Log.i(TAG, "Device " + mac + " bondState=" + bond);
-                if (isPencilDevice(dev)) {
+                if (isPencilDevice(dev) && bond == BluetoothDevice.BOND_BONDED) {
                     scheduleConnectGatt(dev, 500);
                 }
             }
@@ -478,11 +525,16 @@ public class PencilService extends Service {
     }
 
     private void scheduleConnectGatt(BluetoothDevice dev, long delayMs) {
-        mHandler.removeCallbacksAndMessages(dev.getAddress());
+        mHandler.removeCallbacksAndEqualMessages(dev.getAddress());
         mHandler.postDelayed(() -> connectGatt(dev), dev.getAddress(), delayMs);
     }
 
     private void connectGatt(BluetoothDevice dev) {
+        // During pairing this would disturb it. BOND_BONDED calls again.
+        if (dev.getBondState() != BluetoothDevice.BOND_BONDED) {
+            Log.i(TAG, "Not paired, no GATT connection to " + dev.getAddress());
+            return;
+        }
         synchronized (mLock) {
             if (mGatt != null && mPencilDevice != null &&
                     dev.getAddress().equals(mPencilDevice.getAddress()) && mHppReady) {
@@ -833,10 +885,11 @@ public class PencilService extends Service {
                 }
             } else if (BluetoothDevice.ACTION_BOND_STATE_CHANGED.equals(action)) {
                 int bs = intent.getIntExtra(BluetoothDevice.EXTRA_BOND_STATE, -1);
-                Log.i(TAG, "Bond state changed: " + dev.getAddress() + " state=" + bs);
-                if (bs == BluetoothDevice.BOND_BONDED) {
-                    scheduleConnectGatt(dev, 600);
-                }
+                int previous = intent.getIntExtra(BluetoothDevice.EXTRA_PREVIOUS_BOND_STATE, -1);
+                int reason = intent.getIntExtra(BluetoothDevice.EXTRA_REASON, -1);
+                Log.i(TAG, "Bond state changed: " + dev.getAddress() + " " + previous + " -> " + bs
+                        + " reason=" + reason);
+                onPencilBondChanged(dev, bs, previous, reason);
             }
         }
     };

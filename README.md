@@ -25,11 +25,12 @@ In daily use on one tablet, with SELinux enforcing.
 | Audio, both cameras, Wi-Fi, Bluetooth, vibration | yes |
 | Hotspot (Wi-Fi 6, 5 GHz) next to a Wi-Fi connection | yes |
 | M-Pencil (2nd generation): pairing, battery, double tap | yes |
-| Magnetic keyboard | yes |
+| Magnetic keyboard, closing its cover turns the screen off | yes |
+| Histen, Huawei's tuning of the speakers (Settings > Sound, off by default) | yes, speakers only |
 | LineageOS Recovery: OTA by `adb sideload`, SD card and Updater app | yes |
 | "Update recovery" in the Updater app | yes |
 | Miracast | partly, some sessions drop after a few seconds |
-| GPS | finds satellites; no assistance data and no network location |
+| GPS | yes; the first fix is slow, there is no assistance data |
 | Night Light and Extra dim, in the display hardware | yes |
 | HDMI output over USB-C | yes |
 | Google apps (GApps), not included | yes, see [Google apps](#google-apps) |
@@ -53,7 +54,7 @@ the tablet. Without the script they are gone after every update: install the pac
 | Path | Repository | Branch |
 |:---|:---|:---|
 | `device/huawei/dby_w09` | `Faxcon/android_device_huawei_dby_w09` | `lineage-19.1` |
-| `kernel/huawei/dby_w09` | [`Faxcon/dby-w09-4.0`](https://github.com/Faxcon/dby-w09-4.0) | `lineage-19.1-4.19.157` |
+| `kernel/huawei/dby_w09` | [`Faxcon/dby-w09-4.0`](https://github.com/Faxcon/dby-w09-4.0) | `lineage-19.1-4.19.325` |
 | `vendor/huawei/dby_w09` | make it with `extract-from-ota.sh`, or [`faxcon/proprietary_vendor_huawei_dby_w09`](https://gitlab.com/faxcon/proprietary_vendor_huawei_dby_w09) on GitLab, if you have access | `lineage-19.1` |
 
 Put this in `.repo/local_manifests/dby_w09.xml`:
@@ -64,7 +65,7 @@ Put this in `.repo/local_manifests/dby_w09.xml`:
   <project name="Faxcon/android_device_huawei_dby_w09" path="device/huawei/dby_w09"
            remote="github" revision="lineage-19.1" />
   <project name="Faxcon/dby-w09-4.0" path="kernel/huawei/dby_w09"
-           remote="github" revision="lineage-19.1-4.19.157" clone-depth="1" />
+           remote="github" revision="lineage-19.1-4.19.325" clone-depth="1" />
 </manifest>
 ```
 
@@ -109,7 +110,9 @@ Put this in `.repo/local_manifests/dby_w09.xml`:
    `Image.gz` and the complete `boot.img` into `prebuilt/`. Then the kernel is not built,
    and the ROM has no kernel modules. Nothing we use needs them.
 
-   The kernel in daily use was built this way, with clang 12.0.7.
+   The kernel in daily use is 4.19.325, branch `lineage-19.1-4.19.325`. It was built with the same clang 12.0.7, but
+   outside the ROM build, and shipped as a tested kernel. Only the older branch `lineage-19.1-4.19.157` was built as
+   part of the ROM so far.
 
 3. Build:
 

@@ -6,6 +6,9 @@
 
 DEVICE_PATH := device/huawei/dby_w09
 
+# One slot only. Android 15 takes every device for A/B unless told otherwise.
+AB_OTA_UPDATER := false
+
 # Architecture
 TARGET_ARCH := arm64
 TARGET_ARCH_VARIANT := armv8-a

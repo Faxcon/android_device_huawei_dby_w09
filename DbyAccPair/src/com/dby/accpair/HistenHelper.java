@@ -26,7 +26,7 @@ final class HistenHelper {
     static final String SETTING = "dby_histen";
 
     // Same as in histen/HistenEffect.cpp
-    private static final UUID TYPE = UUID.fromString("f7a4ee1c-3f0b-4c1e-9a55-6d1b6b0f7a01");
+    private static final UUID TYPE = UUID.fromString("09e8ede0-ddde-11db-b4f6-0002a5d5c51b");
     private static final UUID EFFECT = UUID.fromString("2b9d6e52-7c84-4d0e-8f3a-51c0d7e4b902");
     private static final int PARAM_VOLUME = 0;
     private static final int OUTPUT_MIX = 0;

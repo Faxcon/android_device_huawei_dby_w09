@@ -33,8 +33,10 @@ constexpr uint32_t RETRY_FRAMES = HISTEN_SAMPLE_RATE / 5;
 constexpr int32_t PARAM_VOLUME = 0;
 
 const effect_descriptor_t kDescriptor = {
-        // f7a4ee1c-3f0b-4c1e-9a55-6d1b6b0f7a01
-        .type = {0xf7a4ee1c, 0x3f0b, 0x4c1e, 0x9a55, {0x6d, 0x1b, 0x6b, 0x0f, 0x7a, 0x01}},
+        // SL_IID_VOLUME. AudioFlinger suspends the effects of the output mix as soon as the session of
+        // a track has an effect, and the volume listener of the stock audio_effects.xml is in every
+        // session. It makes an exception for this type, see EffectChain::isEffectEligibleForSuspend().
+        .type = {0x09e8ede0, 0xddde, 0x11db, 0xb4f6, {0x00, 0x02, 0xa5, 0xd5, 0xc5, 0x1b}},
         // 2b9d6e52-7c84-4d0e-8f3a-51c0d7e4b902
         .uuid = {0x2b9d6e52, 0x7c84, 0x4d0e, 0x8f3a, {0x51, 0xc0, 0xd7, 0xe4, 0xb9, 0x02}},
         .apiVersion = EFFECT_CONTROL_API_VERSION,

@@ -9,7 +9,6 @@ package com.dby.accpair;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.pm.PackageManager;
-import android.provider.Settings;
 
 import com.android.settingslib.drawer.SwitchController;
 import com.android.settingslib.drawer.SwitchesProvider;
@@ -17,16 +16,19 @@ import com.android.settingslib.drawer.SwitchesProvider;
 import java.util.Collections;
 import java.util.List;
 
-/** Settings > Sound: Histen for the speakers. */
+/** Settings > Sound: Histen for the speakers. The Quick Settings tile is HistenTileService. */
 public class HistenSettingsProvider extends SwitchesProvider {
     private static final String CATEGORY_SOUND = "com.android.settings.category.ia.sound";
 
     static void setVisible(Context context, boolean visible) {
-        context.getPackageManager().setComponentEnabledSetting(
-                new ComponentName(context, HistenSettingsProvider.class),
-                visible ? PackageManager.COMPONENT_ENABLED_STATE_ENABLED
-                        : PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
-                PackageManager.DONT_KILL_APP);
+        for (Class<?> component : new Class<?>[] {
+                HistenSettingsProvider.class, HistenTileService.class}) {
+            context.getPackageManager().setComponentEnabledSetting(
+                    new ComponentName(context, component),
+                    visible ? PackageManager.COMPONENT_ENABLED_STATE_ENABLED
+                            : PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
+                    PackageManager.DONT_KILL_APP);
+        }
     }
 
     @Override
@@ -54,8 +56,7 @@ public class HistenSettingsProvider extends SwitchesProvider {
 
         @Override
         protected boolean onCheckedChanged(boolean checked) {
-            return Settings.Global.putInt(getContext().getContentResolver(),
-                    HistenHelper.SETTING, checked ? 1 : 0);
+            return HistenHelper.setOn(getContext(), checked);
         }
 
         @Override

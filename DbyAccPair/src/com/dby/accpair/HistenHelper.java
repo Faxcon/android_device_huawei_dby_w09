@@ -102,6 +102,10 @@ final class HistenHelper {
         return Settings.Global.getInt(context.getContentResolver(), SETTING, 0) != 0;
     }
 
+    static boolean setOn(Context context, boolean on) {
+        return Settings.Global.putInt(context.getContentResolver(), SETTING, on ? 1 : 0);
+    }
+
     private static boolean isAvailable() {
         AudioEffect.Descriptor[] effects = AudioEffect.queryEffects();
         if (effects == null) return false;

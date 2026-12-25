@@ -34,3 +34,5 @@ write_makefiles "${MY_DIR}/proprietary-files.txt" true
 
 # Finish
 write_footers
+
+"${MY_DIR}/scripts/adapt_vendor_mk.py" "${ANDROID_ROOT}/vendor/${VENDOR}/${DEVICE}"

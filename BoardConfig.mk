@@ -120,12 +120,5 @@ BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 # Allow Hexagon/QDSP6 and closed-source HO4 ELF blobs in PRODUCT_COPY_FILES during bring-up
 BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
 
-# Lineage Health Charging Control (Phase B vendor service defaults; Phase A uses system-side service.dby)
-TARGET_HEALTH_CHARGING_CONTROL_SUPPORTS_TOGGLE := true
-TARGET_HEALTH_CHARGING_CONTROL_SUPPORTS_BYPASS := false
-TARGET_HEALTH_CHARGING_CONTROL_CHARGING_PATH := /sys/class/power_supply/battery/charging_enabled
-TARGET_HEALTH_CHARGING_CONTROL_CHARGING_ENABLED := 1
-TARGET_HEALTH_CHARGING_CONTROL_CHARGING_DISABLED := 0
-
 # The bootloader is unlocked and the stock vbmeta stays in place
 BOARD_AVB_ENABLE := false

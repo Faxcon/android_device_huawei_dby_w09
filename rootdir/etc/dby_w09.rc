@@ -2,9 +2,9 @@
 
 on post-fs
     # Stock libcamera_huawei_hal3.so iterates 32 entries in camera_metadata_section_names
-    # (AOSP VNDK v32 has 30 entries -> SIGSEGV at index 30). Bind-mount stock 32-entry
+    # (the AOSP library has other entries -> SIGSEGV at index 30). Bind-mount stock 32-entry
     # libcamera_metadata.so before vendor.camera-provider-2-4 starts in class hal.
-    mount none /system/lib64/libcamera_metadata_v30_ho4.so /apex/com.android.vndk.v32/lib64/libcamera_metadata.so bind
+    mount none /system/lib64/libcamera_metadata_v30_ho4.so /vendor/lib64/libcamera_metadata.so bind
 
 on boot
     # UART is disabled in bootloader; stop console service so AMS skips "Serial console enabled".

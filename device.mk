@@ -6,9 +6,16 @@
 
 LOCAL_PATH := device/huawei/dby_w09
 
-# Shipping / VNDK API levels (stock first_api_level=29, vendor=30, system=31)
+# Shipping API level (stock first_api_level=29, vendor=30, system=31)
 PRODUCT_SHIPPING_API_LEVEL := 29
-PRODUCT_EXTRA_VNDK_VERSIONS := 30
+
+# The kernel has no userfaultfd
+PRODUCT_ENABLE_UFFD_GC := false
+
+# Only these source HALs. Display, media and audio HALs are the stock ones and have the same file names.
+PRODUCT_SOONG_NAMESPACES += \
+    hardware/qcom-caf/thermal-legacy-um \
+    hardware/qcom-caf/wlan
 
 # Dynamic partitions
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
@@ -89,7 +96,7 @@ PRODUCT_SYSTEM_PROPERTIES += \
     ro.vendor.qti.va_aosp.support=0
 
 
-# Open-source vendor HALs and libraries (built from LineageOS 19.1 / QCOM-CAF source)
+# Open-source vendor HALs and libraries (built from LineageOS 22.2 / QCOM-CAF source)
 PRODUCT_PACKAGES += \
     android.hardware.atrace@1.0-service \
     android.hardware.audio.common-util \
@@ -122,7 +129,7 @@ PRODUCT_PACKAGES += \
     android.hardware.soundtrigger@2.1-impl \
     android.hardware.soundtrigger@2.2-impl \
     android.hardware.soundtrigger@2.3-impl \
-    android.hardware.thermal@2.0-service.qti \
+    android.hardware.thermal-service.qti \
     audio.bluetooth.default \
     audio.r_submix.default \
     audio.usb.default \
@@ -135,7 +142,7 @@ PRODUCT_PACKAGES += \
     camera.device@3.5-impl \
     camera.device@3.6-external-impl \
     com.dsi.ant@1.0.vendor \
-    com.qualcomm.qti.bluetooth_audio@1.0.vendor \
+    CneApp.libvndfwk_detect_jni.qti_symlink \
     cplay \
     libalsautils \
     libavservices_minijail.vendor \
@@ -149,15 +156,12 @@ PRODUCT_PACKAGES += \
     libdrm.vendor \
     libhidltransport.vendor \
     libhwbinder.vendor \
-    libjson \
     libkeystore-engine-wifi-hidl \
     libkeystore-wifi-hidl \
     libnbaio_mono \
     libnetfilter_conntrack \
     libnfnetlink \
-    libparameter.vendor \
     libqti_vndfwk_detect.vendor \
-    libremote-processor.vendor \
     libsensorndkbridge \
     libstagefright_bufferpool@2.0.1.vendor \
     libstagefright_softomx.vendor \
@@ -182,7 +186,6 @@ PRODUCT_PACKAGES += \
     vendor.display.config@1.8.vendor \
     vendor.display.config@1.9.vendor \
     vendor.display.config@2.0.vendor \
-    vendor.nxp.hardware.nfc@2.0.vendor \
     vendor.qti.hardware.bluetooth_audio@2.0.vendor \
     vendor.qti.hardware.bluetooth_audio@2.1.vendor \
     vendor.qti.hardware.btconfigstore@1.0.vendor \
@@ -190,7 +193,6 @@ PRODUCT_PACKAGES += \
     vendor.qti.hardware.camera.device@1.0.vendor \
     vendor.qti.hardware.camera.postproc@1.0.vendor \
     vendor.qti.hardware.capabilityconfigstore@1.0.vendor \
-    vendor.qti.hardware.cryptfshw@1.0.vendor \
     vendor.qti.hardware.display.allocator@1.0.vendor \
     vendor.qti.hardware.display.allocator@3.0.vendor \
     vendor.qti.hardware.display.allocator@4.0.vendor \
@@ -281,10 +283,83 @@ PRODUCT_PACKAGES += \
     android.hidl.memory.block@1.0.vendor \
     android.system.net.netd@1.1.vendor
 
+# Remote file system of the DSPs
+PRODUCT_PACKAGES += \
+    rfs_apq_gnss_hlos_symlink \
+    rfs_apq_gnss_ramdumps_symlink \
+    rfs_apq_gnss_readonly_firmware_symlink \
+    rfs_apq_gnss_readonly_vendor_firmware_symlink \
+    rfs_apq_gnss_readwrite_symlink \
+    rfs_apq_gnss_shared_symlink \
+    rfs_mdm_adsp_hlos_symlink \
+    rfs_mdm_adsp_ramdumps_symlink \
+    rfs_mdm_adsp_readonly_firmware_symlink \
+    rfs_mdm_adsp_readonly_vendor_firmware_symlink \
+    rfs_mdm_adsp_readwrite_symlink \
+    rfs_mdm_adsp_shared_symlink \
+    rfs_mdm_cdsp_hlos_symlink \
+    rfs_mdm_cdsp_ramdumps_symlink \
+    rfs_mdm_cdsp_readonly_firmware_symlink \
+    rfs_mdm_cdsp_readonly_vendor_firmware_symlink \
+    rfs_mdm_cdsp_readwrite_symlink \
+    rfs_mdm_cdsp_shared_symlink \
+    rfs_mdm_mpss_hlos_symlink \
+    rfs_mdm_mpss_ramdumps_symlink \
+    rfs_mdm_mpss_readonly_vendor_firmware_symlink \
+    rfs_mdm_mpss_readwrite_symlink \
+    rfs_mdm_mpss_shared_symlink \
+    rfs_mdm_slpi_hlos_symlink \
+    rfs_mdm_slpi_ramdumps_symlink \
+    rfs_mdm_slpi_readonly_firmware_symlink \
+    rfs_mdm_slpi_readonly_vendor_firmware_symlink \
+    rfs_mdm_slpi_readwrite_symlink \
+    rfs_mdm_slpi_shared_symlink \
+    rfs_mdm_tn_hlos_symlink \
+    rfs_mdm_tn_ramdumps_symlink \
+    rfs_mdm_tn_readonly_firmware_symlink \
+    rfs_mdm_tn_readonly_vendor_firmware_symlink \
+    rfs_mdm_tn_readwrite_symlink \
+    rfs_mdm_tn_shared_symlink \
+    rfs_mdm_wpss_hlos_symlink \
+    rfs_mdm_wpss_ramdumps_symlink \
+    rfs_mdm_wpss_readonly_firmware_symlink \
+    rfs_mdm_wpss_readonly_vendor_firmware_symlink \
+    rfs_mdm_wpss_readwrite_symlink \
+    rfs_mdm_wpss_shared_symlink \
+    rfs_msm_adsp_hlos_symlink \
+    rfs_msm_adsp_ramdumps_symlink \
+    rfs_msm_adsp_readonly_firmware_symlink \
+    rfs_msm_adsp_readonly_vendor_firmware_symlink \
+    rfs_msm_adsp_readwrite_symlink \
+    rfs_msm_adsp_shared_symlink \
+    rfs_msm_cdsp_hlos_symlink \
+    rfs_msm_cdsp_ramdumps_symlink \
+    rfs_msm_cdsp_readonly_firmware_symlink \
+    rfs_msm_cdsp_readonly_vendor_firmware_symlink \
+    rfs_msm_cdsp_readwrite_symlink \
+    rfs_msm_cdsp_shared_symlink \
+    rfs_msm_mpss_hlos_symlink \
+    rfs_msm_mpss_ramdumps_symlink \
+    rfs_msm_mpss_readonly_firmware_symlink \
+    rfs_msm_mpss_readonly_vendor_firmware_symlink \
+    rfs_msm_mpss_readwrite_symlink \
+    rfs_msm_mpss_shared_symlink \
+    rfs_msm_slpi_hlos_symlink \
+    rfs_msm_slpi_ramdumps_symlink \
+    rfs_msm_slpi_readonly_firmware_symlink \
+    rfs_msm_slpi_readonly_vendor_firmware_symlink \
+    rfs_msm_slpi_readwrite_symlink \
+    rfs_msm_slpi_shared_symlink \
+    rfs_msm_wpss_hlos_symlink \
+    rfs_msm_wpss_ramdumps_symlink \
+    rfs_msm_wpss_readonly_firmware_symlink \
+    rfs_msm_wpss_readonly_vendor_firmware_symlink \
+    rfs_msm_wpss_readwrite_symlink \
+    rfs_msm_wpss_shared_symlink
+
 # VNDK 30 libjsoncpp for HO4 blobs (generated by scripts/fixup_blobs.py)
 ifneq ($(wildcard vendor/huawei/dby_w09/proprietary/vendor/lib64/libjsonv30.so),)
 PRODUCT_COPY_FILES += \
-    vendor/huawei/dby_w09/proprietary/vendor/lib/libjsonv30.so:$(TARGET_COPY_OUT_VENDOR)/lib/libjsonv30.so \
     vendor/huawei/dby_w09/proprietary/vendor/lib64/libjsonv30.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libjsonv30.so
 endif
 

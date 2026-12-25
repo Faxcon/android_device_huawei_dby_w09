@@ -11,6 +11,8 @@ libjsoncpp:      VNDK 32 dropped Json::Value::operator=(Value) and Value(long lo
 libprotobuf-cpp: the unsuffixed stock HO4 build clashes with an AOSP module (which has an older ABI).
 libwifi-hal:     HO4 wifi@1.3-service (serves IWifi and starts the built-in driver through
                  /proc/wifi_built_in) needs the Huawei build; the name clashes with the AOSP module.
+libwpa_client:   the HO4 build has the same name as the AOSP module, like the program wpa_supplicant.
+libjson:         a Qualcomm library, but LineageOS 22.2 has json-c under that name.
 camera.postproc: asks for 4 HIDL threads after the provider started 6; VNDK 32 aborts on shrinking.
 audio policy:    HO4 loads odm/etc/audio, AOSP loads vendor/etc, whose copy has no HDMI (DisplayPort) output.
                  It also sends Bluetooth music to the DSP encoder, which is off.
@@ -28,6 +30,8 @@ RENAMES = {
     b"libprotobuf-cpp-lite.so\0": b"libprotobuf-ho4-lite.so\0",
     b"libprotobuf-cpp-full.so\0": b"libprotobuf-ho4-full.so\0",
     b"libwifi-hal.so\0": b"libwifi-ho4.so\0",
+    b"libwpa_client.so\0": b"libwpa_cl_ho4.so\0",
+    b"libjson.so\0": b"libjsho.so\0",
     # Vendor properties need a vendor prefix to get an SELinux label
     b"hw_mc.wifi.support_sapcoexist\0": b"vendor.hwwifi.sap_sta_coexist\0",
 }
@@ -196,3 +200,13 @@ if "libdbyhisten.so" not in text:
     with open(effects, "w") as out:
         out.write(text)
     print("patched: audio effects")
+# The Huawei build of wpa_supplicant has its own name, see proprietary-files.txt
+for f in ("android.hardware.wifi.supplicant-service.rc", "hw/init.qcom.rc"):
+    path = os.path.join(prop, "vendor/etc/init", f)
+    text = open(path, newline="").read()
+    new = re.sub(r"(/vendor/bin/hw/wpa_supplicant)(?= )", r"\1_ho4", text)
+    assert "wpa_supplicant_ho4 " in new, f
+    if new != text:
+        with open(path, "w", newline="") as out:
+            out.write(new)
+        print("patched: wpa_supplicant in", f)

@@ -69,10 +69,6 @@
         <item>0</item>
         <item>42</item>
     </integer-array>
-    <integer-array name="config_calendarDateVibePattern">
-        <item>0</item>
-        <item>42</item>
-    </integer-array>
 
     <!-- Miracast source (libstagefright_wfd over Wi-Fi Direct) -->
     <bool name="config_enableWifiDisplay">true</bool>

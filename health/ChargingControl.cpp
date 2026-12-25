@@ -80,6 +80,18 @@ ndk::ScopedAStatus ChargingControl::setChargingDeadline(int64_t /* deadline */) 
     return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
 }
 
+ndk::ScopedAStatus ChargingControl::getChargingDeadline(int64_t* /* _aidl_return */) {
+    return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
+}
+
+ndk::ScopedAStatus ChargingControl::getChargingLimit(ChargingLimitInfo* /* _aidl_return */) {
+    return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
+}
+
+ndk::ScopedAStatus ChargingControl::setChargingLimit(const ChargingLimitInfo& /* limit */) {
+    return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
+}
+
 ndk::ScopedAStatus ChargingControl::getSupportedMode(int* _aidl_return) {
     *_aidl_return = mChargingEnabledNode ? static_cast<int>(ChargingControlSupportedMode::TOGGLE) : 0;
     return ndk::ScopedAStatus::ok();

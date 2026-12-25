@@ -17,6 +17,9 @@ PRODUCT_SOONG_NAMESPACES += \
     hardware/qcom-caf/thermal-legacy-um \
     hardware/qcom-caf/wlan
 
+# The kernel has no thermal netlink events
+$(call soong_config_set,qti_thermal,netlink,false)
+
 # Dynamic partitions
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
 

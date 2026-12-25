@@ -210,3 +210,10 @@ for f in ("android.hardware.wifi.supplicant-service.rc", "hw/init.qcom.rc"):
         with open(path, "w", newline="") as out:
             out.write(new)
         print("patched: wpa_supplicant in", f)
+# init of Android 15 accepts one user only
+path = os.path.join(prop, "vendor/etc/init/vendor.huawei.hardware.hwupdate@1.0-service.rc")
+text = open(path, newline="").read()
+if "user root system" in text:
+    with open(path, "w", newline="") as out:
+        out.write(text.replace("user root system", "user root"))
+    print("patched: hwupdate service")

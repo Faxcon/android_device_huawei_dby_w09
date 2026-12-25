@@ -886,7 +886,7 @@ public class PencilService extends Service {
             } else if (BluetoothDevice.ACTION_BOND_STATE_CHANGED.equals(action)) {
                 int bs = intent.getIntExtra(BluetoothDevice.EXTRA_BOND_STATE, -1);
                 int previous = intent.getIntExtra(BluetoothDevice.EXTRA_PREVIOUS_BOND_STATE, -1);
-                int reason = intent.getIntExtra(BluetoothDevice.EXTRA_REASON, -1);
+                int reason = intent.getIntExtra(BluetoothDevice.EXTRA_UNBOND_REASON, -1);
                 Log.i(TAG, "Bond state changed: " + dev.getAddress() + " " + previous + " -> " + bs
                         + " reason=" + reason);
                 onPencilBondChanged(dev, bs, previous, reason);

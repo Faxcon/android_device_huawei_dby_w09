@@ -13,6 +13,7 @@ import android.provider.Settings;
 import android.util.Log;
 import android.view.InputDevice;
 
+import com.android.settingslib.drawer.EntryController;
 import com.android.settingslib.drawer.SwitchController;
 import com.android.settingslib.drawer.SwitchesProvider;
 
@@ -60,10 +61,13 @@ public class CoverSettingsProvider extends SwitchesProvider {
         }
 
         @Override
-        protected MetaData getMetaData() {
-            return new MetaData(CATEGORY_DISPLAY)
-                    .setTitle(R.string.cover_sleep_title)
-                    .setSummary(R.string.cover_sleep_summary);
+        protected EntryController.MetaData getMetaData() {
+            // Android 15: the MetaData setters return EntryController.MetaData, so a
+            // SwitchController.MetaData cannot be built by chaining them.
+            EntryController.MetaData metaData = new EntryController.MetaData(CATEGORY_DISPLAY);
+            metaData.setTitle(R.string.cover_sleep_title);
+            metaData.setSummary(R.string.cover_sleep_summary);
+            return metaData;
         }
 
         @Override

@@ -1604,9 +1604,7 @@ vendor/lib/libhilog.so
 vendor/lib/libhitrace.so
 vendor/lib/libhiview.so
 vendor/lib/libprotobuf-cpp-full.so:vendor/lib/libprotobuf-ho4-full.so
-vendor/lib/libprotobuf-cpp-full-3.9.1.so
 vendor/lib/libprotobuf-cpp-lite.so:vendor/lib/libprotobuf-ho4-lite.so
-vendor/lib/libprotobuf-cpp-lite-3.9.1.so
 vendor/lib/libhta_hexagon_runtime.so
 vendor/lib/libhuaweicust.so
 vendor/lib/libhw_display_effect.so
@@ -2428,9 +2426,7 @@ vendor/lib64/libhistogram.so
 vendor/lib64/libhitrace.so
 vendor/lib64/libhiview.so
 vendor/lib64/libprotobuf-cpp-full.so:vendor/lib64/libprotobuf-ho4-full.so
-vendor/lib64/libprotobuf-cpp-full-3.9.1.so
 vendor/lib64/libprotobuf-cpp-lite.so:vendor/lib64/libprotobuf-ho4-lite.so
-vendor/lib64/libprotobuf-cpp-lite-3.9.1.so
 vendor/lib64/libhta.so
 vendor/lib64/libhta_hexagon_runtime.so
 vendor/lib64/libhuaweicust.so

@@ -53,7 +53,7 @@ type teecdaemon_hwservice, hwservice_manager_type, vendor_hwservice_type;
 type untrusted_app_visible_qcom_hwservice, hwservice_manager_type, vendor_hwservice_type;
 
 type aptouch_daemon_service, vndservice_manager_type;
-type battery_soh_service, service_manager_type, vendor_service;
+type battery_soh_service, service_manager_type;
 
 vendor_restricted_prop(hal_gnss_unicore_prop)
 vendor_restricted_prop(hal_nfc_prop)

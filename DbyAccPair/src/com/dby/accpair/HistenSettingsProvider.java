@@ -10,6 +10,7 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.pm.PackageManager;
 
+import com.android.settingslib.drawer.EntryController;
 import com.android.settingslib.drawer.SwitchController;
 import com.android.settingslib.drawer.SwitchesProvider;
 
@@ -44,10 +45,13 @@ public class HistenSettingsProvider extends SwitchesProvider {
         }
 
         @Override
-        protected MetaData getMetaData() {
-            return new MetaData(CATEGORY_SOUND)
-                    .setTitle(R.string.histen_title)
-                    .setSummary(R.string.histen_summary);
+        protected EntryController.MetaData getMetaData() {
+            // Android 15: the MetaData setters return EntryController.MetaData, so a
+            // SwitchController.MetaData cannot be built by chaining them.
+            EntryController.MetaData metaData = new EntryController.MetaData(CATEGORY_SOUND);
+            metaData.setTitle(R.string.histen_title);
+            metaData.setSummary(R.string.histen_summary);
+            return metaData;
         }
 
         @Override

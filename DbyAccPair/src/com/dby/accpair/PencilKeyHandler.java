@@ -47,7 +47,7 @@ public class PencilKeyHandler implements DeviceKeyHandler {
     public KeyEvent handleKeyEvent(KeyEvent event) {
         if (event.getScanCode() == SCANCODE_F20 && event.getAction() == KeyEvent.ACTION_DOWN
                 && event.getRepeatCount() == 0 && isPencil(event.getDevice())
-                && isDoublePress(event.getEventTimeNano())) {
+                && isDoublePress(event.getEventTimeNanos())) {
             mHandler.post(this::sendDoublePress);
         }
         return event;

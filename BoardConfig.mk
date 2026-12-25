@@ -108,6 +108,9 @@ TARGET_FS_CONFIG_GEN += $(DEVICE_PATH)/config.fs
 # Vendor properties override (density=392, Wi-Fi-only, va_odm=1/va_aosp=0)
 TARGET_VENDOR_PROP += $(DEVICE_PATH)/vendor.prop
 
+# Product properties (BPF kernel version)
+TARGET_PRODUCT_PROP += $(DEVICE_PATH)/product.prop
+
 # VINTF (device-owned copies for clean version control)
 DEVICE_MANIFEST_FILE += $(DEVICE_PATH)/vintf/manifest.xml
 DEVICE_MANIFEST_FILE += $(DEVICE_PATH)/vintf/manifest_ho4_fragments.xml
@@ -117,6 +120,7 @@ ODM_MANIFEST_FILES += $(DEVICE_PATH)/vintf/odm_manifest.xml
 
 # SELinux policies (private system_ext + clean source-compiled vendor policy)
 include device/qcom/sepolicy_vndr/SEPolicy.mk
+include device/lineage/sepolicy/libion/sepolicy.mk
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private
 SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/public
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor

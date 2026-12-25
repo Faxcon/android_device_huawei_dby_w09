@@ -38,7 +38,8 @@ def labels():
             t = l.split()
             if len(t) >= 2 and l[0] != "#": rules.append((re.compile(t[0]), t[-1]))
     cil = "".join(open(b + "_sepolicy.cil").read() for b in se)
-    trans = {re.sub(r"_\d+_0$", "", m) for m in re.findall(r"\(typetransition init(?:_\d+_0)? (\S+) process", cil)}
+    trans = {re.sub(r"_(?:\d+_0|\d{6})$", "", m)
+             for m in re.findall(r"\(typetransition init(?:_\d+_0|_\d{6})? (\S+) process", cil)}
     types = set(re.findall(r"^\(type (\S+)\)", cil, re.M))
     bad = []
     for s, (p, sl) in sorted(svc.items()):

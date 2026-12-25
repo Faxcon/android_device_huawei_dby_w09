@@ -26,8 +26,12 @@ endif
 # Files that must not be in PRODUCT_COPY_FILES, see scripts/adapt_vendor_mk.py
 include vendor/huawei/dby_w09/raw-files.mk
 
-# VNDK 30 libjsoncpp for HO4 blobs, see device.mk
-DBY_RAW_VENDOR_FILES += vendor/huawei/dby_w09/proprietary/vendor/lib/libjsonv30.so:lib/libjsonv30.so
+# VNDK 30 libraries for HO4 blobs, see device.mk
+DBY_RAW_VENDOR_FILES += \
+    vendor/huawei/dby_w09/proprietary/vendor/lib/libbs30.so:lib/libbs30.so \
+    vendor/huawei/dby_w09/proprietary/vendor/lib/libcryp30.so:lib/libcryp30.so \
+    vendor/huawei/dby_w09/proprietary/vendor/lib/libjsonv30.so:lib/libjsonv30.so \
+    vendor/huawei/dby_w09/proprietary/vendor/lib/libs30.so:lib/libs30.so
 
 $(foreach pair,$(DBY_RAW_VENDOR_FILES), \
     $(eval _src := $(call word-colon,1,$(pair))) \

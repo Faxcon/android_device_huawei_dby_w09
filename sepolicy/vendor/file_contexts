@@ -97,3 +97,4 @@
 /(vendor|system/vendor)/bin/dby_histen u:object_r:dby_histen_exec:s0
 /dev/socket/dby_histen u:object_r:dby_histen_socket:s0
 /vendor/bin/hw/wpa_supplicant_ho4    u:object_r:hal_wifi_supplicant_default_exec:s0
+/vendor/bin/hw/android\.hardware\.usb@1\.2-service-qti    u:object_r:hal_usb_default_exec:s0

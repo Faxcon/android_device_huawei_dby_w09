@@ -8,6 +8,8 @@
 """Point HO4 blobs at library versions that no longer exist under their original names.
 
 libjsoncpp:      VNDK 32 dropped Json::Value::operator=(Value) and Value(long long); ship the VNDK 30 build.
+libbase, libcrypto, libssl: LineageOS 22.2 dropped functions that a few blobs call (android::base::Trim with a
+                 string, sk_dup, CBS_init). Those blobs get the VNDK 30 builds under other names.
 libprotobuf-cpp: the unsuffixed stock HO4 build clashes with an AOSP module (which has an older ABI).
 libwifi-hal:     HO4 wifi@1.3-service (serves IWifi and starts the built-in driver through
                  /proc/wifi_built_in) needs the Huawei build; the name clashes with the AOSP module.
@@ -60,10 +62,40 @@ FUNCTIONS = {
         "4578614e6678610e6778614e441402ad461c03add7ffff974a010b2aca000034602640f901028052090040f9297d40f9"
         "20013fd6601240f9611e40f95b4000947f1206397f220039f31340f9fd7b41a9e0031f2affc30091c0035fd600000000")),
 }
+# VNDK 30 builds for single blobs: new names of equal length, and who uses them
+VNDK30 = {"libbase.so": "libbs30.so", "libcrypto.so": "libcryp30.so", "libssl.so": "libs30.so"}
+assert all(len(a) == len(b) for a, b in VNDK30.items())
+VNDK30_USERS = {
+    "vendor/lib/hw/android.hardware.health@2.0-impl-2.1-ho4.so": ("libbase.so",),
+    "vendor/lib64/hw/android.hardware.health@2.0-impl-2.1-ho4.so": ("libbase.so",),
+    "vendor/lib/nfc_nci_huawei.so": ("libbase.so",),
+    "vendor/lib64/nfc_nci_huawei.so": ("libbase.so",),
+    "vendor/lib/libmultidrm.so": ("libcrypto.so",),
+    "vendor/bin/hw/wpa_supplicant_ho4": ("libcrypto.so", "libssl.so"),
+}
 root, prop = sys.argv[1:3]
 for arch, lib in (("arch-arm64-armv8-a", "lib64"), ("arch-arm-armv8-a", "lib")):
     src, = glob.glob(f"{root}/prebuilts/vndk/v30/arm64/{arch}/shared/vndk-*/libjsoncpp.so")
     open(f"{prop}/vendor/{lib}/libjsonv30.so", "wb").write(open(src, "rb").read())
+    for name, new_name in VNDK30.items():
+        src, = glob.glob(f"{root}/prebuilts/vndk/v30/arm64/{arch}/shared/vndk-*/{name}")
+        lib_data = open(src, "rb").read()
+        for a, b in VNDK30.items():     # the SONAME, and libcrypto in libssl
+            assert lib_data.count(a.encode() + b"\0") <= 1, src
+            lib_data = lib_data.replace(a.encode() + b"\0", b.encode() + b"\0")
+        assert new_name.encode() + b"\0" in lib_data, src
+        open(f"{prop}/vendor/{lib}/{new_name}", "wb").write(lib_data)
+for f, names in VNDK30_USERS.items():
+    path = os.path.join(prop, f)
+    data = new = open(path, "rb").read()
+    for a in names:
+        b = VNDK30[a]
+        assert new.count(a.encode() + b"\0") + new.count(b.encode() + b"\0") == 1, (f, a)
+        new = new.replace(a.encode() + b"\0", b.encode() + b"\0")
+    if new != data:
+        with open(path, "r+b") as out:
+            out.write(new)
+        print("patched:", f)
 for d, _, files in os.walk(prop):
     for f in files:
         p = os.path.join(d, f)

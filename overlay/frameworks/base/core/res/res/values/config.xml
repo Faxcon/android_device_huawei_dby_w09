@@ -93,4 +93,8 @@
 
     <!-- Sleep when the keyboard cover is closed. Default of the switch in Settings > Display -->
     <bool name="config_lidControlsSleep">true</bool>
+
+    <!-- The sensor type that tells deep Doze that the tablet moves: motion_detect (wake-up). There is
+         no significant motion sensor, and without one Android never enters deep Doze. -->
+    <integer name="config_autoPowerModeAnyMotionSensor">30</integer>
 </resources>

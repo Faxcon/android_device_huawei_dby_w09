@@ -359,11 +359,14 @@ PRODUCT_PACKAGES += \
 # Libraries that HO4 vendor blobs took from the VNDK, which Android 15 no longer has
 PRODUCT_PACKAGES += \
     android.frameworks.sensorservice@1.0.vendor \
+    android.hidl.token@1.0-utils.vendor \
+    com.dsi.ant@1.0.vendor \
     android.hardware.thermal@2.0.vendor \
     libaudioroute.vendor \
     libclang_rt.ubsan_standalone.vendor \
     libcurl.vendor \
     libexpat.vendor \
+    libion.vendor \
     libnetutils.vendor \
     libpng.vendor \
     libprocessgroup.vendor \
@@ -387,7 +390,7 @@ PRODUCT_COPY_FILES += \
 
 # Interface libraries that LineageOS 24.0 no longer builds
 PRODUCT_COPY_FILES += \
-    $(foreach l,lib lib64,$(foreach f,input.classifier@1.0 light@2.0 light-V1-ndk_platform power-V1-ndk_platform vibrator@1.0, \
+    $(foreach l,lib lib64,$(foreach f,input.classifier@1.0 input.common@1.0 light@2.0 light-V1-ndk_platform power-V1-ndk_platform vibrator@1.0, \
         vendor/huawei/dby_w09/proprietary/vendor/$(l)/android.hardware.$(f).so:$(TARGET_COPY_OUT_VENDOR)/$(l)/android.hardware.$(f).so))
 endif
 

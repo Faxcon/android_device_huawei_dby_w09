@@ -73,11 +73,15 @@ VNDK30_USERS = {
     "vendor/lib/nfc_nci_huawei.so": ("libbase.so",),
     "vendor/lib64/nfc_nci_huawei.so": ("libbase.so",),
     "vendor/lib/libmultidrm.so": ("libcrypto.so",),
+    # LineageOS 24.0: android::base::WriteStringToFd with a string
+    "vendor/lib/libxcollie.so": ("libbase.so",),
+    "vendor/lib64/libxcollie.so": ("libbase.so",),
+    "vendor/bin/hw/vendor.huawei.hardware.sensors@2.1-service": ("libbase.so",),
     "vendor/bin/hw/wpa_supplicant_ho4": ("libcrypto.so", "libssl.so"),
 }
 VNDK30_WHOLE = ("android.hardware.input.classifier@1.0.so", "android.hardware.light@2.0.so",
                 "android.hardware.light-V1-ndk_platform.so", "android.hardware.power-V1-ndk_platform.so",
-                "android.hardware.vibrator@1.0.so")
+                "android.hardware.vibrator@1.0.so", "android.hardware.input.common@1.0.so")
 root, prop = sys.argv[1:3]
 vndk30 = os.environ.get("VNDK30_DIR", f"{root}/prebuilts/vndk/v30")
 for arch, lib in (("arch-arm64-armv8-a", "lib64"), ("arch-arm-armv8-a", "lib")):

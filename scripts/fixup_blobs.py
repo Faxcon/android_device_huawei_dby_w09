@@ -11,7 +11,6 @@ libjsoncpp:      VNDK 32 dropped Json::Value::operator=(Value) and Value(long lo
 libbase, libcrypto, libssl: LineageOS 22.2 dropped functions that a few blobs call (android::base::Trim with a
                  string, sk_dup, CBS_init). Those blobs get the VNDK 30 builds under other names.
 libprotobuf-cpp: the unsuffixed stock HO4 build clashes with an AOSP module (which has an older ABI).
-libprotobuf 3.9.1: the NN HAL needs it. LineageOS 24.0 dropped the prebuilt; take it from an older tree (PROTOBUF_DIR).
 libwifi-hal:     HO4 wifi@1.3-service (serves IWifi and starts the built-in driver through
                  /proc/wifi_built_in) needs the Huawei build; the name clashes with the AOSP module.
 libwpa_client:   the HO4 build has the same name as the AOSP module, like the program wpa_supplicant.
@@ -86,10 +85,6 @@ for arch, lib in (("arch-arm64-armv8-a", "lib64"), ("arch-arm-armv8-a", "lib")):
     open(f"{prop}/vendor/{lib}/libjsonv30.so", "wb").write(open(src, "rb").read())
     for name in VNDK30_WHOLE:
         src, = glob.glob(f"{vndk30}/arm64/{arch}/shared/vndk-*/{name}")
-        open(f"{prop}/vendor/{lib}/{name}", "wb").write(open(src, "rb").read())
-    compat = os.environ.get("PROTOBUF_DIR", f"{root}/prebuilts/misc/protobuf_vendorcompat")
-    for name in ("libprotobuf-cpp-full-3.9.1.so", "libprotobuf-cpp-lite-3.9.1.so"):
-        src = f"{compat}/{'arm64' if lib == 'lib64' else 'arm'}/{name}"
         open(f"{prop}/vendor/{lib}/{name}", "wb").write(open(src, "rb").read())
     for name, new_name in VNDK30.items():
         src, = glob.glob(f"{vndk30}/arm64/{arch}/shared/vndk-*/{name}")

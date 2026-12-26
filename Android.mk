@@ -32,7 +32,8 @@ ALL_DEFAULT_INSTALLED_MODULES += $(DBY_VENDOR_SYMLINK_TARGETS)
 
 # Mount points used by vendor/etc/fstab.qcom (/vendor is read-only, so they must exist in the image)
 DBY_VENDOR_MOUNT_POINTS := $(addprefix $(TARGET_OUT_VENDOR)/,bt_firmware dsp firmware_mnt preavs)
-$(DBY_VENDOR_MOUNT_POINTS):
+# hardware/qcom-caf/common has the rules of the other three
+$(TARGET_OUT_VENDOR)/preavs:
 	@echo "Creating mount point $@"
 	@mkdir -p $@
 

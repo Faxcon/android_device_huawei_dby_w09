@@ -30,7 +30,9 @@ import java.util.UUID;
  */
 class KeyboardHelper extends BluetoothGattCallback {
     private static final String TAG = "DbyKeyboard";
-    private static final String KEYBOARD_NAME = "matepad keyboard";
+    // "HUAWEI MatePad Keyboard", or "HUAWEI MatePad Keyb": the short name of its advertising, which
+    // Android 15 may keep
+    private static final String KEYBOARD_NAME = "matepad key";
 
     private static final UUID HID_SERVICE = UUID.fromString("00001812-0000-1000-8000-00805f9b34fb");
     private static final UUID HID_REPORT = UUID.fromString("00002a4d-0000-1000-8000-00805f9b34fb");
@@ -53,6 +55,7 @@ class KeyboardHelper extends BluetoothGattCallback {
                 return;
             }
             int state = intent.getIntExtra(BluetoothProfile.EXTRA_STATE, -1);
+            Log.i(TAG, "HID state " + state);
             if (state == BluetoothProfile.STATE_CONNECTED) {
                 connect(device);
             } else if (state == BluetoothProfile.STATE_DISCONNECTED) {

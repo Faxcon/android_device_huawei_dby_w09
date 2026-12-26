@@ -1,6 +1,6 @@
 # Device tree for Huawei MatePad 11 (dby_w09)
 
-Unofficial LineageOS 19.1 (Android 12.1) device tree for the Huawei MatePad 11 (2021), model `DBY-W09`.
+Unofficial LineageOS 22.2 (Android 15) device tree for the Huawei MatePad 11 (2021), model `DBY-W09`.
 
 | Basic | Spec Sheet |
 |---:|:---|
@@ -15,85 +15,84 @@ Unofficial LineageOS 19.1 (Android 12.1) device tree for the Huawei MatePad 11 (
 
 This is not an official LineageOS project. You need an unlocked bootloader.
 
+**This branch is work in progress.** The branch for a normal installation is `lineage-19.1` in
+[`Faxcon/android_device_huawei_dby_w09`](https://github.com/Faxcon/android_device_huawei_dby_w09).
+
 ## Status
 
-In daily use on one tablet, with SELinux enforcing.
+State of 26 December 2026. It runs on one tablet, with SELinux **permissive**, a debug kernel and test keys.
+Coming from 19.1, `/data` was formatted. An upgrade that keeps the data was not tried.
 
-| Works | |
+| | |
 |:---|:---|
-| Display 60/120 Hz, brightness, touch, tap to wake | yes |
-| Audio, both cameras, Wi-Fi, Bluetooth, vibration | yes |
-| Hotspot (Wi-Fi 6, 5 GHz) next to a Wi-Fi connection | yes |
-| M-Pencil (2nd generation): pairing, battery, double tap | yes |
-| Magnetic keyboard, closing its cover turns the screen off | yes |
-| Histen, Huawei's tuning of the speakers (Settings > Sound, off by default) | yes, speakers only |
-| LineageOS Recovery: OTA by `adb sideload`, SD card and Updater app | yes |
-| "Update recovery" in the Updater app | yes |
-| Miracast | partly, some sessions drop after a few seconds |
-| GPS | yes; the first fix is slow, there is no assistance data |
-| Night Light and Extra dim, in the display hardware | yes |
-| HDMI output over USB-C | yes |
-| Google apps (GApps), not included | yes, see [Google apps](#google-apps) |
-| Google Cast | yes, needs Google Play services from a GApps package |
-| DSU (Dynamic System Updates) | yes, tested with Google's Android 12L image; the camera does not work there |
-| Off-mode charging screen | not tested with the current build |
+| Start, display with 120 Hz, brightness, rotation, touch | works |
+| Wi-Fi, speakers | works |
+| Sleep and deep Doze | works, about 0.25 % of the battery per hour with the screen off |
+| Magnetic keyboard | works, also after a restart; not tried after Bluetooth was turned off and on |
+| M-Pencil | connects as an input device; pairing, battery and double tap not checked on their own |
+| Cameras | the app gets frames since the second build; pictures and video not checked closely |
+| Histen | works on the speakers, only tried briefly |
+| Bluetooth headphones, GPS, HDMI, Miracast, microSD, Widevine | not tested |
+| Off-mode charging, fast charging | taken over from 19.1, not tested here |
+| Google apps | not tested |
+
+Known problems:
+
+- **SELinux:** some denials are left (`unrmd`, `poweropt-service`, `thermal-engine`). They have to be solved before the
+  kernel can be enforcing again.
+- **Turned off on purpose:** Huawei's log service `hwhiview` and `vendor.atfwd`, a service for modem commands. Both
+  crashed again and again, and the tablet has no mobile network.
 
 ## Google apps
 
-The ROM does not contain Google apps. If you want them, install a GApps package for Android 12.1 (arm64) from
-recovery, after the ROM and before the first start.
-
-**The package must be able to protect itself during ROM updates.** An update writes `system` anew. The ROM does not
-know the files of Google apps and does not save them by itself. It only runs the scripts in `/system/addon.d` before
-and after the update. The GApps package therefore has to put its own backup script there, for example
-`/system/addon.d/30-gapps.sh`. With such a package, updates from LineageOS Recovery and TWRP kept the Google apps on
-the tablet. Without the script they are gone after every update: install the package again before you start Android.
+The ROM does not contain Google apps. If you want them, you need a GApps package for Android 15 (arm64). Installing one was
+not tested with this version. The package must bring its own backup script in `/system/addon.d`, otherwise every update
+of the ROM removes the apps.
 
 ## Related repositories
 
 | Path | Repository | Branch |
 |:---|:---|:---|
-| `device/huawei/dby_w09` | `Faxcon/android_device_huawei_dby_w09` | `lineage-19.1` |
-| `kernel/huawei/dby_w09` | [`Faxcon/dby-w09-4.0`](https://github.com/Faxcon/dby-w09-4.0) | `lineage-19.1-4.19.325` |
-| `vendor/huawei/dby_w09` | make it with `extract-from-ota.sh`, or [`faxcon/proprietary_vendor_huawei_dby_w09`](https://gitlab.com/faxcon/proprietary_vendor_huawei_dby_w09) on GitLab, if you have access | `lineage-19.1` |
+| `device/huawei/dby_w09` | `Faxcon/android_device_huawei_dby_w09_private`, not public | `lineage-22.2` |
+| `kernel/huawei/dby_w09` | not published yet | `lineage-22.2-4.19.325` |
+| `vendor/huawei/dby_w09` | [`Faxcon/proprietary_vendor_huawei_dby_w09`](https://gitlab.com/Faxcon/proprietary_vendor_huawei_dby_w09) on GitLab, or make it with `extract-from-ota.sh` | `lineage-22.2` |
 
-Put this in `.repo/local_manifests/dby_w09.xml`:
+Put this in `.repo/local_manifests/dby_w09.xml`. The kernel has to be added by hand, see the table.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <manifest>
-  <project name="Faxcon/android_device_huawei_dby_w09" path="device/huawei/dby_w09"
-           remote="github" revision="lineage-19.1" />
-  <project name="Faxcon/dby-w09-4.0" path="kernel/huawei/dby_w09"
-           remote="github" revision="lineage-19.1-4.19.325" clone-depth="1" />
+  <remote name="dby-gitlab" fetch="https://gitlab.com/Faxcon" />
+  <project name="Faxcon/android_device_huawei_dby_w09_private" path="device/huawei/dby_w09"
+           remote="github" revision="lineage-22.2" />
+  <project name="proprietary_vendor_huawei_dby_w09" path="vendor/huawei/dby_w09"
+           remote="dby-gitlab" revision="lineage-22.2" clone-depth="1">
+    <copyfile src="prebuilt/boot_ramdisk.gz" dest="device/huawei/dby_w09/prebuilt/boot_ramdisk.gz" />
+    <copyfile src="prebuilt/boot_vbmeta.img" dest="device/huawei/dby_w09/prebuilt/boot_vbmeta.img" />
+    <copyfile src="prebuilt/dtb.dtb" dest="device/huawei/dby_w09/prebuilt/dtb.dtb" />
+    <copyfile src="prebuilt/recovery_dtbo" dest="device/huawei/dby_w09/prebuilt/recovery_dtbo" />
+  </project>
 </manifest>
 ```
 
 ## Building
 
-1. Proprietary files. They come from Huawei's full OTA package `update_full_base.zip` of HarmonyOS 4.2.0.208
-   (C00E100) for `DBY-W09`. The script gets the package from Huawei's server (4.8 GB):
+1. Proprietary files, one of two ways:
 
-   ```bash
-   ./device/huawei/dby_w09/extract-from-ota.sh --download
-   ```
+   - **GitLab:** the vendor project of the local manifest above. It also puts the stock files of step 2 into `prebuilt/`.
+     Nothing else to do.
+   - **Huawei's OTA package:** leave the vendor project out of the manifest and run the script. It gets the package of
+     HarmonyOS 4.2.0.208 (C00E100) from Huawei's server (4.8 GB) and makes the same files:
 
-   If you have the package already, or the server does not offer it any more:
+     ```bash
+     ./device/huawei/dby_w09/extract-from-ota.sh --download
+     ```
 
-   ```bash
-   ./device/huawei/dby_w09/extract-from-ota.sh /path/to/update_full_base.zip
-   ```
-
-   Other versions do not work, the script checks the SHA-256
-   `65c6039f24f9ba9c040e1ba9cf050e1720bf37f9ab293de7b16e7d004bc02213`. It needs `curl`, `erofs-utils` (1.9 is
-   tested) and 14 GB of free space, 19 GB with the download. It takes about 8 minutes after the download and
-   does not touch the tablet. It replaces `vendor/huawei/dby_w09/proprietary`.
-
-   With the vendor repository on GitLab you do not need the package or the script. Its README has the lines for
-   the local manifest, they also put the stock files of step 2 into `prebuilt/`.
+     With a package you already have, give its path instead of `--download`. Other versions do not work, the script
+     checks the SHA-256. It needs `curl`, `erofs-utils` and 19 GB of free space.
 
 2. Files in `prebuilt/`. They are not in this repository because they contain the kernel or parts of the
-   stock firmware. `extract-from-ota.sh` makes these:
+   stock firmware. Both ways of step 1 put these there:
 
    | File | Content |
    |:---|:---|
@@ -101,7 +100,6 @@ Put this in `.repo/local_manifests/dby_w09.xml`:
    | `recovery_dtbo` | Stock `dtbo` image |
    | `boot_ramdisk.gz` | Ramdisk of the stock `boot` image, for `boot.img` below |
    | `boot_vbmeta.img` | Signature of the stock `boot` image, for DSU, see below |
-   | `libcamera_metadata_v30_ho4.so` | Stock `system/lib64/libcamera_metadata.so`, needed by the camera HAL on LineageOS 19.1, not used here |
 
    `recovery/` is optional: images for "Update recovery", made by `scripts/pack_recovery.py`.
 
@@ -110,9 +108,8 @@ Put this in `.repo/local_manifests/dby_w09.xml`:
    `Image.gz` and the complete `boot.img` into `prebuilt/`. Then the kernel is not built,
    and the ROM has no kernel modules. Nothing we use needs them.
 
-   The kernel in daily use is 4.19.325, branch `lineage-19.1-4.19.325`. It was built with the same clang 12.0.7, but
-   outside the ROM build, and shipped as a tested kernel. Only the older branch `lineage-19.1-4.19.157` was built as
-   part of the ROM so far.
+   The kernel is 4.19.325, branch `lineage-22.2-4.19.325`. So far it was built outside the ROM build with clang 12.0.7
+   (r416183b) and put into `prebuilt/` this way.
 
 3. Build:
 
@@ -133,37 +130,10 @@ Put this in `.repo/local_manifests/dby_w09.xml`:
 
 ## Signing
 
-`mka bacon` signs with the public test keys. Everybody has them, so do not share such a build and do not keep it
-for daily use. Sign the finished build with your own keys:
-
-1. Make the keys once, see [Signing Builds](https://wiki.lineageos.org/signing_builds). `releasekey`, `platform`,
-   `shared`, `media` and `networkstack` are enough, the APEX modules of this build are flattened. Never put them
-   into a repository, and do not lose them: updates have to come from the same keys.
-2. The images for "Update recovery" have their own list of accepted keys, and `sign_target_files_apks` does not
-   look into them. Before the build:
-
-   ```bash
-   ./device/huawei/dby_w09/scripts/pack_recovery.py <tested recovery kernel image> --ota-cert <keys>/releasekey.x509.pem
-   ```
-
-3. After the build, from the top of the tree. It needs `java`, for example from `prebuilts/jdk/jdk11/linux-x86/bin`:
-
-   ```bash
-   sign_target_files_apks -o -d <keys> \
-       -e ServiceConnectivityResources.apk,ServiceWifiResources.apk,OsuLogin.apk=<keys>/releasekey \
-       out/target/product/dby_w09/obj/PACKAGING/target_files_intermediates/*-target_files-*.zip signed-target_files.zip
-   ota_from_target_files -k <keys>/releasekey --block --backup=true signed-target_files.zip signed-ota.zip
-   ```
-
-Going from test keys to private keys worked on the tablet without a wipe and without a migration build: Android
-kept the data of all system apps. `CtsShimPrebuilt` and `CtsShimPrivPrebuilt` keep the signature of Google.
-
-The builds of the maintainer are signed with this certificate (SHA-256 of `releasekey`). Builds with another
-one come from somebody else:
-
-```
-98:79:A8:3E:BA:A4:92:22:9B:0D:3E:39:68:4C:C0:B9:FE:0A:51:D0:FE:0F:22:D2:C1:5D:A0:4C:6C:63:D6:8B
-```
+Builds of this branch are signed with the public test keys so far. Everybody has them, so do not share such a build and
+do not use it for daily work. Signing with private keys was not tried yet. The steps of the `lineage-19.1` branch are not
+enough: the APEX modules are no longer flattened and need keys of their own, see
+[Signing Builds](https://wiki.lineageos.org/signing_builds).
 
 ## What is special about this tablet
 
@@ -179,7 +149,9 @@ one come from somebody else:
   system image of a DSU with AVB. The build takes care of it: `scripts/make_prebuilts.py` changes the device tree
   so that `init` finds the signature, and `releasetools.py` puts the signature into every `boot.img`, whatever the
   size of the kernel. Never do a factory reset inside a DSU, it may delete the keys of the real `/data`.
-- **Stock files expect VNDK 30.** `extract-files.sh` runs `scripts/fixup_blobs.py`, which adapts them.
+- **Stock files expect VNDK 30**, which Android no longer has. `extract-files.sh` runs `scripts/fixup_blobs.py`, which
+  adapts them and adds the old libraries they need. `scripts/audit_vendor.py` finds libraries that are still missing.
+  Run it before you install a build, the build itself does not notice.
 
 ## License
 

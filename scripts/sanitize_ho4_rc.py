@@ -94,6 +94,7 @@ def main():
             # Comment out unknown proprietary HIDL interface declarations in .rc (daemons still register via HIDL)
             if s.startswith("interface ") and (
                 "vendor.huawei.hardware." in s or "vendor.qti.hardware." in s
+                or "android.hardware.light@2.0::" in s  # gone from LineageOS 24.0
             ):
                 out.append("# [dby_w09] " + line)
                 file_changed = True

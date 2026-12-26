@@ -1002,5 +1002,4 @@
         </interface>
         <fqname>@1.0::IQspmhal/default</fqname>
     </hal>
-    <kernel target-level="7"/>
 </manifest>

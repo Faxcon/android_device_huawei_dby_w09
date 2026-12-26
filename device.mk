@@ -14,6 +14,9 @@ PRODUCT_SOONG_NAMESPACES += \
     hardware/qcom-caf/thermal-legacy-um \
     hardware/qcom-caf/wlan
 
+# The stock wcnss_service has the same name
+PRODUCT_SOURCE_ROOT_DIRS += -hardware/qcom-caf/wlan/wcnss-service
+
 # The kernel has no thermal netlink events
 $(call soong_config_set_bool,qti_thermal,netlink,false)
 
@@ -62,9 +65,8 @@ PRODUCT_PACKAGES += \
     android.hardware.fastboot@1.0-impl-mock \
     fastbootd
 
-# Recovery fstab, init rc and touch helper
+# Recovery init rc and touch helper (the build installs TARGET_RECOVERY_FSTAB)
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/recovery.fstab:$(TARGET_COPY_OUT_RECOVERY)/root/system/etc/recovery.fstab \
     $(LOCAL_PATH)/recovery/root/init.recovery.qcom.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.qcom.rc \
     $(LOCAL_PATH)/recovery/root/system/bin/dby_rec_touch.sh:$(TARGET_COPY_OUT_RECOVERY)/root/system/bin/dby_rec_touch.sh
 

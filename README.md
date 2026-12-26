@@ -55,7 +55,7 @@ the tablet. Without the script they are gone after every update: install the pac
 |:---|:---|:---|
 | `device/huawei/dby_w09` | `Faxcon/android_device_huawei_dby_w09` | `lineage-19.1` |
 | `kernel/huawei/dby_w09` | [`Faxcon/dby-w09-4.0`](https://github.com/Faxcon/dby-w09-4.0) | `lineage-19.1-4.19.325` |
-| `vendor/huawei/dby_w09` | make it with `extract-from-ota.sh`, or [`faxcon/proprietary_vendor_huawei_dby_w09`](https://gitlab.com/faxcon/proprietary_vendor_huawei_dby_w09) on GitLab, if you have access | `lineage-19.1` |
+| `vendor/huawei/dby_w09` | [`faxcon/proprietary_vendor_huawei_dby_w09`](https://gitlab.com/faxcon/proprietary_vendor_huawei_dby_w09) on GitLab, or make it with `extract-from-ota.sh`, see [Proprietary files](#proprietary-files) | `lineage-19.1` |
 
 Put this in `.repo/local_manifests/dby_w09.xml`:
 
@@ -69,31 +69,68 @@ Put this in `.repo/local_manifests/dby_w09.xml`:
 </manifest>
 ```
 
+## Proprietary files
+
+`vendor/huawei/dby_w09` holds files from the `vendor`, `odm` and `system` partitions of Huawei's firmware. They belong to
+Huawei and their suppliers and are not under the license of this repository. There are two ways to get them. Both give
+the files of HarmonyOS 4.2.0.208 (C00E100) for `DBY-W09`, with the changes for LineageOS, and the stock files of
+`prebuilt/`. You need only one of them.
+
+| | A: GitLab | B: Huawei's OTA package |
+|:---|:---|:---|
+| What you do | Add lines to the local manifest, `repo sync` | Run one script |
+| Download | About 0.4 GB | 4.8 GB, from Huawei's server |
+| Extra tools | None | `curl`, `erofs-utils` (1.9 is tested) |
+| Good for | Most people | Checking or changing where the files come from; the GitLab repository is gone |
+
+### A: from GitLab
+
+Add this to `.repo/local_manifests/dby_w09.xml` before `</manifest>`, then run `repo sync`:
+
+```xml
+  <remote name="dby-gitlab" fetch="https://gitlab.com/faxcon" />
+  <project name="proprietary_vendor_huawei_dby_w09" path="vendor/huawei/dby_w09"
+           remote="dby-gitlab" revision="lineage-19.1" clone-depth="1">
+    <copyfile src="prebuilt/boot_ramdisk.gz" dest="device/huawei/dby_w09/prebuilt/boot_ramdisk.gz" />
+    <copyfile src="prebuilt/boot_vbmeta.img" dest="device/huawei/dby_w09/prebuilt/boot_vbmeta.img" />
+    <copyfile src="prebuilt/dtb.dtb" dest="device/huawei/dby_w09/prebuilt/dtb.dtb" />
+    <copyfile src="prebuilt/libcamera_metadata_v30_ho4.so"
+              dest="device/huawei/dby_w09/prebuilt/libcamera_metadata_v30_ho4.so" />
+    <copyfile src="prebuilt/recovery_dtbo" dest="device/huawei/dby_w09/prebuilt/recovery_dtbo" />
+  </project>
+```
+
+The `copyfile` lines put the stock files where the device tree expects them. If you clone without `repo`, copy
+`vendor/huawei/dby_w09/prebuilt/*` to `device/huawei/dby_w09/prebuilt/` yourself.
+
+### B: from Huawei's OTA package
+
+The script gets the full OTA package `update_full_base.zip` from Huawei's server:
+
+```bash
+./device/huawei/dby_w09/extract-from-ota.sh --download
+```
+
+If you have the package already, or the server does not offer it any more:
+
+```bash
+./device/huawei/dby_w09/extract-from-ota.sh /path/to/update_full_base.zip
+```
+
+Other versions do not work, the script checks the SHA-256
+`65c6039f24f9ba9c040e1ba9cf050e1720bf37f9ab293de7b16e7d004bc02213`. It needs 14 GB of free space, 19 GB with the
+download. It takes about 8 minutes after the download and does not touch the tablet. It replaces
+`vendor/huawei/dby_w09/proprietary` and makes the files of `prebuilt/`.
+
+Leave the GitLab lines out of the local manifest if you use the script. Otherwise the next `repo sync` finds changed
+files in `vendor/huawei/dby_w09`.
+
 ## Building
 
-1. Proprietary files. They come from Huawei's full OTA package `update_full_base.zip` of HarmonyOS 4.2.0.208
-   (C00E100) for `DBY-W09`. The script gets the package from Huawei's server (4.8 GB):
-
-   ```bash
-   ./device/huawei/dby_w09/extract-from-ota.sh --download
-   ```
-
-   If you have the package already, or the server does not offer it any more:
-
-   ```bash
-   ./device/huawei/dby_w09/extract-from-ota.sh /path/to/update_full_base.zip
-   ```
-
-   Other versions do not work, the script checks the SHA-256
-   `65c6039f24f9ba9c040e1ba9cf050e1720bf37f9ab293de7b16e7d004bc02213`. It needs `curl`, `erofs-utils` (1.9 is
-   tested) and 14 GB of free space, 19 GB with the download. It takes about 8 minutes after the download and
-   does not touch the tablet. It replaces `vendor/huawei/dby_w09/proprietary`.
-
-   With the vendor repository on GitLab you do not need the package or the script. Its README has the lines for
-   the local manifest, they also put the stock files of step 2 into `prebuilt/`.
+1. Get the proprietary files in one of the two ways of [Proprietary files](#proprietary-files).
 
 2. Files in `prebuilt/`. They are not in this repository because they contain the kernel or parts of the
-   stock firmware. `extract-from-ota.sh` makes these:
+   stock firmware. Both ways of step 1 put these there:
 
    | File | Content |
    |:---|:---|

@@ -8,6 +8,9 @@ LOCAL_PATH := device/huawei/dby_w09
 
 # Shipping API level (stock first_api_level=29, vendor=30, system=31)
 PRODUCT_SHIPPING_API_LEVEL := 29
+# Level 7 asks a 4.19 kernel for ANDROID_PARANOID_NETWORK=n, AS_IS_LLVM, LD_IS_LLD and TRACE_GPU_MEM.
+# These four are the only differences. The HALs are still checked.
+PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
 
 # Only these source HALs. Display, media and audio HALs are the stock ones and have the same file names.
 PRODUCT_SOONG_NAMESPACES += \

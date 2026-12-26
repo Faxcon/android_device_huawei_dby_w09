@@ -104,8 +104,12 @@ def FullOTA_Assertions(info):
     get_image = common.GetBootableImage
 
     def resize_only_init(self, *args, **kwargs):
-        kwargs["build_without_vendor"] = True
         init(self, *args, **kwargs)
+        # LineageOS 24.0 has no build_without_vendor any more, so replace the finished list
+        updates = {p: u.tgt_size for p, u in self._partition_updates.items()}
+        if set(updates) != {"system", "vendor", "odm"} or not all(updates.values()):
+            raise common.ExternalError("DBY-W09: unexpected dynamic partitions %s" % updates)
+        self._op_list = ["resize %s %s" % item for item in updates.items()]
         self._have_super_empty = False
 
     def our_boot_image(name, *args, **kwargs):

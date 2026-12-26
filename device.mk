@@ -18,7 +18,7 @@ PRODUCT_SOONG_NAMESPACES += \
 PRODUCT_SOURCE_ROOT_DIRS += -hardware/qcom-caf/wlan/wcnss-service
 
 # The kernel has no thermal netlink events
-$(call soong_config_set_bool,qti_thermal,netlink,false)
+$(call soong_config_set,qti_thermal,netlink,false)
 
 # The kernel still has the ION interface of 4.19
 $(call soong_config_set_bool,libion,legacy_impl,true)

@@ -17,7 +17,7 @@ This is not an official LineageOS project. You need an unlocked bootloader.
 
 ## Status
 
-In daily use on one tablet, with SELinux enforcing.
+The most tested version. It was in daily use on one tablet, with SELinux enforcing.
 
 | Works | |
 |:---|:---|
@@ -147,7 +147,7 @@ files in `vendor/huawei/dby_w09`.
    `Image.gz` and the complete `boot.img` into `prebuilt/`. Then the kernel is not built,
    and the ROM has no kernel modules. Nothing we use needs them.
 
-   The kernel in daily use is 4.19.325, branch `lineage-19.1-4.19.325`. It was built with the same clang 12.0.7, but
+   The tested kernel is 4.19.325, branch `lineage-19.1-4.19.325`. It was built with the same clang 12.0.7, but
    outside the ROM build, and shipped as a tested kernel. Only the older branch `lineage-19.1-4.19.157` was built as
    part of the ROM so far.
 

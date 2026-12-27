@@ -1,0 +1,33 @@
+diff --git a/services/surfaceflinger/SurfaceFlinger.cpp b/services/surfaceflinger/SurfaceFlinger.cpp
+index 9128394..aaf7f48 100644
+--- a/services/surfaceflinger/SurfaceFlinger.cpp
++++ b/services/surfaceflinger/SurfaceFlinger.cpp
+@@ -877,6 +877,28 @@ void SurfaceFlinger::bootFinished() {
+ 
+         mBootStage = BootStage::FINISHED;
+ 
++        // A display driver may refuse to leave the boot mode until the first frame is shown, without
++        // reporting an error. Request the active mode again if HWC still uses another one.
++        {
++            MODE_TRANSITION_LOCK();
++            for (const auto& [displayId, physical] : mPhysicalDisplays) {
++                if (!physical.isInternal() || mDisplayModeController.isModeSetPending(displayId) ||
++                    mDisplayModeController.getDesiredMode(displayId)) {
++                    continue;
++                }
++
++                const auto activeMode = mDisplayModeController.getActiveMode(displayId);
++                const auto hwcIdOpt = getHwComposer().getActiveMode(displayId).value_opt();
++                if (!hwcIdOpt || *hwcIdOpt == activeMode.modePtr->getHwcId()) continue;
++
++                ALOGW("HWC uses config %d instead of %d on display %s, requesting it again",
++                      static_cast<int32_t>(*hwcIdOpt),
++                      static_cast<int32_t>(activeMode.modePtr->getHwcId()),
++                      to_string(displayId).c_str());
++                setDesiredMode({.mode = activeMode, .emitEvent = false, .force = true});
++            }
++        }
++
+         if (base::GetBoolProperty("sf.debug.show_refresh_rate_overlay"s, false)) {
+             ftl::FakeGuard guard(mStateLock);
+             enableRefreshRateOverlay(true);

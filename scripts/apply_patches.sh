@@ -32,4 +32,7 @@ apply_one() {
 # An app (e.g. a video) could switch an external display away from the refresh rate the user selected
 apply_one "frameworks/base" "0001-external-display-keep-selected-refresh-rate.patch"
 
+# The kernel keeps the panel at 60 Hz until the first frame, while SurfaceFlinger already assumes 120 Hz
+apply_one "frameworks/native" "0002-surfaceflinger-reapply-refresh-rate-after-boot.patch"
+
 echo "Done."

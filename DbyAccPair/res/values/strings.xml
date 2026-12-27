@@ -30,4 +30,19 @@
     <string name="histen_field_wide">Wide</string>
     <string name="histen_field_grand">Large</string>
     <string name="histen_mode_hifi" translatable="false">Hi-Fi</string>
+    <string name="resolution_title">Screen resolution</string>
+    <string name="resolution_default">%1$s (default)</string>
+    <string name="resolution_note">A lower resolution can save power in demanding games. Text is less sharp.</string>
+    <string name="resolution_confirm">Keep this resolution?</string>
+    <string name="resolution_revert_in">Going back in %1$d s</string>
+    <string name="resolution_keep">Keep</string>
+    <string name="resolution_revert">Go back</string>
+    <string name="resolution_internal">This screen</string>
+    <string name="resolution_size">Display size</string>
+    <string name="resolution_reset">Restore default display</string>
+    <string name="resolution_reset_summary">%1$s · Default display size (100%%)</string>
+    <string name="resolution_stretch">Stretch to fill tablet screen (experimental)</string>
+    <string name="resolution_stretch_summary">16:9 only. Touch and pen input may fail at the edges. Resets on screen off or rotation.</string>
+    <string name="stretch_trial">Do the picture and touch work correctly? The previous aspect ratio returns unless you confirm within 15 seconds.</string>
+    <string name="stretch_failure">Cannot change projection. Restore default display settings if necessary.</string>
 </resources>

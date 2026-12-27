@@ -29,4 +29,13 @@
     <string name="histen_field_front">前方</string>
     <string name="histen_field_wide">広い</string>
     <string name="histen_field_grand">大ホール</string>
+    <string name="resolution_title">画面解像度</string>
+    <string name="resolution_default">%1$s（デフォルト）</string>
+    <string name="resolution_note">解像度を下げると、負荷の高いゲームで電力を節約できることがあります。文字の鮮明さは下がります。</string>
+    <string name="resolution_confirm">この解像度を維持しますか？</string>
+    <string name="resolution_revert_in">%1$d 秒後に元に戻ります</string>
+    <string name="resolution_keep">維持</string>
+    <string name="resolution_revert">元に戻す</string>
+    <string name="resolution_internal">この画面</string>
+    <string name="resolution_size">表示サイズ</string>
 </resources>

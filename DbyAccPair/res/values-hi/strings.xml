@@ -29,4 +29,13 @@
     <string name="histen_field_front">सामने</string>
     <string name="histen_field_wide">चौड़ा</string>
     <string name="histen_field_grand">बड़ा</string>
+    <string name="resolution_title">स्क्रीन रिज़ॉल्यूशन</string>
+    <string name="resolution_default">%1$s (डिफ़ॉल्ट)</string>
+    <string name="resolution_note">कम रिज़ॉल्यूशन से भारी गेम में बैटरी की बचत हो सकती है। टेक्स्ट कम साफ़ दिखता है।</string>
+    <string name="resolution_confirm">यह रिज़ॉल्यूशन रखें?</string>
+    <string name="resolution_revert_in">%1$d सेकंड में पहले जैसा हो जाएगा</string>
+    <string name="resolution_keep">रखें</string>
+    <string name="resolution_revert">वापस जाएं</string>
+    <string name="resolution_internal">यह स्क्रीन</string>
+    <string name="resolution_size">डिसप्ले साइज़</string>
 </resources>

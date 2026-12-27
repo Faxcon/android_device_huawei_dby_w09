@@ -29,4 +29,13 @@
     <string name="histen_field_front">Depan</string>
     <string name="histen_field_wide">Lebar</string>
     <string name="histen_field_grand">Besar</string>
+    <string name="resolution_title">Resolusi layar</string>
+    <string name="resolution_default">%1$s (default)</string>
+    <string name="resolution_note">Resolusi lebih rendah dapat menghemat daya pada game berat. Teks menjadi kurang tajam.</string>
+    <string name="resolution_confirm">Pertahankan resolusi ini?</string>
+    <string name="resolution_revert_in">Kembali dalam %1$d dtk</string>
+    <string name="resolution_keep">Pertahankan</string>
+    <string name="resolution_revert">Kembalikan</string>
+    <string name="resolution_internal">Layar ini</string>
+    <string name="resolution_size">Ukuran tampilan</string>
 </resources>

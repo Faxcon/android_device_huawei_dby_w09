@@ -157,6 +157,23 @@ enough: the APEX modules are no longer flattened and need keys of their own, see
   the 4.19 kernel carries the BPF code of 5.10, and `product.prop` sets `ro.bpf.kver_override`. The property alone does
   not help, the code has to be in the kernel.
 
+## Display settings
+
+Settings > Display > Screen resolution is provided by the privileged DbyAccPair app.
+Selecting the native resolution keeps the chosen display size. Restore default display
+also resets the current user's density. Unconfirmed resolution changes revert after 15 seconds.
+Use Android's own settings for external displays.
+
+Stretch is an opt-in experiment for the built-in panel at 1920×1080 or 1280×720.
+It requests a SurfaceControl projection without changing the input viewport. Touch and pen
+events may be lost near the edges. The trial expires after 15 seconds unless confirmed.
+Rotation, screen off and resolution changes end the session.
+
+No additional framework patch is required for this feature. Before updating the platform,
+check the private SurfaceFlingerAIDL transaction against the generated BnSurfaceComposer.h.
+Regenerate the Soong graph when adding PanelStretch.java. Test both orientations and the
+default reset on hardware before release.
+
 ## License
 
 Apache License 2.0, see [LICENSE](LICENSE), unless a file says otherwise. The stock firmware files that

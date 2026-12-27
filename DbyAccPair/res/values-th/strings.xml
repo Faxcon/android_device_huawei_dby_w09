@@ -29,4 +29,13 @@
     <string name="histen_field_front">ด้านหน้า</string>
     <string name="histen_field_wide">กว้าง</string>
     <string name="histen_field_grand">ใหญ่</string>
+    <string name="resolution_title">ความละเอียดของหน้าจอ</string>
+    <string name="resolution_default">%1$s (ค่าเริ่มต้น)</string>
+    <string name="resolution_note">ความละเอียดที่ต่ำลงอาจช่วยประหยัดพลังงานในเกมหนักๆ ข้อความจะคมชัดน้อยลง</string>
+    <string name="resolution_confirm">ใช้ความละเอียดนี้ต่อไปไหม</string>
+    <string name="resolution_revert_in">จะเปลี่ยนกลับใน %1$d วินาที</string>
+    <string name="resolution_keep">ใช้ต่อ</string>
+    <string name="resolution_revert">เปลี่ยนกลับ</string>
+    <string name="resolution_internal">หน้าจอนี้</string>
+    <string name="resolution_size">ขนาดการแสดงผล</string>
 </resources>

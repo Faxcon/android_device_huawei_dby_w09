@@ -29,4 +29,13 @@
     <string name="histen_field_front">Frontale</string>
     <string name="histen_field_wide">Ampio</string>
     <string name="histen_field_grand">Grande</string>
+    <string name="resolution_title">Risoluzione dello schermo</string>
+    <string name="resolution_default">%1$s (predefinita)</string>
+    <string name="resolution_note">Una risoluzione più bassa può ridurre i consumi nei giochi impegnativi. Il testo è meno nitido.</string>
+    <string name="resolution_confirm">Mantenere questa risoluzione?</string>
+    <string name="resolution_revert_in">Ripristino tra %1$d s</string>
+    <string name="resolution_keep">Mantieni</string>
+    <string name="resolution_revert">Ripristina</string>
+    <string name="resolution_internal">Questo schermo</string>
+    <string name="resolution_size">Dimensioni di visualizzazione</string>
 </resources>

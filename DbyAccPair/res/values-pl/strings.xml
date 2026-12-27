@@ -29,4 +29,13 @@
     <string name="histen_field_front">Przednie</string>
     <string name="histen_field_wide">Szerokie</string>
     <string name="histen_field_grand">Duże</string>
+    <string name="resolution_title">Rozdzielczość ekranu</string>
+    <string name="resolution_default">%1$s (domyślna)</string>
+    <string name="resolution_note">Niższa rozdzielczość może oszczędzać energię w wymagających grach. Tekst jest mniej ostry.</string>
+    <string name="resolution_confirm">Zachować tę rozdzielczość?</string>
+    <string name="resolution_revert_in">Przywrócenie za %1$d s</string>
+    <string name="resolution_keep">Zachowaj</string>
+    <string name="resolution_revert">Przywróć</string>
+    <string name="resolution_internal">Ten ekran</string>
+    <string name="resolution_size">Rozmiar interfejsu</string>
 </resources>

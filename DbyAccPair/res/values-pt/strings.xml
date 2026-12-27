@@ -29,4 +29,13 @@
     <string name="histen_field_front">Frontal</string>
     <string name="histen_field_wide">Amplo</string>
     <string name="histen_field_grand">Grande</string>
+    <string name="resolution_title">Resolução da tela</string>
+    <string name="resolution_default">%1$s (padrão)</string>
+    <string name="resolution_note">Uma resolução menor pode economizar energia em jogos pesados. O texto fica menos nítido.</string>
+    <string name="resolution_confirm">Manter esta resolução?</string>
+    <string name="resolution_revert_in">Restaurando em %1$d s</string>
+    <string name="resolution_keep">Manter</string>
+    <string name="resolution_revert">Restaurar</string>
+    <string name="resolution_internal">Esta tela</string>
+    <string name="resolution_size">Tamanho da exibição</string>
 </resources>

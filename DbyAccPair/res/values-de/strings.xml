@@ -29,4 +29,13 @@
     <string name="histen_field_front">Vorne</string>
     <string name="histen_field_wide">Breit</string>
     <string name="histen_field_grand">Groß</string>
+    <string name="resolution_title">Bildschirmauflösung</string>
+    <string name="resolution_default">%1$s (Standard)</string>
+    <string name="resolution_note">Eine niedrigere Auflösung kann bei anspruchsvollen Spielen Strom sparen. Text ist weniger scharf.</string>
+    <string name="resolution_confirm">Diese Auflösung beibehalten?</string>
+    <string name="resolution_revert_in">Zurück in %1$d s</string>
+    <string name="resolution_keep">Beibehalten</string>
+    <string name="resolution_revert">Zurück</string>
+    <string name="resolution_internal">Dieser Bildschirm</string>
+    <string name="resolution_size">Anzeigegröße</string>
 </resources>

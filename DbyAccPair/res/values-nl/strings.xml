@@ -29,4 +29,13 @@
     <string name="histen_field_front">Voor</string>
     <string name="histen_field_wide">Breed</string>
     <string name="histen_field_grand">Groot</string>
+    <string name="resolution_title">Schermresolutie</string>
+    <string name="resolution_default">%1$s (standaard)</string>
+    <string name="resolution_note">Een lagere resolutie kan stroom besparen bij zware games. Tekst is minder scherp.</string>
+    <string name="resolution_confirm">Deze resolutie behouden?</string>
+    <string name="resolution_revert_in">Terug over %1$d s</string>
+    <string name="resolution_keep">Behouden</string>
+    <string name="resolution_revert">Terugzetten</string>
+    <string name="resolution_internal">Dit scherm</string>
+    <string name="resolution_size">Weergavegrootte</string>
 </resources>

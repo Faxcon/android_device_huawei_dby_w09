@@ -29,4 +29,13 @@
     <string name="histen_field_front">أمامي</string>
     <string name="histen_field_wide">واسع</string>
     <string name="histen_field_grand">كبير</string>
+    <string name="resolution_title">دقة الشاشة</string>
+    <string name="resolution_default">%1$s (تلقائي)</string>
+    <string name="resolution_note">يمكن للدقة الأقل توفير الطاقة في الألعاب الثقيلة. يصبح النص أقل وضوحًا.</string>
+    <string name="resolution_confirm">هل تريد الاحتفاظ بهذه الدقة؟</string>
+    <string name="resolution_revert_in">الرجوع خلال %1$d ث</string>
+    <string name="resolution_keep">احتفاظ</string>
+    <string name="resolution_revert">رجوع</string>
+    <string name="resolution_internal">هذه الشاشة</string>
+    <string name="resolution_size">حجم العرض</string>
 </resources>

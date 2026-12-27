@@ -29,4 +29,13 @@
     <string name="histen_field_front">সামনে</string>
     <string name="histen_field_wide">প্রশস্ত</string>
     <string name="histen_field_grand">বড়</string>
+    <string name="resolution_title">স্ক্রিন রেজোলিউশন</string>
+    <string name="resolution_default">%1$s (ডিফল্ট)</string>
+    <string name="resolution_note">কম রেজোলিউশন ভারী গেমে শক্তি বাঁচাতে পারে। লেখা কম স্পষ্ট হয়।</string>
+    <string name="resolution_confirm">এই রেজোলিউশন রাখবেন?</string>
+    <string name="resolution_revert_in">%1$d সেকেন্ডে আগের অবস্থায় ফিরবে</string>
+    <string name="resolution_keep">রাখুন</string>
+    <string name="resolution_revert">ফিরে যান</string>
+    <string name="resolution_internal">এই স্ক্রিন</string>
+    <string name="resolution_size">ডিসপ্লে সাইজ</string>
 </resources>

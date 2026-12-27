@@ -18,5 +18,7 @@ public class AccPairApp extends Application {
         super.onCreate();
         Log.i(TAG, "AccPairApp starting PencilService");
         startService(new Intent(this, PencilService.class));
+        ResolutionHelper.start(this);
+        PanelStretch.recover(this);
     }
 }

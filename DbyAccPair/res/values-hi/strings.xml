@@ -38,4 +38,6 @@
     <string name="resolution_revert">वापस जाएं</string>
     <string name="resolution_internal">यह स्क्रीन</string>
     <string name="resolution_size">डिसप्ले साइज़</string>
+    <string name="resolution_reset">डिफ़ॉल्ट डिसप्ले सेटिंग वापस लाएं</string>
+    <string name="resolution_reset_summary">%1$s · डिफ़ॉल्ट डिसप्ले साइज़ (100%%)</string>
 </resources>

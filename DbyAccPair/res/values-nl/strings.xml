@@ -38,4 +38,6 @@
     <string name="resolution_revert">Terugzetten</string>
     <string name="resolution_internal">Dit scherm</string>
     <string name="resolution_size">Weergavegrootte</string>
+    <string name="resolution_reset">Standaardweergave herstellen</string>
+    <string name="resolution_reset_summary">%1$s · Standaard weergavegrootte (100%%)</string>
 </resources>

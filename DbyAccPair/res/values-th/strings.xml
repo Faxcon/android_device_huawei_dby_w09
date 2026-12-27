@@ -38,4 +38,6 @@
     <string name="resolution_revert">เปลี่ยนกลับ</string>
     <string name="resolution_internal">หน้าจอนี้</string>
     <string name="resolution_size">ขนาดการแสดงผล</string>
+    <string name="resolution_reset">คืนค่าเริ่มต้นของหน้าจอ</string>
+    <string name="resolution_reset_summary">%1$s · ขนาดการแสดงผลเริ่มต้น (100%%)</string>
 </resources>

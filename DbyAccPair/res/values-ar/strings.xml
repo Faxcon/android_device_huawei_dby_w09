@@ -38,4 +38,6 @@
     <string name="resolution_revert">رجوع</string>
     <string name="resolution_internal">هذه الشاشة</string>
     <string name="resolution_size">حجم العرض</string>
+    <string name="resolution_reset">استعادة إعدادات الشاشة الافتراضية</string>
+    <string name="resolution_reset_summary">%1$s · حجم العرض التلقائي (100%%)</string>
 </resources>

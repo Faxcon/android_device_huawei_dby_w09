@@ -21,8 +21,6 @@ import android.preference.PreferenceCategory;
 import android.preference.PreferenceFragment;
 import android.preference.PreferenceScreen;
 import android.preference.SeekBarPreference;
-import android.preference.SwitchPreference;
-import android.widget.Toast;
 import android.util.Log;
 import android.view.MenuItem;
 
@@ -112,20 +110,6 @@ public class ResolutionActivity extends Activity {
         private Point[] mOptions;
         private CheckBoxPreference[] mInternal;
         private SeekBarPreference mSize;
-        private SwitchPreference mStretch;
-        private AlertDialog mTrial;
-        private final Handler mUi = new Handler(Looper.getMainLooper());
-        private final Runnable mRefresh = new Runnable() {
-            @Override public void run() {
-                if (!isResumed()) return;
-                if (!PanelStretch.pending() && mTrial != null) {
-                    mTrial.dismiss();
-                    mTrial = null;
-                }
-                updateInternal();
-                if (PanelStretch.enabled()) mUi.postDelayed(this, 750);
-            }
-        };
 
         @Override
         public void onCreate(Bundle savedInstanceState) {
@@ -173,34 +157,6 @@ public class ResolutionActivity extends Activity {
                 mInternal[i] = item;
             }
 
-            if (PanelStretch.available()) {
-                mStretch = new SwitchPreference(getActivity());
-                mStretch.setPersistent(false);
-                mStretch.setTitle(R.string.resolution_stretch);
-                mStretch.setSummary(R.string.resolution_stretch_summary);
-                mStretch.setOnPreferenceChangeListener((pref, value) -> {
-                    if (!(Boolean) value) return PanelStretch.stop();
-                    if (!PanelStretch.begin(getActivity())) {
-                        Toast.makeText(getActivity(), R.string.stretch_failure,
-                                Toast.LENGTH_LONG).show();
-                        return false;
-                    }
-                    mTrial = new AlertDialog.Builder(getActivity())
-                            .setTitle(R.string.resolution_stretch)
-                            .setMessage(R.string.stretch_trial)
-                            .setPositiveButton(R.string.resolution_keep,
-                                    (dialog, which) -> PanelStretch.confirm())
-                            .setNegativeButton(R.string.resolution_revert,
-                                    (dialog, which) -> { PanelStretch.stop(); updateInternal(); })
-                            .setOnCancelListener(dialog -> { PanelStretch.stop(); updateInternal(); })
-                            .show();
-                    mUi.removeCallbacks(mRefresh);
-                    mUi.postDelayed(mRefresh, 750);
-                    return true;
-                });
-                group.addPreference(mStretch);
-            }
-
             group = addGroup(screen, getText(R.string.resolution_size));
             mSize = new SeekBarPreference(getActivity());
             mSize.setPersistent(false);
@@ -218,18 +174,8 @@ public class ResolutionActivity extends Activity {
         @Override
         public void onResume() {
             super.onResume();
-            if (PanelStretch.enabled()) mUi.postDelayed(mRefresh, 750);
             updateInternal();
             updateSize();
-        }
-
-        @Override
-        public void onPause() {
-            mUi.removeCallbacks(mRefresh);
-            if (PanelStretch.pending()) PanelStretch.stop();
-            if (mTrial != null) mTrial.dismiss();
-            mTrial = null;
-            super.onPause();
         }
 
         private PreferenceCategory addGroup(PreferenceScreen screen, CharSequence title) {
@@ -243,11 +189,6 @@ public class ResolutionActivity extends Activity {
             if (mInternal == null) return;
             try {
                 Point size = ResolutionHelper.getCurrentSize();
-                if (mStretch != null) {
-                    boolean wide = "16:9".equals(ResolutionHelper.getRatio(size));
-                    mStretch.setEnabled(wide && !ResolutionHelper.isPending(getActivity()));
-                    mStretch.setChecked(wide && PanelStretch.enabled());
-                }
                 for (int i = 0; i < mOptions.length; i++) {
                     mInternal[i].setChecked(mOptions[i].equals(size));
                 }

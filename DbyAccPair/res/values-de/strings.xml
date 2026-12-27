@@ -38,4 +38,6 @@
     <string name="resolution_revert">Zurück</string>
     <string name="resolution_internal">Dieser Bildschirm</string>
     <string name="resolution_size">Anzeigegröße</string>
+    <string name="resolution_reset">Standardanzeige wiederherstellen</string>
+    <string name="resolution_reset_summary">%1$s · Standard-Anzeigegröße (100%%)</string>
 </resources>

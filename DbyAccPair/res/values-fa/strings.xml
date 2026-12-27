@@ -38,4 +38,6 @@
     <string name="resolution_revert">بازگشت</string>
     <string name="resolution_internal">این صفحه</string>
     <string name="resolution_size">اندازه نمایش</string>
+    <string name="resolution_reset">بازگرداندن تنظیمات پیش‌فرض نمایشگر</string>
+    <string name="resolution_reset_summary">%1$s · اندازه نمایش پیش‌فرض (100%%)</string>
 </resources>

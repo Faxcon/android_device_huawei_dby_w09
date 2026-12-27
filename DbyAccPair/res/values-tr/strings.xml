@@ -40,8 +40,4 @@
     <string name="resolution_size">Görüntü boyutu</string>
     <string name="resolution_reset">Stok ekran ayarlarına dön</string>
     <string name="resolution_reset_summary">%1$s · Varsayılan görüntü boyutu (%%100)</string>
-    <string name="resolution_stretch">Tablet ekranına esnet (deneysel)</string>
-    <string name="resolution_stretch_summary">Yalnızca 16:9. Kenarlarda dokunma ve kalem çalışmayabilir. Ekran kapanınca veya dönünce sıfırlanır.</string>
-    <string name="stretch_trial">Görüntü ve dokunma düzgün mü? 15 saniye içinde onaylamazsanız eski orana dönülür.</string>
-    <string name="stretch_failure">Ekran oranı değiştirilemedi. Gerekirse stok ekran ayarlarına dönün.</string>
 </resources>

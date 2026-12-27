@@ -38,4 +38,6 @@
     <string name="resolution_revert">恢复</string>
     <string name="resolution_internal">此屏幕</string>
     <string name="resolution_size">显示大小</string>
+    <string name="resolution_reset">恢复默认显示设置</string>
+    <string name="resolution_reset_summary">%1$s · 默认显示大小 (100%%)</string>
 </resources>

@@ -159,20 +159,9 @@ enough: the APEX modules are no longer flattened and need keys of their own, see
 
 ## Display settings
 
-Settings > Display > Screen resolution is provided by the privileged DbyAccPair app.
-Selecting the native resolution keeps the chosen display size. Restore default display
-also resets the current user's density. Unconfirmed resolution changes revert after 15 seconds.
-Use Android's own settings for external displays.
-
-Stretch is an opt-in experiment for the built-in panel at 1920×1080 or 1280×720.
-It requests a SurfaceControl projection without changing the input viewport. Touch and pen
-events may be lost near the edges. The trial expires after 15 seconds unless confirmed.
-Rotation, screen off and resolution changes end the session.
-
-No additional framework patch is required for this feature. Before updating the platform,
-check the private SurfaceFlingerAIDL transaction against the generated BnSurfaceComposer.h.
-Regenerate the Soong graph when adding PanelStretch.java. Test both orientations and the
-default reset on hardware before release.
+Settings > Display > Screen resolution, from DbyAccPair, draws the built-in screen at 2560×1600, 1920×1200, 1280×800,
+1920×1080 or 1280×720. The panel keeps its only mode, the default is 2560×1600. A change that is not confirmed in 15
+seconds is undone. External displays use Android's own settings.
 
 ## License
 

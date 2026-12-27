@@ -41,8 +41,4 @@
     <string name="resolution_size">Display size</string>
     <string name="resolution_reset">Restore default display</string>
     <string name="resolution_reset_summary">%1$s · Default display size (100%%)</string>
-    <string name="resolution_stretch">Stretch to fill tablet screen (experimental)</string>
-    <string name="resolution_stretch_summary">16:9 only. Touch and pen input may fail at the edges. Resets on screen off or rotation.</string>
-    <string name="stretch_trial">Do the picture and touch work correctly? The previous aspect ratio returns unless you confirm within 15 seconds.</string>
-    <string name="stretch_failure">Cannot change projection. Restore default display settings if necessary.</string>
 </resources>

@@ -38,6 +38,7 @@ final class ResolutionHelper {
     /** Display size: density of the user at the full resolution. */
     private static final String SETTING_FULL_DENSITY = "dby_resolution_full_density";
     private static final String LEGACY_INTERNAL = "dby_resolution_internal";
+    /** "user,density at the full resolution" to go back to if a reset is not confirmed. */
     private static final String REVERT_DENSITY = "dby_resolution_revert_density";
     private static final long CONFIRM_MS = 15_000;
     /** Settings writes the density of one user after the other. */
@@ -151,9 +152,11 @@ final class ResolutionHelper {
         Point previous = getCurrentSize();
         if (isPending(context) || (!reset && previous.equals(size))) return;
         ContentResolver resolver = context.getContentResolver();
-        int density = windowManager().getBaseDisplayDensity(Display.DEFAULT_DISPLAY);
+        int user = context.getUserId();
+        int initial = windowManager().getInitialDisplayDensity(Display.DEFAULT_DISPLAY);
+        int fullDensity = getFullDensity(resolver, user, initial, previous, getFullSize());
         if (!Settings.Global.putString(resolver, REVERT_DENSITY,
-                reset ? context.getUserId() + "," + density : null)) return;
+                reset ? user + "," + fullDensity : null)) return;
         // Without this the change could not be undone after a crash
         if (!Settings.Global.putString(context.getContentResolver(), SETTING_REVERT,
                 format(previous))) {
@@ -166,12 +169,10 @@ final class ResolutionHelper {
         try {
             setSize(context, size);
             if (reset) {
-                int user = context.getUserId();
-                int initial = windowManager().getInitialDisplayDensity(Display.DEFAULT_DISPLAY);
                 windowManager().clearForcedDisplayDensityForUser(Display.DEFAULT_DISPLAY, user);
                 Settings.Secure.putIntForUser(resolver, SETTING_FULL_DENSITY, initial, user);
-                if (!getCurrentSize().equals(getFullSize())
-                        || windowManager().getBaseDisplayDensity(Display.DEFAULT_DISPLAY) != initial) {
+                int density = windowManager().getBaseDisplayDensity(Display.DEFAULT_DISPLAY);
+                if (!getCurrentSize().equals(getFullSize()) || density != initial) {
                     throw new IllegalStateException("Stock display metrics not applied");
                 }
             }
@@ -213,12 +214,8 @@ final class ResolutionHelper {
             String backup = Settings.Global.getString(resolver, REVERT_DENSITY);
             if (!TextUtils.isEmpty(backup)) {
                 String[] fields = backup.split(",");
-                int user = Integer.parseInt(fields[0]);
-                int dpi = Integer.parseInt(fields[1]);
-                Point current = getCurrentSize();
-                int fullDpi = scale(dpi, getFullSize().x, current.x);
-                Settings.Secure.putIntForUser(resolver, SETTING_FULL_DENSITY, fullDpi, user);
-                windowManager().setForcedDisplayDensityForUser(Display.DEFAULT_DISPLAY, dpi, user);
+                setDensity(resolver, Integer.parseInt(fields[0]), Integer.parseInt(fields[1]),
+                        getCurrentSize(), getFullSize());
             }
             Settings.Global.putString(resolver, SETTING_REVERT, null);
             Settings.Global.putString(resolver, REVERT_DENSITY, null);
@@ -241,7 +238,6 @@ final class ResolutionHelper {
     }
 
     private static void setSize(Context context, Point size) throws RemoteException {
-        PanelStretch.stop();
         IWindowManager wm = windowManager();
         ContentResolver resolver = context.getContentResolver();
         Point full = getFullSize();
@@ -256,12 +252,7 @@ final class ResolutionHelper {
 
         // The resolution is common to all users, the density is not
         for (UserInfo user : context.getSystemService(UserManager.class).getUsers()) {
-            int density = getDensity(resolver, user.id, defaultDensity);
-            int fullDensity = Settings.Secure.getIntForUser(
-                    resolver, SETTING_FULL_DENSITY, 0, user.id);
-            if (fullDensity <= 0 || scale(fullDensity, old.x, full.x) != density) {
-                fullDensity = scale(density, full.x, old.x);
-            }
+            int fullDensity = getFullDensity(resolver, user.id, defaultDensity, old, full);
             setDensity(resolver, user.id, fullDensity, size, full);
         }
         Log.i(TAG, "Now " + size.x + "x" + size.y);
@@ -278,6 +269,16 @@ final class ResolutionHelper {
             Log.w(TAG, "Bad density of user " + userId);
             return defaultDensity;
         }
+    }
+
+    /** The saved one if it still belongs to the density in use: scaling back would round it. */
+    private static int getFullDensity(ContentResolver resolver, int userId, int defaultDensity,
+            Point size, Point full) {
+        int density = getDensity(resolver, userId, defaultDensity);
+        int fullDensity = Settings.Secure.getIntForUser(
+                resolver, SETTING_FULL_DENSITY, 0, userId);
+        return fullDensity > 0 && scale(fullDensity, size.x, full.x) == density
+                ? fullDensity : scale(density, full.x, size.x);
     }
 
     private static void setDensity(ContentResolver resolver, int userId, int fullDensity,

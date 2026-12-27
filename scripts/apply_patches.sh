@@ -5,7 +5,7 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-# Apply required LineageOS 19.1 source patches for DBY-W09.
+# Apply required LineageOS 24.0 source patches for DBY-W09.
 # Usage: ./scripts/apply_patches.sh [LINEAGE_ROOT]
 
 set -euo pipefail
@@ -29,6 +29,7 @@ apply_one() {
     git -C "${repo}" apply "${patch_path}"
 }
 
-# None at the moment. Example: apply_one "system/core" "0001-name.patch"
+# An app (e.g. a video) could switch an external display away from the refresh rate the user selected
+apply_one "frameworks/base" "0001-external-display-keep-selected-refresh-rate.patch"
 
 echo "Done."

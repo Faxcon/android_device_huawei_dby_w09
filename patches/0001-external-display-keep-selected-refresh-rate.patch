@@ -1,0 +1,63 @@
+diff --git a/services/core/java/com/android/server/display/mode/DisplayModeDirector.java b/services/core/java/com/android/server/display/mode/DisplayModeDirector.java
+index a6335473b..2d149b00d 100644
+--- a/services/core/java/com/android/server/display/mode/DisplayModeDirector.java
++++ b/services/core/java/com/android/server/display/mode/DisplayModeDirector.java
+@@ -1531,6 +1531,8 @@ public class DisplayModeDirector {
+             updateDisplayModes(displayId, displayInfo);
+             updateHasArrSupport(displayId, displayInfo);
+             updateLayoutLimitedFrameRate(displayId, displayInfo);
++            // Before the preferred mode: that one reports that the votes are complete
++            updateExternalDisplayRefreshRateLock(displayInfo);
+             updateUserSettingDisplayPreferredMode(displayInfo);
+             updateDisplaysPeakRefreshRateAndResolution(displayInfo);
+             updateUserSettingAllowedHdrMode(displayInfo);
+@@ -1547,7 +1549,7 @@ public class DisplayModeDirector {
+             }
+             updateLayoutLimitedFrameRate(displayId, null);
+             removeUserSettingDisplayPreferredSize(displayId);
+-            removeDisplaysPeakRefreshRateAndResolution(displayId);
++            mVotesStorage.updateVote(displayId, Vote.PRIORITY_LIMIT_MODE, null);
+             removeUserSettingAllowedHdrMode(displayId);
+             unregisterExternalDisplay(displayId);
+         }
+@@ -1570,6 +1572,8 @@ public class DisplayModeDirector {
+             updateHasArrSupport(displayId, displayInfo);
+             updateDisplayModes(displayId, displayInfo);
+             updateLayoutLimitedFrameRate(displayId, displayInfo);
++            // Before the preferred mode: that one reports that the votes are complete
++            updateExternalDisplayRefreshRateLock(displayInfo);
+             updateUserSettingDisplayPreferredMode(displayInfo);
+             updateUserSettingAllowedHdrMode(displayInfo);
+         }
+@@ -1728,13 +1732,26 @@ public class DisplayModeDirector {
+             return null;
+         }
+ 
+-        private void removeDisplaysPeakRefreshRateAndResolution(int displayId) {
+-            if (!isExternalDisplayLimitModeEnabled()) {
++        /**
++         * Keeps an external display at the refresh rate that the user selected, or at its default
++         * one. The vote for the preferred mode has a lower priority than the requests of apps, so
++         * a video could still switch the rate, which restarts the link of the display.
++         */
++        private void updateExternalDisplayRefreshRateLock(DisplayInfo info) {
++            if (info.type != Display.TYPE_EXTERNAL || isExternalDisplayLimitModeEnabled()
++                    || isRefreshRateSynchronizationEnabled()) {
+                 return;
+             }
+-
+-            mVotesStorage.updateVote(displayId,
+-                    Vote.PRIORITY_LIMIT_MODE, null);
++            Display.Mode mode = findMode(info, info.userPreferredModeId);
++            if (mode != null && (mode.getFlags() & FLAG_ANISOTROPY_CORRECTION) != 0) {
++                mode = findMode(info, mode.getParentModeId());
++            } else if (mode == null
++                    || (mode.getFlags() & (FLAG_SIZE_OVERRIDE | FLAG_ARR_RENDER_RATE)) != 0) {
++                // These do not select a physical refresh rate
++                mode = findMode(info, info.defaultModeId);
++            }
++            mVotesStorage.updateVote(info.displayId, Vote.PRIORITY_LIMIT_MODE,
++                    mode == null ? null : Vote.forPhysicalRefreshRates(mode.getRefreshRate()));
+         }
+ 
+         private void updateDisplaysPeakRefreshRateAndResolution(@Nullable final DisplayInfo info) {

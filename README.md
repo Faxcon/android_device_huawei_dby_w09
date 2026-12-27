@@ -20,15 +20,21 @@ This is not an official LineageOS project. You need an unlocked bootloader.
 
 ## Status
 
-State of 26 December 2026. **It has never been started on a tablet.** Use it only for development.
+State of 27 December 2026. **It has only run as a DSU (`system`, `vendor` and `odm`), never as the installed system.** Use
+it only for development.
 
 | | |
 |:---|:---|
-| Kernel 4.19.325 with the BPF code of 5.10 | builds |
-| ROM | the first full build is almost through, there is no finished package yet |
-| Everything on the tablet | not tested |
+| Kernel 4.19.325 with the BPF code of 5.10 | starts LineageOS 22.2 and 24.0 |
+| ROM | starts as a DSU, the UI, Wi-Fi and USB work |
+| External display | works at 60 Hz, a low saved resolution can give a black screen |
+| Installation over LineageOS 22.2 | not tested |
+| SELinux | the test kernel is permissive, enforcing was not tested |
 
-What to look at first when it starts: `/data` (Huawei's F2FS on the new page cache of the kernel), memory management,
+Before the first build, run `scripts/apply_patches.sh`. It keeps an external display at the refresh rate that the user
+selected.
+
+What still needs a closer look: `/data` (Huawei's F2FS on the new page cache of the kernel), memory management,
 Wi-Fi, audio and sleep.
 
 ## Google apps

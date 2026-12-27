@@ -160,7 +160,6 @@ ro.incremental.enable=1
 ro.kernel.qemu.gles=0
 ro.lmk.kill_heaviest_task=true
 ro.lmk.kill_timeout_ms=15
-ro.lmk.use_minfree_levels=true
 ro.netflix.bsp_rev=Q8250-19134-1
 ro.nfc.port=I2C
 ro.opengles.version=196610

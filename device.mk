@@ -389,6 +389,7 @@ PRODUCT_COPY_FILES += \
     vendor/huawei/dby_w09/proprietary/vendor/lib64/libbs30.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libbs30.so \
     vendor/huawei/dby_w09/proprietary/vendor/lib64/libcryp30.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libcryp30.so \
     vendor/huawei/dby_w09/proprietary/vendor/lib64/libjsonv30.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libjsonv30.so \
+    vendor/huawei/dby_w09/proprietary/vendor/lib64/libtinyxv30.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libtinyxv30.so \
     vendor/huawei/dby_w09/proprietary/vendor/lib64/libs30.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libs30.so
 
 # Interface libraries that LineageOS 24.0 no longer builds

@@ -8,6 +8,8 @@
 """Point HO4 blobs at library versions that no longer exist under their original names.
 
 libjsoncpp:      VNDK 32 dropped Json::Value::operator=(Value) and Value(long long); ship the VNDK 30 build.
+libtinyxml2:     version 11 in Android 17 made its classes bigger; blobs that place them in their own memory crash
+                 (display composer, touch daemon). Ship the VNDK 30 build under another name.
 libbase, libcrypto, libssl: LineageOS 22.2 dropped functions that a few blobs call (android::base::Trim with a
                  string, sk_dup, CBS_init). Those blobs get the VNDK 30 builds under other names.
 libprotobuf-cpp: the unsuffixed stock HO4 build clashes with an AOSP module (which has an older ABI).
@@ -24,6 +26,7 @@ hdr_engine.xml:  a misspelled closing tag and an encoding that xmllint does not 
 Histen:          two libraries name one that vendor code can not load and that they do not use.
 audio effects:   add the Histen effect of histen/.
 display service: Huawei emptied SetColorTransform and RestoreColorTransform, so Night Light has no effect.
+fstab.qcom:      Android 17 reads the wrapped key flag from the /metadata line, which HO4 only has in the device tree.
 Old and new names have equal length, so the dynamic string table can be edited in place.
 Safe to run repeatedly.
 usage: fixup_blobs.py <ANDROID_ROOT> <proprietary dir>
@@ -31,6 +34,7 @@ usage: fixup_blobs.py <ANDROID_ROOT> <proprietary dir>
 import glob, hashlib, os, re, struct, sys
 RENAMES = {
     b"libjsoncpp.so\0": b"libjsonv30.so\0",
+    b"libtinyxml2.so\0": b"libtinyxv30.so\0",
     b"libprotobuf-cpp-lite.so\0": b"libprotobuf-ho4-lite.so\0",
     b"libprotobuf-cpp-full.so\0": b"libprotobuf-ho4-full.so\0",
     b"libwifi-hal.so\0": b"libwifi-ho4.so\0",
@@ -87,6 +91,8 @@ vndk30 = os.environ.get("VNDK30_DIR", f"{root}/prebuilts/vndk/v30")
 for arch, lib in (("arch-arm64-armv8-a", "lib64"), ("arch-arm-armv8-a", "lib")):
     src, = glob.glob(f"{vndk30}/arm64/{arch}/shared/vndk-*/libjsoncpp.so")
     open(f"{prop}/vendor/{lib}/libjsonv30.so", "wb").write(open(src, "rb").read())
+    src, = glob.glob(f"{vndk30}/arm64/{arch}/shared/vndk-*/libtinyxml2.so")
+    open(f"{prop}/vendor/{lib}/libtinyxv30.so", "wb").write(open(src, "rb").read())
     for name in VNDK30_WHOLE:
         src, = glob.glob(f"{vndk30}/arm64/{arch}/shared/vndk-*/{name}")
         open(f"{prop}/vendor/{lib}/{name}", "wb").write(open(src, "rb").read())
@@ -262,3 +268,14 @@ if "user root system" in text:
     with open(path, "w", newline="") as out:
         out.write(text.replace("user root system", "user root"))
     print("patched: hwupdate service")
+# vold of Android 17 crashes without a /metadata line. The device tree mounts it, so first_stage_mount and no formattable.
+path = os.path.join(prop, "vendor/etc/fstab.qcom")
+text = open(path, newline="").read()
+if not re.search(r"(?m)^\S+\s+/metadata\s", text):
+    new = re.sub(r"(?m)^(/dev/block/bootdevice/by-name/)userdata(\s+/data\s)",
+                 r"\1metadata       /metadata          ext4     noatime,nosuid,nodev,discard     "
+                 r"wait,check,first_stage_mount,wrappedkey\n\g<0>", text, count=1)
+    assert new != text, path
+    with open(path, "w", newline="") as out:
+        out.write(new)
+    print("patched: fstab.qcom")

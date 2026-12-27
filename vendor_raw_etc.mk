@@ -31,6 +31,7 @@ DBY_RAW_VENDOR_FILES += \
     vendor/huawei/dby_w09/proprietary/vendor/lib/libbs30.so:lib/libbs30.so \
     vendor/huawei/dby_w09/proprietary/vendor/lib/libcryp30.so:lib/libcryp30.so \
     vendor/huawei/dby_w09/proprietary/vendor/lib/libjsonv30.so:lib/libjsonv30.so \
+    vendor/huawei/dby_w09/proprietary/vendor/lib/libtinyxv30.so:lib/libtinyxv30.so \
     vendor/huawei/dby_w09/proprietary/vendor/lib/libs30.so:lib/libs30.so
 
 $(foreach pair,$(DBY_RAW_VENDOR_FILES), \

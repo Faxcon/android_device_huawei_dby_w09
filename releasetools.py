@@ -35,7 +35,7 @@ BOOT_SIZE = 96 << 20
 STOCK_VBMETA_OFFSET = 0x1763000
 DTBO_IMAGE = PREBUILT + "dtbo.img"
 DTBO_SIZE = 24 << 20
-DTBO_NEEDS = (b"qcom,mdss-dsi-to-96-cmds\0", b"qcom,mdss-dsi-to-15-cmds\0", b"qcom,mdss-dsi-to-12-cmds\0")
+DTBO_NEEDS = (b"qcom,mdss-dsi-to-96-cmds\0", b"qcom,mdss-dsi-to-12-cmds\0")
 
 
 def make_boot_image(info):
@@ -102,7 +102,7 @@ def check_dtbo(boot_image):
     page, = struct.unpack_from("<I", data, 36)
     kernel = zlib.decompress(data[page:page + size], 31)
     if any(command not in kernel for command in DTBO_NEEDS):
-        raise common.ExternalError("DBY-W09: prebuilt/dtbo.img needs the kernel with experimental 15 Hz commands")
+        raise common.ExternalError("DBY-W09: prebuilt/dtbo.img needs the kernel with experimental 12 Hz commands")
 
 
 def FullOTA_Assertions(info):

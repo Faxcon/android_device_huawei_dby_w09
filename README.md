@@ -15,7 +15,8 @@ Unofficial LineageOS 24.0 (Android 17) device tree for the Huawei MatePad 11 (20
 
 This is not an official LineageOS project. You need an unlocked bootloader.
 
-**This branch is work in progress.** The branch for a normal installation is `lineage-19.1` in
+**This experimental branch (`lineage-24.0-experimentation`) is work in progress.** It contains the features described
+in [Experimental features](#experimental-features). The branch for a normal installation is `lineage-19.1` in
 [`Faxcon/android_device_huawei_dby_w09`](https://github.com/Faxcon/android_device_huawei_dby_w09).
 
 ## Status
@@ -47,8 +48,8 @@ of the ROM removes the apps.
 
 | Path | Repository | Branch |
 |:---|:---|:---|
-| `device/huawei/dby_w09` | `Faxcon/android_device_huawei_dby_w09_private`, not public | `lineage-24.0` |
-| `kernel/huawei/dby_w09` | not published yet | `lineage-24.0-4.19.325` |
+| `device/huawei/dby_w09` | `Faxcon/android_device_huawei_dby_w09_private`, not public | `lineage-24.0-experimentation` |
+| `kernel/huawei/dby_w09` | not published yet | `lineage-24.0-4.19.325-experimentation` |
 | `vendor/huawei/dby_w09` | [`Faxcon/proprietary_vendor_huawei_dby_w09`](https://gitlab.com/Faxcon/proprietary_vendor_huawei_dby_w09) on GitLab, or make it with `extract-from-ota.sh` | `lineage-24.0` |
 
 Put this in `.repo/local_manifests/dby_w09.xml`. The kernel has to be added by hand, see the table.
@@ -58,7 +59,7 @@ Put this in `.repo/local_manifests/dby_w09.xml`. The kernel has to be added by h
 <manifest>
   <remote name="dby-gitlab" fetch="https://gitlab.com/Faxcon" />
   <project name="Faxcon/android_device_huawei_dby_w09_private" path="device/huawei/dby_w09"
-           remote="github" revision="lineage-24.0" />
+           remote="github" revision="lineage-24.0-experimentation" />
   <project name="proprietary_vendor_huawei_dby_w09" path="vendor/huawei/dby_w09"
            remote="dby-gitlab" revision="lineage-24.0" clone-depth="1">
     <copyfile src="prebuilt/boot_ramdisk.gz" dest="device/huawei/dby_w09/prebuilt/boot_ramdisk.gz" />
@@ -165,9 +166,13 @@ Settings > Display > Screen resolution, from DbyAccPair, draws the built-in scre
 1920×1080 or 1280×720. The panel keeps its only mode, the default is 2560×1600. A change that is not confirmed in 15
 seconds is undone. External displays use Android's own settings.
 
-## Refresh rates
+## Experimental features
 
-Experimental. Huawei only uses 60 and 120 Hz. This branch adds 24, 30, 48, 72, 90 and 96 Hz with a changed `dtbo`:
+These features are specific to the experimental branch. They are not part of the normal LineageOS 24.0 device branch.
+
+### Refresh rates
+
+Huawei only uses 60 and 120 Hz. This branch adds 24, 30, 48, 72, 90 and 96 Hz with a changed `dtbo`:
 
 ```bash
 device/huawei/dby_w09/scripts/make_dtbo.py device/huawei/dby_w09/prebuilt/recovery_dtbo device/huawei/dby_w09/prebuilt/dtbo.img
@@ -183,6 +188,40 @@ the build stops with another one. Without `dtbo.img` the OTA does not touch the 
 - Touch reports per second while the panel stays at a rate: 120 at 60 and 120 Hz, 72 at 48 and 72 Hz, 90 at 90 Hz, 95 at
   96 Hz.
 - An OTA with `dtbo` was not installed yet. The images were written from recovery, one by one.
+
+### Maximum brightness
+
+Settings > Display > Maximum brightness has a separate on/off switch, like Dark theme. Tap the row to open its
+settings, even when the switch is off.
+
+- The slider sets a limit from 50% to 95% of the original Android brightness slider range, in 1% steps.
+- The feature is off by default (70% saved limit). When off, the slider is disabled and the display is unrestricted
+  by this feature. The selected limit is remembered.
+- The limit applies to the built-in screen, without requiring an additional adjustment of the main brightness slider.
+  External displays are not affected. Android's other brightness limits, including thermal limits, are retained.
+- The settings screen includes a power savings table based on measurements on this tablet.
+
+The following results are from an idle home screen at 60 Hz, unplugged, at each brightness for approximately
+45 seconds. Savings are relative to the measured total tablet power at full brightness (4275.6 mW), not the power of
+the panel alone or a guaranteed battery-life improvement.
+
+| Brightness limit | Total power | Savings vs. 100% |
+|---:|---:|---:|
+| 50% | 995.6 mW | 76.7% |
+| 60% | 1172.2 mW | 72.6% |
+| 70% | 1349.2 mW | 68.4% |
+| 80% | 1846.1 mW | 56.8% |
+| 90% | 2611.2 mW | 38.9% |
+| 95% | Not measured | Not measured |
+
+The device tree builds `DbyBrightnessSettings` and `DbyBrightnessPlugin`. It enables the OEM display plugin flag
+through its device-specific release configuration and loads the provider through a resource overlay. The provider
+uses Android's existing `DisplayManagerInternal.setBrightnessCap` API to clamp actual display brightness. No
+changes to the common Android framework source are needed for this feature.
+
+The settings UI and immediate brightness adjustment were tested on the tablet after installing the required
+system components through recovery. Full experimental OTA installation, HDR and thermal interactions have not
+been specifically verified. This is an experimental implementation, not a claim of official LineageOS approval.
 
 ## License
 

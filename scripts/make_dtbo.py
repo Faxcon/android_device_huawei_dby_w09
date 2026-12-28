@@ -7,7 +7,7 @@
 
 """Make prebuilt/dtbo.img, the stock dtbo image with more refresh rates for the 110_20d panel.
 
-The result is the same as the change of huawei-lcd.dtsi in the kernel, branch lineage-24.0-4.19.325-experimentation-15hz.
+The result is the same as the change of huawei-lcd.dtsi in the kernel, branch lineage-24.0-4.19.325-experimentation-12hz.
 It only works with that kernel: an older one sends the command of 60 Hz for a rate it does not know, then the
 picture moves or touch stops. releasetools.py checks this.
 
@@ -15,7 +15,7 @@ The panel scans the touch sensor in steps of 8.33 ms. Page 2A of its registers h
 register 23 selects one: 0C is that of 60 Hz, 0D of 120 Hz, 0E of 30 Hz. The other rates borrow a set, so every
 rate writes all values it needs: touch scans per frame - 1 and the vertical front porch.
 
-The partition size and stock signature area stay fixed. The 15 Hz entry requires the overlay to grow into
+The partition size and stock signature area stay fixed. The 15 and 12 Hz entries require the overlay to grow into
 zero padding before the stock signature. All other FDTs are preserved byte-for-byte.
 usage: make_dtbo.py <prebuilt/recovery_dtbo> <prebuilt/dtbo.img>
 """
@@ -24,12 +24,12 @@ import struct
 import sys
 
 STOCK_SHA256 = "51a5d7b81bc149765c1b4038e9aba5917392cd7370e029ea9f1b2933a8970c0c"
-RESULT_SHA256 = "8fd2d839561ff297043552b0d2c9bc2e1850b4b06d8f3691dd3a84fe5b21967e"
+RESULT_SHA256 = "610e843bca225460d538cf478e43fe7af6893d9bf3ba352eb69af23076af5c62"
 ENTRY = 2  # the overlay of DBY-W09
 PANEL = b"lcd_kit_debussy_110_20d_10p9_qcom"
 UNUSED = (b"lcd-kit,fps-60-cmd", b"lcd-kit,fps-90-cmd", b"lcd-kit,fps-120-cmd")
 # The display HAL uses the positions of 60 and 120, so new rates come last
-RATES = (60, 120, 30, 48, 72, 24, 90, 96, 15)
+RATES = (60, 120, 30, 48, 72, 24, 90, 96, 15, 12)
 FDT_BEGIN_NODE, FDT_END_NODE, FDT_PROP = 1, 2, 3
 
 
@@ -60,6 +60,7 @@ ADDED = {
     90: set_of_60(1, 0x03C8),
     96: set_of_60(1, 0x02DD),
     15: set_of_30(8, 0x4D67),
+    12: set_of_30(10, 0x637D),
 }
 
 

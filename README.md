@@ -98,6 +98,8 @@ Put this in `.repo/local_manifests/dby_w09.xml`. The kernel has to be added by h
    | `boot_ramdisk.gz` | Ramdisk of the stock `boot` image, for `boot.img` below |
    | `boot_vbmeta.img` | Signature of the stock `boot` image, for DSU, see below |
 
+   `dtbo.img` is optional, see [Refresh rates](#refresh-rates).
+
    `recovery/` is optional: images for "Update recovery", made by `scripts/pack_recovery.py`.
 
    The kernel is built from source with the clang of the LineageOS tree, and `releasetools.py` packs it with the
@@ -105,7 +107,7 @@ Put this in `.repo/local_manifests/dby_w09.xml`. The kernel has to be added by h
    `Image.gz` and the complete `boot.img` into `prebuilt/`. Then the kernel is not built,
    and the ROM has no kernel modules. Nothing we use needs them.
 
-   The kernel is 4.19.325, branch `lineage-24.0-4.19.325`. So far it was built outside the ROM build with clang 12.0.7
+   The kernel is 4.19.325, branch `lineage-24.0-4.19.325-experimentation` for this branch. So far it was built outside the ROM build with clang 12.0.7
    (r416183b) and put into `prebuilt/` this way.
 
 3. Build:
@@ -162,6 +164,25 @@ enough: the APEX modules are no longer flattened and need keys of their own, see
 Settings > Display > Screen resolution, from DbyAccPair, draws the built-in screen at 2560×1600, 1920×1200, 1280×800,
 1920×1080 or 1280×720. The panel keeps its only mode, the default is 2560×1600. A change that is not confirmed in 15
 seconds is undone. External displays use Android's own settings.
+
+## Refresh rates
+
+Experimental. Huawei only uses 60 and 120 Hz. This branch adds 24, 30, 48, 72, 90 and 96 Hz with a changed `dtbo`:
+
+```bash
+device/huawei/dby_w09/scripts/make_dtbo.py device/huawei/dby_w09/prebuilt/recovery_dtbo device/huawei/dby_w09/prebuilt/dtbo.img
+```
+
+`releasetools.py` then puts it into the OTA. It needs the kernel of the branch `lineage-24.0-4.19.325-experimentation`,
+the build stops with another one. Without `dtbo.img` the OTA does not touch the `dtbo` partition.
+
+- Android chooses the rate: 24 Hz when nothing moves, the rate of a video if the app tells it, 120 Hz on touch. Videos
+  with 23.976 frames per second get 72 Hz, because Android does not go below 60 Hz for them.
+- **`boot` and `dtbo` belong together.** After a change back to a ROM with an older kernel write the stock `dtbo` too. The
+  old kernel does not know the new rates: the picture moves or touch stops.
+- Touch reports per second while the panel stays at a rate: 120 at 60 and 120 Hz, 72 at 48 and 72 Hz, 90 at 90 Hz, 95 at
+  96 Hz.
+- An OTA with `dtbo` was not installed yet. The images were written from recovery, one by one.
 
 ## License
 

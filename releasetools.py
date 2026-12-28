@@ -14,12 +14,15 @@
   prebuilt/boot.img if there is one, else pack the kernel of this build with the stock ramdisk.
 - Dynamic System Updates (DSU) need the stock AVB signature at the end of the boot partition. Put it into
   every boot image, else a big kernel would overwrite it.
+- prebuilt/dtbo.img has more refresh rates than the stock dtbo. If there is one, write it together with the boot
+  image. It needs a kernel that knows these rates, so check that.
 - addon.d scripts use here-documents, for which sh writes to /data/local by default. TWRP cannot
   decrypt /data, so point it to /tmp.
 """
 import os
 import re
 import struct
+import zlib
 
 import common
 
@@ -30,6 +33,9 @@ BOOT_RAMDISK = PREBUILT + "boot_ramdisk.gz"
 BOOT_VBMETA = PREBUILT + "boot_vbmeta.img"
 BOOT_SIZE = 96 << 20
 STOCK_VBMETA_OFFSET = 0x1763000
+DTBO_IMAGE = PREBUILT + "dtbo.img"
+DTBO_SIZE = 24 << 20
+DTBO_NEEDS = b"qcom,mdss-dsi-to-96-cmds\0"
 
 
 def make_boot_image(info):
@@ -84,6 +90,18 @@ def add_boot_signature(path):
     return image
 
 
+def check_dtbo(boot_image):
+    """Do not ship refresh rates that the kernel does not know: touch would stop at some of them."""
+    if os.path.getsize(DTBO_IMAGE) != DTBO_SIZE:
+        raise common.ExternalError("DBY-W09: prebuilt/dtbo.img does not fill the partition")
+    with open(boot_image, "rb") as f:
+        data = f.read()
+    size, = struct.unpack_from("<I", data, 8)
+    page, = struct.unpack_from("<I", data, 36)
+    if DTBO_NEEDS not in zlib.decompress(data[page:page + size], 31):
+        raise common.ExternalError("DBY-W09: prebuilt/dtbo.img needs a kernel with the commands for 24 to 96 Hz")
+
+
 def FullOTA_Assertions(info):
     # A kernel in prebuilt/ is the tested one and belongs to the tested boot image. Never mix them.
     if os.path.isfile(PREBUILT + "Image.gz") != os.path.isfile(BOOT_IMAGE):
@@ -100,6 +118,8 @@ def FullOTA_Assertions(info):
     if not os.path.isfile(BOOT_VBMETA):
         raise common.ExternalError("DBY-W09: %s is missing, run extract-from-ota.sh" % BOOT_VBMETA)
     boot_image = add_boot_signature(boot_image)
+    if os.path.isfile(DTBO_IMAGE):
+        check_dtbo(boot_image)
     init = common.DynamicPartitionsDifference.__init__
     get_image = common.GetBootableImage
 
@@ -144,6 +164,14 @@ def FullOTA_Assertions(info):
     common.DynamicPartitionsDifference.__init__ = resize_only_init
     common.GetBootableImage = our_boot_image
     common.CheckSize = our_check_size
+
+
+def FullOTA_InstallEnd(info):
+    if os.path.isfile(DTBO_IMAGE):
+        with open(DTBO_IMAGE, "rb") as f:
+            common.ZipWriteStr(info.output_zip, "dtbo.img", f.read())
+        info.script.Print("Writing dtbo image...")
+        info.script.WriteRawImage("/dtbo", "dtbo.img")
 
 
 def IncrementalOTA_Assertions(info):

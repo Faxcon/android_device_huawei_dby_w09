@@ -199,7 +199,7 @@ These features are specific to the experimental branch. They are not part of the
 
 ### Refresh rates
 
-Huawei only uses 60 and 120 Hz. This branch adds 24, 30, 48, 72, 90 and 96 Hz with a changed `dtbo`:
+Huawei only uses 60 and 120 Hz. This branch adds 12, 24, 30, 48, 72, 90 and 96 Hz with a changed `dtbo`:
 
 ```bash
 device/huawei/dby_w09/scripts/make_dtbo.py device/huawei/dby_w09/prebuilt/recovery_dtbo device/huawei/dby_w09/prebuilt/dtbo.img
@@ -208,6 +208,15 @@ device/huawei/dby_w09/scripts/make_dtbo.py device/huawei/dby_w09/prebuilt/recove
 `releasetools.py` then puts it into the OTA. It needs the kernel of the branch `lineage-24.0-4.19.325-experimentation`,
 the build stops with another one. It also stops without `dtbo.img`.
 
+- **12 Hz is off by default**, it flickers slightly. `DbyAccPair` sets the minimum refresh rate to 24 Hz at the first
+  start, if it was never set. To allow 12 Hz choose it in Settings > Display > Minimum refresh rate, or:
+
+  ```bash
+  adb shell settings put system min_refresh_rate 0
+  ```
+
+  `24` instead of `0` turns it off again. At 12 Hz the DSI video timeout of the kernel is longer (200 ms). Touch at
+  12 Hz got only short tests.
 - Android chooses the rate: 24 Hz when nothing moves, the rate of a video if the app tells it, 120 Hz on touch. Videos
   with 23.976 frames per second get 72 Hz, because Android does not go below 60 Hz for them.
 - **`boot` and `dtbo` belong together.** After a change back to a ROM with an older kernel write the stock `dtbo` too. The

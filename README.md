@@ -209,6 +209,42 @@ All three videos selected their matching refresh rates automatically. The videos
 player; compare rates within a scenario, not absolute consumption between videos. These are single-run measurements,
 not guaranteed battery-life improvements. Small differences require repeated tests.
 
+#### Estimated power at low brightness (not measured)
+
+Using the measured 60 Hz idle brightness curve, apply its power difference from 50% brightness to each workload's
+measured 50% baseline. This assumes the backlight-related power difference is independent of workload and refresh
+rate. It is an approximation, not an additional device test.
+
+Estimated total power at **10% brightness**, in watts:
+
+| Scenario | 24 Hz | 30 Hz | 48 Hz | 60 Hz | 72 Hz | 90 Hz | 96 Hz | 120 Hz |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Idle | 0.649 | 0.700 | — | 0.802 | — | — | — | 1.065 |
+| Scrolling | — | — | — | 1.411 | — | 1.617 | — | 1.759 |
+| 24 fps video | 0.968 | — | 1.098* | — | 1.226 | — | 1.240 | 1.328 |
+| 30 fps video | — | 0.988 | — | 1.099 | — | 1.251 | — | 1.336 |
+| 60 fps video | — | — | — | 1.139 | — | — | — | 1.389 |
+
+Estimated savings versus 120 Hz at the **same brightness** (50% column measured):
+
+| Scenario / rate | Minimum | 10% | 20% | 30% | 40% | 50% measured |
+|---|---:|---:|---:|---:|---:|---:|
+| Idle / 24 Hz | 39.4% | 39.0% | 39.1% | 35.9% | 34.6% | 32.6% |
+| 24 fps / 24 Hz | 27.3% | 27.1% | 27.1% | 25.3% | 24.6% | 23.4% |
+| 30 fps / 30 Hz | 26.2% | 26.0% | 26.0% | 24.3% | 23.6% | 22.5% |
+| 60 fps / 60 Hz | 18.2% | 18.0% | 18.1% | 16.9% | 16.5% | 15.7% |
+| Scrolling / 60 Hz | 19.9% | 19.8% | 19.8% | 18.8% | 18.4% | 17.7% |
+| Scrolling / 90 Hz | 8.1% | 8.1% | 8.1% | 7.7% | 7.5% | 7.2% |
+
+The independent low-brightness idle pilot measured about 34.3% power saving at 24 vs 120 Hz, compared with 39.0%
+estimated at 10%. The pilot did not record an exact slider percentage. Low-brightness video and scrolling estimates
+are not directly verified. Small differences between 0–20% are within the observed noise. * 48 Hz has a known
+touchscreen stability issue.
+
+**[Interactive display power calculator](docs/display-power-calculator.html)** — download the HTML file and open it
+in your browser for the brightness slider, selectable workloads, refresh-rate comparison and all-workload table.
+It runs offline without dependencies. GitHub's README/HTML file view does not execute the calculator's JavaScript.
+
 ### Maximum brightness
 
 Settings > Display > Maximum brightness has a separate on/off switch, like Dark theme. Tap the row to open its

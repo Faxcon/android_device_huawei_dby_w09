@@ -1,0 +1,131 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DBY-W09 Display Power Calculator</title>
+<style>
+:root{color-scheme:light dark;--bg:#f3f5f7;--card:#fff;--ink:#16212b;--muted:#536475;--line:#d9e1e8;--accent:#087c63;--soft:#e6f5ee;--ref:#879aaa}
+@media(prefers-color-scheme:dark){:root{--bg:#11171d;--card:#1a242d;--ink:#e6eef3;--muted:#aabac8;--line:#34434f;--accent:#56d6aa;--soft:#203a35;--ref:#91a6bb}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}
+main{max-width:1120px;margin:auto;padding:32px 20px 48px}h1{font-size:clamp(1.65rem,4vw,2.4rem);line-height:1.15;margin:0 0 8px}h2{font-size:1.12rem;margin:0 0 16px}p{margin:8px 0;color:var(--muted)}section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:18px}
+.controls{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:26px;align-items:center}.control label{display:block;font-weight:650;margin-bottom:8px}.slider-label{display:flex;align-items:baseline;justify-content:space-between}output{font-size:1.8rem;font-weight:750;letter-spacing:-.04em;color:var(--accent)}input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}.ticks{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted)}
+select{width:100%;font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:10px}
+.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}.metric{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:13px}.metric span{display:block;color:var(--muted);font-size:.82rem}.metric strong{font-size:1.6rem;font-variant-numeric:tabular-nums;letter-spacing:-.04em}.metric:first-child strong,.metric:last-child strong{color:var(--accent)}
+.bar-row{display:grid;grid-template-columns:72px minmax(0,1fr) 78px 78px;gap:12px;align-items:center;margin:12px 0;font-variant-numeric:tabular-nums}.track{height:20px;background:var(--bg);border-radius:5px;overflow:hidden}.bar{height:100%;background:var(--accent);border-radius:5px;transition:width .15s ease-out}.bar.ref{background:var(--ref)}.value,.percent{text-align:right}.percent{color:var(--accent);font-size:.87rem}.barhead{font-size:.8rem;color:var(--muted)}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums;white-space:nowrap}th,td{border-bottom:1px solid var(--line);padding:10px 9px;text-align:right}th:first-child,td:first-child{text-align:left}thead th{color:var(--muted);font-size:.82rem}td.best{background:var(--soft);color:var(--accent);font-weight:700}td.missing{color:var(--muted)}.warning{font-size:.86rem;color:var(--muted)}.measure-tag{font-size:.83rem;font-weight:650;color:var(--accent)}
+details{margin-top:12px}summary{font-weight:650;cursor:pointer}code{white-space:normal;overflow-wrap:anywhere}footer{font-size:.8rem;color:var(--muted);margin-top:20px}.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+@media(max-width:650px){main{padding:20px 12px}section{padding:16px}.controls{grid-template-columns:1fr;gap:16px}.summary{gap:6px}.metric{padding:9px}.metric strong{font-size:1.2rem}.bar-row{grid-template-columns:54px minmax(0,1fr) 64px 58px;gap:6px;font-size:.86rem}}
+@media(prefers-reduced-motion:reduce){.bar{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Display power calculator</h1>
+<p>Huawei MatePad 11 (DBY-W09) · Experimental LineageOS 24.0 · Total tablet power</p>
+</header>
+<section aria-label="Calculator controls">
+<div class="controls">
+<div class="control">
+<div class="slider-label"><label for="brightness">Screen brightness</label><output id="brightness-value" for="brightness">10%</output></div>
+<input id="brightness" type="range" min="0" max="100" step="10" value="10">
+<div class="ticks"><span>Minimum</span><span>50%</span><span>Maximum</span></div>
+</div>
+<div class="control">
+<label for="scenario">Workload</label>
+<select id="scenario">
+<option value="idle">Idle home screen</option>
+<option value="video24">24 fps video</option>
+<option value="video30">30 fps video</option>
+<option value="video60">60 fps video</option>
+<option value="scroll">Settings scrolling</option>
+</select>
+</div>
+</div>
+<div class="summary" aria-live="polite">
+<div class="metric"><span id="best-label">Lowest tested rate</span><strong id="best-power">—</strong></div>
+<div class="metric"><span>120 Hz reference</span><strong id="ref-power">—</strong></div>
+<div class="metric"><span>Relative power saving</span><strong id="saving">—</strong></div>
+</div>
+<p id="model-status" class="measure-tag">Model estimate</p>
+</section>
+<section>
+<h2 id="chart-title">Power by refresh rate</h2>
+<div class="bar-row barhead" aria-hidden="true"><span>Rate</span><span></span><span class="value">Power (W)</span><span class="percent">Saving</span></div>
+<div id="bars" aria-labelledby="chart-title"></div>
+<p class="warning" id="touch-note" hidden>48 Hz: touchscreen frame-read errors and timeouts occurred in testing; stability is not established.</p>
+</section>
+<section>
+<h2>All workloads at selected brightness</h2>
+<div class="table-wrap"><table aria-label="Power in watts for all measured rate combinations"><thead id="table-head"></thead><tbody id="table-body"></tbody></table></div>
+<p class="warning">Values in W; green marks the lowest-power tested rate in each workload. A dash means the combination was never measured. * 48 Hz touchscreen stability issue.</p>
+</section>
+<section>
+<h2>Measurement basis and limitations</h2>
+<p>Baseline values come from single-run, unplugged tests at 50% brightness on 28 December 2026. The brightness correction is derived from the measured 60 Hz idle brightness curve. Values at other brightness settings are model estimates, not new workload measurements.</p>
+<details><summary>Model and cross-check</summary>
+<p><code>Estimated power = measured workload power at 50% + idle 60 Hz power at selected brightness − idle 60 Hz power at 50%.</code></p>
+<p>Cross-check against independent idle tests at 100% differed by 2–54 mW. Against the earlier low-brightness pilot (raw setting 2, exact slider percentage not recorded), the 10% estimate differed by 4–40 mW. The pilot measured roughly 34.3% savings at 24 vs 120 Hz; the 10% model estimates 39.0%. These are not uncertainty bounds for videos or scrolling.</p>
+<p>At 0–20%, small differences in the measured curve are likely noise, not a reliable ranking. Minimum brightness means screen on, not screen off. Video content, decoding, resolution, player, battery voltage and temperature affect consumption. Only comparisons within the same workload are meaningful. The 30 fps 120 Hz reference was measured for one minute; other refresh-rate steps for two minutes.</p>
+</details>
+</section>
+<footer>Offline calculator · no network requests, tracking or dependencies · model data and method from the experimental device tree measurements.</footer>
+<noscript><p>JavaScript is required for the interactive calculator. See the README for the static tables.</p></noscript>
+</main>
+<script>
+"use strict";
+// Measured total tablet power, mW. Only measured workload/rate pairs are included.
+const curve = [775.7,785.6,784.2,878.9,919.8,995.6,1172.2,1349.2,1846.1,2611.2,4275.6];
+const rates = [24,30,48,60,72,90,96,120];
+const workloads = {
+  idle: {name:"Idle home screen", power:{24:859.2,30:910.3,60:1011.8,120:1274.5}},
+  scroll: {name:"Settings scrolling", power:{60:1620.8,90:1827.3,120:1969.4}},
+  video24: {name:"24 fps video", power:{24:1178.1,48:1307.5,72:1435.7,96:1449.6,120:1537.8}},
+  video30: {name:"30 fps video", power:{30:1198.3,60:1308.9,90:1460.5,120:1545.7}},
+  video60: {name:"60 fps video", power:{60:1348.5,120:1599.2}}
+};
+const $ = id => document.getElementById(id);
+const estimate = (key,hz,b) => {
+  const base = workloads[key].power[hz];
+  return base === undefined ? null : base + curve[b / 10] - curve[5];
+};
+const watts = mW => (Math.round(mW + 1e-7) / 1000).toFixed(3);
+const saving = (value,ref) => (100 * (1 - value / ref)).toFixed(1);
+function render(){
+  const b = Number($("brightness").value);
+  const key = $("scenario").value;
+  const w = workloads[key];
+  const tested = rates.filter(hz => estimate(key,hz,b) !== null);
+  const best = tested.reduce((a,hz) => estimate(key,hz,b) < estimate(key,a,b) ? hz : a);
+  const ref = estimate(key,120,b);
+  const low = estimate(key,best,b);
+  $("brightness-value").textContent = b === 0 ? "0% (min.)" : b + "%";
+  $("best-label").textContent = "Lowest tested: " + best + " Hz";
+  $("best-power").textContent = watts(low) + " W";
+  $("ref-power").textContent = watts(ref) + " W";
+  $("saving").textContent = saving(low,ref) + "%";
+  $("model-status").textContent = b === 50 ? "Measured 50% baseline" : "Model estimate — not a direct workload measurement";
+  $("chart-title").textContent = w.name + " · power by refresh rate";
+  $("bars").innerHTML = tested.map(hz => {
+    const power = estimate(key,hz,b);
+    return `<div class="bar-row"><strong>${hz} Hz${hz===48?"*":""}</strong><div class="track"><div class="bar ${hz===120?"ref":""}" style="width:${(power/ref*100).toFixed(2)}%"></div></div><span class="value">${watts(power)}</span><span class="percent">${hz===120?"—":saving(power,ref)+"%"}</span></div>`;
+  }).join("");
+  $("touch-note").hidden = !tested.includes(48);
+  $("table-head").innerHTML = "<tr><th scope='col'>Workload</th>" + rates.map(hz => `<th scope="col">${hz} Hz</th>`).join("") + "</tr>";
+  $("table-body").innerHTML = Object.keys(workloads).map(k => {
+    const values = rates.map(hz => estimate(k,hz,b)).filter(v => v!==null);
+    const min = Math.min(...values);
+    return `<tr><th scope="row">${workloads[k].name}</th>` + rates.map(hz => {
+      const value = estimate(k,hz,b);
+      return value === null ? '<td class="missing">—</td>' : `<td class="${value===min?"best":""}">${watts(value)}${hz===48?"*":""}</td>`;
+    }).join("") + "</tr>";
+  }).join("");
+}
+$("brightness").addEventListener("input", render);
+$("scenario").addEventListener("change", render);
+render();
+</script>
+</body>
+</html>

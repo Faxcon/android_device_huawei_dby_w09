@@ -3,6 +3,7 @@
      SPDX-License-Identifier: Apache-2.0 -->
 <resources>
     <string name="brightness_cap_title">Maksimum parlaklık</string>
+    <string name="brightness_cap_off">Kapalı</string>
     <string name="brightness_cap_enable">Parlaklığı sınırlandır</string>
     <string name="brightness_cap_summary">Dahili ekranın ulaşabileceği maksimum parlaklığı sınırlandır</string>
     <string name="brightness_cap_level">Maksimum seviye: %1$s</string>

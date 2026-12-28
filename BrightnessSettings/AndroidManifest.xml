@@ -2,7 +2,8 @@
 <!-- SPDX-FileCopyrightText: The LineageOS Project
      SPDX-License-Identifier: Apache-2.0 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.dby.brightness">
+    package="com.dby.brightness"
+    android:versionCode="38">
     <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
     <application
         android:label="@string/brightness_cap_title"
@@ -28,6 +29,17 @@
             <meta-data
                 android:name="com.android.settings.summary"
                 android:resource="@string/brightness_cap_summary" />
+            <meta-data
+                android:name="com.android.settings.switch_uri"
+                android:value="content://com.dby.brightness.settings" />
+            <meta-data
+                android:name="com.android.settings.summary_uri"
+                android:value="content://com.dby.brightness.settings" />
         </activity>
+        <provider
+            android:name=".BrightnessCapActivity$CapSwitchProvider"
+            android:authorities="com.dby.brightness.settings"
+            android:exported="true"
+            android:permission="android.permission.WRITE_SECURE_SETTINGS" />
     </application>
 </manifest>

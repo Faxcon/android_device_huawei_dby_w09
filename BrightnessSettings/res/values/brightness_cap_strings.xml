@@ -3,6 +3,7 @@
      SPDX-License-Identifier: Apache-2.0 -->
 <resources>
     <string name="brightness_cap_title">Maximum brightness</string>
+    <string name="brightness_cap_off">Off</string>
     <string name="brightness_cap_enable">Limit brightness</string>
     <string name="brightness_cap_summary">Limit the maximum brightness of the built-in display</string>
     <string name="brightness_cap_level">Maximum level: %1$s</string>

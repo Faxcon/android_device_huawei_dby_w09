@@ -209,7 +209,7 @@ device/huawei/dby_w09/scripts/make_dtbo.py device/huawei/dby_w09/prebuilt/recove
 the build stops with another one. It also stops without `dtbo.img`.
 
 - **12 Hz is off by default**, it flickers slightly. `DbyAccPair` sets the minimum refresh rate to 24 Hz at the first
-  start, if it was never set. To allow 12 Hz choose it in Settings > Display > Minimum refresh rate, or:
+  start, if it was never set. Settings has no menu for it. To allow 12 Hz use adb (or a root shell):
 
   ```bash
   adb shell settings put system min_refresh_rate 0

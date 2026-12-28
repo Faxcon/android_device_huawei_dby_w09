@@ -7,7 +7,7 @@
 
 """Make prebuilt/dtbo.img, the stock dtbo image with more refresh rates for the 110_20d panel.
 
-The result is the same as the change of huawei-lcd.dtsi in the kernel, branch lineage-24.0-4.19.325-experimentation.
+The result is the same as the change of huawei-lcd.dtsi in the kernel, branch lineage-24.0-4.19.325-experimentation-15hz.
 It only works with that kernel: an older one sends the command of 60 Hz for a rate it does not know, then the
 picture moves or touch stops. releasetools.py checks this.
 
@@ -15,7 +15,8 @@ The panel scans the touch sensor in steps of 8.33 ms. Page 2A of its registers h
 register 23 selects one: 0C is that of 60 Hz, 0D of 120 Hz, 0E of 30 Hz. The other rates borrow a set, so every
 rate writes all values it needs: touch scans per frame - 1 and the vertical front porch.
 
-The image keeps its size and layout. The room comes from three lcd-kit texts that the kernel only shows in sysfs.
+The partition size and stock signature area stay fixed. The 15 Hz entry requires the overlay to grow into
+zero padding before the stock signature. All other FDTs are preserved byte-for-byte.
 usage: make_dtbo.py <prebuilt/recovery_dtbo> <prebuilt/dtbo.img>
 """
 import hashlib
@@ -23,12 +24,12 @@ import struct
 import sys
 
 STOCK_SHA256 = "51a5d7b81bc149765c1b4038e9aba5917392cd7370e029ea9f1b2933a8970c0c"
-RESULT_SHA256 = "15cc363fee684806aba90e1557f48b7b0f482db0dd998f5e65519fde539b306c"
+RESULT_SHA256 = "8fd2d839561ff297043552b0d2c9bc2e1850b4b06d8f3691dd3a84fe5b21967e"
 ENTRY = 2  # the overlay of DBY-W09
 PANEL = b"lcd_kit_debussy_110_20d_10p9_qcom"
 UNUSED = (b"lcd-kit,fps-60-cmd", b"lcd-kit,fps-90-cmd", b"lcd-kit,fps-120-cmd")
 # The display HAL uses the positions of 60 and 120, so new rates come last
-RATES = (60, 120, 30, 48, 72, 24, 90, 96)
+RATES = (60, 120, 30, 48, 72, 24, 90, 96, 15)
 FDT_BEGIN_NODE, FDT_END_NODE, FDT_PROP = 1, 2, 3
 
 
@@ -58,6 +59,7 @@ ADDED = {
     24: set_of_30(5, 0x2C46),
     90: set_of_60(1, 0x03C8),
     96: set_of_60(1, 0x02DD),
+    15: set_of_30(8, 0x4D67),
 }
 
 
@@ -131,8 +133,9 @@ def change_overlay(fdt):
     assert changes == 5, changes
 
     room = struct_size + strings_size - len(out) - len(strings_out)
-    assert room >= 0, room
-    strings_out += bytes(room)
+    strings_out += bytes(max(room, 0))
+    header[0] = 0xD00DFEED
+    header[1] = struct_start + len(out) + len(strings_out)
     header[3], header[8], header[9] = struct_start + len(out), len(strings_out), len(out)
     return struct.pack(">10I", *header) + fdt[40:struct_start] + bytes(out) + strings_out
 
@@ -146,8 +149,25 @@ def main():
         sys.exit("%s is not the stock dtbo image" % sys.argv[1])
     size, offset = struct.unpack_from(">2I", image, 32 + ENTRY * 32)
     overlay = change_overlay(image[offset:offset + size])
-    assert len(overlay) == size
-    image = image[:offset] + overlay + image[offset + size:]
+    # Keep all other FDT blobs identical, moving only their table offsets if necessary.
+    magic, total, hdr_size, entry_size, count, table, page, version = struct.unpack_from(">8I", image)
+    assert (magic, hdr_size, entry_size, count, table, page, version) == (0xD7B7AB1E, 32, 32, 9, 32, 4096, 0)
+    growth = len(overlay) - size
+    assert growth >= 0 and growth % 4 == 0
+    # Never move or overwrite a nonzero stock signature/padding byte.
+    assert image[total:total + growth] == bytes(growth)
+    assert (total + growth + page - 1) // page == (total + page - 1) // page
+    original = image
+    image = bytearray(image[:offset] + overlay + image[offset + size:total] + image[total + growth:])
+    struct.pack_into(">I", image, 4, total + growth)
+    struct.pack_into(">I", image, table + ENTRY * entry_size, len(overlay))
+    for i in range(ENTRY + 1, count):
+        entry = table + i * entry_size
+        old_size, old_offset = struct.unpack_from(">2I", original, entry)
+        struct.pack_into(">I", image, entry + 4, old_offset + growth)
+        assert image[old_offset + growth:old_offset + growth + old_size] == original[old_offset:old_offset + old_size]
+    assert len(image) == len(original)
+    assert image[total + growth:] == original[total + growth:]
     if hashlib.sha256(image).hexdigest() != RESULT_SHA256:
         sys.exit("The result is not the tested image")
     with open(sys.argv[2], "xb") as f:

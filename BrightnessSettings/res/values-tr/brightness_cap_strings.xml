@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="brightness_cap_title">Maksimum parlaklık</string>
+    <string name="brightness_cap_enable">Parlaklığı sınırlandır</string>
+    <string name="brightness_cap_summary">Dahili ekranın ulaşabileceği maksimum parlaklığı sınırlandır</string>
+    <string name="brightness_cap_level">Maksimum seviye: %1$s</string>
+    <string name="brightness_cap_savings">Güç tasarrufu</string>
+    <string name="brightness_cap_savings_note">60 Hz boş ana ekranda tam parlaklığa göre ölçülen toplam tablet gücü. Diğer kullanım koşullarında değişebilir.</string>
+    <string name="brightness_cap_column_level">Parlaklık sınırı</string>
+    <string name="brightness_cap_column_saving">Güç tasarrufu</string>
+    <string name="brightness_cap_not_measured">Ölçülmedi</string>
+</resources>

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="config_pluginsProviderJarPath" translatable="false">/system/framework/DbyBrightnessPlugin.jar</string>
     <!-- 120Hz Video Mode panel (1600x2560, 60/120Hz supported modes already exposed by SDE/HWC) -->
     <integer name="config_defaultRefreshRate">0</integer>
     <integer name="config_defaultPeakRefreshRate">120</integer>

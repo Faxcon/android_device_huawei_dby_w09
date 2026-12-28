@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="brightness_cap_title">Maximum brightness</string>
+    <string name="brightness_cap_enable">Limit brightness</string>
+    <string name="brightness_cap_summary">Limit the maximum brightness of the built-in display</string>
+    <string name="brightness_cap_level">Maximum level: %1$s</string>
+    <string name="brightness_cap_savings">Power savings</string>
+    <string name="brightness_cap_savings_note">Measured total tablet power at 60 Hz on the idle home screen, relative to full brightness. Other workloads may differ.</string>
+    <string name="brightness_cap_column_level">Brightness limit</string>
+    <string name="brightness_cap_column_saving">Power savings</string>
+    <string name="brightness_cap_not_measured">Not measured</string>
+</resources>

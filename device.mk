@@ -29,6 +29,9 @@ $(call soong_config_set_bool,libion,legacy_impl,true)
 # Dynamic partitions
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
 
+# Product-scoped release flags for the display OEM plugin.
+PRODUCT_RELEASE_CONFIG_MAPS += $(LOCAL_PATH)/configs/brightness/release/release_config_map.textproto
+
 # Device overlay (120Hz Smooth Display, auto-brightness)
 DEVICE_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay
 
@@ -54,6 +57,8 @@ PRODUCT_PACKAGES += \
     vendor.lineage.health-service.dby \
     dby_acc_pair \
     DbyAccPair \
+    DbyBrightnessPlugin \
+    DbyBrightnessSettings \
     DbyWifiOverlay \
     native_packages.xml \
     sched_config_cust.xml

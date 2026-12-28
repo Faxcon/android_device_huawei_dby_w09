@@ -1,0 +1,12 @@
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+
+android_app {
+    name: "DbyBrightnessSettings",
+    srcs: ["src/**/*.java"],
+    platform_apis: true,
+    certificate: "platform",
+    dex_preopt: {
+        enabled: false,
+    },
+}

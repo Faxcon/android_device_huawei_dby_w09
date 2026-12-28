@@ -1,0 +1,12 @@
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+
+java_library {
+    name: "DbyBrightnessPlugin",
+    srcs: ["src/**/*.java"],
+    libs: ["services.core"],
+    installable: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}

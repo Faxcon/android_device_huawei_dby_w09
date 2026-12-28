@@ -1,0 +1,13 @@
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+
+aconfig_values {
+    name: "aconfig_values-dby-brightness-cap",
+    package: "com.android.server.display.feature.flags",
+    srcs: ["aconfig/brightness_cap_flag_values.textproto"],
+}
+
+aconfig_value_set {
+    name: "aconfig_value_set-dby-brightness-cap",
+    values: ["aconfig_values-dby-brightness-cap"],
+}

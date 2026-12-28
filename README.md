@@ -208,15 +208,23 @@ device/huawei/dby_w09/scripts/make_dtbo.py device/huawei/dby_w09/prebuilt/recove
 `releasetools.py` then puts it into the OTA. It needs the kernel of the branch `lineage-24.0-4.19.325-experimentation`,
 the build stops with another one. It also stops without `dtbo.img`.
 
-- **12 Hz is off by default**, it flickers slightly. `DbyAccPair` sets the minimum refresh rate to 24 Hz at the first
-  start, if it was never set. Settings has no menu for it. To allow 12 Hz use adb (or a root shell):
+- **12 Hz is optional and off by default** because of flicker: at 12 Hz a slight flicker is visible on the tested tablet,
+  at 24 Hz it is not noticeable. The panel is not specified for 12 Hz, each frame stays for 83 ms. `DbyAccPair` sets the
+  minimum refresh rate to 24 Hz at the first start, if it was never set. Settings has no menu for it.
+
+  Turn 12 Hz on:
 
   ```bash
   adb shell settings put system min_refresh_rate 0
   ```
 
-  `24` instead of `0` turns it off again. At 12 Hz the DSI video timeout of the kernel is longer (200 ms). Touch at
-  12 Hz got only short tests.
+  Turn it off again:
+
+  ```bash
+  adb shell settings put system min_refresh_rate 24
+  ```
+
+  In a root shell on the tablet use the same commands without `adb shell`. Touch at 12 Hz got only short tests.
 - Android chooses the rate: 24 Hz when nothing moves, the rate of a video if the app tells it, 120 Hz on touch. Videos
   with 23.976 frames per second get 72 Hz, because Android does not go below 60 Hz for them.
 - **`boot` and `dtbo` belong together.** After a change back to a ROM with an older kernel write the stock `dtbo` too. The

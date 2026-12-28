@@ -20,15 +20,15 @@ This is not an official LineageOS project. You need an unlocked bootloader.
 
 ## Status
 
-State of 27 December 2026. **It has only run as a DSU (`system`, `vendor` and `odm`), never as the installed system.** Use
-it only for development.
+State of 28 December 2026. **It is the installed system of one tablet** since 27 December, with SELinux permissive, a debug
+kernel and test keys. Before that it ran as a DSU next to LineageOS 22.2.
 
 | | |
 |:---|:---|
 | Kernel 4.19.325 with the BPF code of 5.10 | starts LineageOS 22.2 and 24.0 |
-| ROM | starts as a DSU, the UI, Wi-Fi and USB work |
+| ROM | installed as the main system; starts in about 30 seconds, the UI, Wi-Fi and USB work, both cameras are found |
 | External display | works at 60 Hz, a low saved resolution can give a black screen |
-| Installation over LineageOS 22.2 | not tested |
+| Installation over LineageOS 22.2 | works without formatting `/data`, apps and files stayed. Android 17 converts `/data`, so do not expect 22.2 to start with it again |
 | SELinux | the test kernel is permissive, enforcing was not tested |
 
 Before the first build, run `scripts/apply_patches.sh`. It keeps an external display at the refresh rate that the user

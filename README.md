@@ -166,6 +166,33 @@ Settings > Display > Screen resolution, from DbyAccPair, draws the built-in scre
 1920×1080 or 1280×720. The panel keeps its only mode, the default is 2560×1600. A change that is not confirmed in 15
 seconds is undone. External displays use Android's own settings.
 
+### Screen resolution — measured power consumption
+
+Tested on the experimental build, unplugged, at a fixed 60 Hz and 50% manual brightness.
+Each of the six conditions was measured for 120 seconds. The same local Sintel video
+(1280×546, 24 fps, AVC) was played in VLC. Display density was scaled proportionally to
+keep the UI at approximately the same physical size.
+
+| Android rendering resolution | DPI | Idle current | Idle power | Idle saving | Video current | Video power | Video saving |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 2560×1600 (native) | 312 | 262.8 mA | 1053.1 mW | — | 312.9 mA | 1250.4 mW | — |
+| 1920×1200 | 234 | 259.0 mA | 1037.3 mW | 1.5% | 322.5 mA | 1287.4 mW | −3.0% |
+| 1280×800 | 156 | 260.6 mA | 1043.3 mW | 0.9% | 322.7 mA | 1287.5 mW | −3.0% |
+
+Savings are relative to native rendering resolution; negative values indicate higher observed
+power. These are total tablet measurements, not panel-only power. The physical LCD remains
+at 2560×1600 regardless of Android rendering resolution.
+
+**No reliable power saving was demonstrated for idle or video playback.** Despite rendering
+44% or 75% fewer pixels, idle power changed by only about 1%. Video power was about 3% higher
+in this run, but the charge counter indicated only a 0.7–0.9% increase in average current.
+These single-run measurements used slightly different video starting positions, so the small
+differences do not establish that lowering resolution increases power consumption.
+
+For these workloads, native resolution preserves image quality, while brightness and refresh
+rate have a much larger measured impact on power. GPU-intensive games and 3D rendering were
+not tested; lower rendering resolutions may still improve performance or reduce GPU load.
+
 ## Experimental features
 
 These features are specific to the experimental branch. They are not part of the normal LineageOS 24.0 device branch.

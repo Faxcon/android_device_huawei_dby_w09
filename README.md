@@ -185,9 +185,29 @@ the build stops with another one. It also stops without `dtbo.img`.
   with 23.976 frames per second get 72 Hz, because Android does not go below 60 Hz for them.
 - **`boot` and `dtbo` belong together.** After a change back to a ROM with an older kernel write the stock `dtbo` too. The
   old kernel does not know the new rates: the picture moves or touch stops.
-- Touch reports per second while the panel stays at a rate: 120 at 60 and 120 Hz, 72 at 48 and 72 Hz, 90 at 90 Hz, 95 at
-  96 Hz.
+- Short touch tests measured about 120 reports/s at 60 and 120 Hz, 72 at 48 and 72 Hz, 90 at 90 Hz, and 95 at 96 Hz.
+  **Known issue at 48 Hz:** longer video testing recorded repeated touchscreen frame-read errors and timeouts.
+  The panel refresh rate itself was correct, but touchscreen stability at 48 Hz is not established.
 - An OTA with `dtbo` was not installed yet. The images were written from recovery, one by one.
+
+#### Measured power consumption
+
+Measured unplugged at a fixed brightness. These are total tablet power readings, not panel-only measurements.
+Each forced refresh rate was tested for 120 seconds (60 seconds for the 30 fps/120 Hz reference).
+
+| Scenario | Lower refresh rate | Power | At 120 Hz | Power saving |
+|---|---:|---:|---:|---:|
+| Idle, 50% brightness | 24 Hz | 859.2 mW | 1274.5 mW | 32.6% |
+| Idle, 100% brightness | 24 Hz | 4133.3 mW | 4552.3 mW | 9.2% |
+| Scrolling, 50% brightness | 60 Hz | 1620.8 mW | 1969.4 mW | 17.7% |
+| Scrolling, 50% brightness | 90 Hz | 1827.3 mW | 1969.4 mW | 7.2% |
+| 24 fps video, 50% brightness | 24 Hz | 1178.1 mW | 1537.8 mW | 23.4% |
+| 30 fps video, 50% brightness | 30 Hz | 1198.3 mW | 1545.7 mW | 22.5% |
+| 60 fps video, 50% brightness | 60 Hz | 1348.5 mW | 1599.2 mW | 15.7% |
+
+All three videos selected their matching refresh rates automatically. The videos differ in resolution, content and
+player; compare rates within a scenario, not absolute consumption between videos. These are single-run measurements,
+not guaranteed battery-life improvements. Small differences require repeated tests.
 
 ### Maximum brightness
 

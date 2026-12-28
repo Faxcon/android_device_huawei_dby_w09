@@ -14,8 +14,8 @@
   prebuilt/boot.img if there is one, else pack the kernel of this build with the stock ramdisk.
 - Dynamic System Updates (DSU) need the stock AVB signature at the end of the boot partition. Put it into
   every boot image, else a big kernel would overwrite it.
-- prebuilt/dtbo.img has more refresh rates than the stock dtbo. If there is one, write it together with the boot
-  image. It needs a kernel that knows these rates, so check that.
+- prebuilt/dtbo.img has more refresh rates than the stock dtbo. Always write it together with the boot image: it
+  needs a kernel that knows these rates, so stop without the file or with an older kernel.
 - addon.d scripts use here-documents, for which sh writes to /data/local by default. TWRP cannot
   decrypt /data, so point it to /tmp.
 """
@@ -92,6 +92,8 @@ def add_boot_signature(path):
 
 def check_dtbo(boot_image):
     """Do not ship refresh rates that the kernel does not know: touch would stop at some of them."""
+    if not os.path.isfile(DTBO_IMAGE):
+        raise common.ExternalError("DBY-W09: %s is missing, run scripts/make_dtbo.py" % DTBO_IMAGE)
     if os.path.getsize(DTBO_IMAGE) != DTBO_SIZE:
         raise common.ExternalError("DBY-W09: prebuilt/dtbo.img does not fill the partition")
     with open(boot_image, "rb") as f:
@@ -118,8 +120,7 @@ def FullOTA_Assertions(info):
     if not os.path.isfile(BOOT_VBMETA):
         raise common.ExternalError("DBY-W09: %s is missing, run extract-from-ota.sh" % BOOT_VBMETA)
     boot_image = add_boot_signature(boot_image)
-    if os.path.isfile(DTBO_IMAGE):
-        check_dtbo(boot_image)
+    check_dtbo(boot_image)
     init = common.DynamicPartitionsDifference.__init__
     get_image = common.GetBootableImage
 
@@ -167,11 +168,10 @@ def FullOTA_Assertions(info):
 
 
 def FullOTA_InstallEnd(info):
-    if os.path.isfile(DTBO_IMAGE):
-        with open(DTBO_IMAGE, "rb") as f:
-            common.ZipWriteStr(info.output_zip, "dtbo.img", f.read())
-        info.script.Print("Writing dtbo image...")
-        info.script.WriteRawImage("/dtbo", "dtbo.img")
+    with open(DTBO_IMAGE, "rb") as f:
+        common.ZipWriteStr(info.output_zip, "dtbo.img", f.read())
+    info.script.Print("Writing dtbo image...")
+    info.script.WriteRawImage("/dtbo", "dtbo.img")
 
 
 def IncrementalOTA_Assertions(info):

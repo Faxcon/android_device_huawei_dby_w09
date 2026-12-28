@@ -49,7 +49,7 @@ of the ROM removes the apps.
 | Path | Repository | Branch |
 |:---|:---|:---|
 | `device/huawei/dby_w09` | `Faxcon/android_device_huawei_dby_w09_private`, not public | `lineage-24.0-experimentation` |
-| `kernel/huawei/dby_w09` | not published yet | `lineage-24.0-4.19.325-experimentation` |
+| `kernel/huawei/dby_w09` | `Faxcon/dby-w09-4.0` | `lineage-24.0-4.19.325-experimentation` |
 | `vendor/huawei/dby_w09` | [`Faxcon/proprietary_vendor_huawei_dby_w09`](https://gitlab.com/Faxcon/proprietary_vendor_huawei_dby_w09) on GitLab, or make it with `extract-from-ota.sh` | `lineage-24.0` |
 
 Put this in `.repo/local_manifests/dby_w09.xml`. The kernel has to be added by hand, see the table.
@@ -99,7 +99,7 @@ Put this in `.repo/local_manifests/dby_w09.xml`. The kernel has to be added by h
    | `boot_ramdisk.gz` | Ramdisk of the stock `boot` image, for `boot.img` below |
    | `boot_vbmeta.img` | Signature of the stock `boot` image, for DSU, see below |
 
-   `dtbo.img` is optional, see [Refresh rates](#refresh-rates).
+   This branch also needs `dtbo.img`, see [Refresh rates](#refresh-rates).
 
    `recovery/` is optional: images for "Update recovery", made by `scripts/pack_recovery.py`.
 
@@ -179,7 +179,7 @@ device/huawei/dby_w09/scripts/make_dtbo.py device/huawei/dby_w09/prebuilt/recove
 ```
 
 `releasetools.py` then puts it into the OTA. It needs the kernel of the branch `lineage-24.0-4.19.325-experimentation`,
-the build stops with another one. Without `dtbo.img` the OTA does not touch the `dtbo` partition.
+the build stops with another one. It also stops without `dtbo.img`.
 
 - Android chooses the rate: 24 Hz when nothing moves, the rate of a video if the app tells it, 120 Hz on touch. Videos
   with 23.976 frames per second get 72 Hz, because Android does not go below 60 Hz for them.

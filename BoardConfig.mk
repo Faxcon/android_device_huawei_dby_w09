@@ -52,6 +52,10 @@ ifneq ($(wildcard $(DEVICE_PATH)/prebuilt/Image.gz),)
 TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/prebuilt/Image.gz
 TARGET_FORCE_PREBUILT_KERNEL := true
 endif
+# The refresh rates of this branch need the changed dtbo in the OTA. Stop now and not at the end of the build.
+ifeq ($(wildcard $(DEVICE_PATH)/prebuilt/dtbo.img),)
+$(error DBY-W09: prebuilt/dtbo.img is missing, run scripts/make_dtbo.py, see README.md)
+endif
 BOARD_PREBUILT_DTBIMAGE_DIR := $(DEVICE_PATH)/prebuilt
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
 BOARD_INCLUDE_RECOVERY_DTBO := true

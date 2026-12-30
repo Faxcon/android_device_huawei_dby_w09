@@ -1,4 +1,4 @@
 # Android 17 wants kernel 5.10 for its BPF programs. Kernel 4.19.325 of this device carries the BPF code of 5.10.
 ro.bpf.kver_override=5.10.239
 # Updates of this device tree's builds. One list per Android version, format: packages/apps/Updater/README.md
-lineage.updater.uri=https://raw.githubusercontent.com/Faxcon/lineage_dby_w09_ota/main/lineage-24.0.json
+lineage.updater.uri=https://raw.githubusercontent.com/Faxcon/dby_w09_ota/main/lineage-24.0.json

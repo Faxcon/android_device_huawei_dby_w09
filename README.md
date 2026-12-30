@@ -47,8 +47,8 @@ of the ROM removes the apps.
 
 | Path | Repository | Branch |
 |:---|:---|:---|
-| `device/huawei/dby_w09` | `Faxcon/android_device_huawei_dby_w09_private`, not public | `lineage-24.0` |
-| `kernel/huawei/dby_w09` | not published yet | `lineage-24.0-4.19.325` |
+| `device/huawei/dby_w09` | [`Faxcon/android_device_huawei_dby_w09`](https://github.com/Faxcon/android_device_huawei_dby_w09) | `lineage-24.0` |
+| `kernel/huawei/dby_w09` | [`Faxcon/dby-w09-4.0`](https://github.com/Faxcon/dby-w09-4.0) | `lineage-24.0-4.19.325` |
 | `vendor/huawei/dby_w09` | [`Faxcon/proprietary_vendor_huawei_dby_w09`](https://gitlab.com/Faxcon/proprietary_vendor_huawei_dby_w09) on GitLab, or make it with `extract-from-ota.sh` | `lineage-24.0` |
 
 Put this in `.repo/local_manifests/dby_w09.xml`. The kernel has to be added by hand, see the table.
@@ -57,7 +57,7 @@ Put this in `.repo/local_manifests/dby_w09.xml`. The kernel has to be added by h
 <?xml version="1.0" encoding="UTF-8"?>
 <manifest>
   <remote name="dby-gitlab" fetch="https://gitlab.com/Faxcon" />
-  <project name="Faxcon/android_device_huawei_dby_w09_private" path="device/huawei/dby_w09"
+  <project name="Faxcon/android_device_huawei_dby_w09" path="device/huawei/dby_w09"
            remote="github" revision="lineage-24.0" />
   <project name="proprietary_vendor_huawei_dby_w09" path="vendor/huawei/dby_w09"
            remote="dby-gitlab" revision="lineage-24.0" clone-depth="1">

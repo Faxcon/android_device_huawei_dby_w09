@@ -246,3 +246,6 @@ recovery_only(`
   domain_trans(init, rootfs, oeminfo_nvm)
   domain_trans(init, rootfs, bms)
 ')
+
+# The touch service follows the refresh rate in graphics/fb0/lcd_fps_scence
+allow aptouch_daemon sysfs:file r_file_perms;

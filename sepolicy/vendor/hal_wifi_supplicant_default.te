@@ -1,0 +1,2 @@
+# wpa_supplicant starts as root and changes to the user wifi. Android 17 no longer allows this in the common policy.
+allow hal_wifi_supplicant_default self:global_capability_class_set { setuid setgid };

@@ -5,7 +5,7 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-"""Unpack super.img (raw), BOOT.img and DTBO.img from a Huawei full OTA (update_full_base.zip).
+"""Unpack super.img (raw), BOOT.img, DTBO.img and the recovery images from a Huawei full OTA (update_full_base.zip).
 
 UPDATE.APP is a list of records: header (its length differs per record), data, padding to 4 bytes.
 The size field has 32 bits, so super comes as several sparse images. Each of them describes the whole
@@ -15,7 +15,7 @@ usage: unpack_ota.py <update_full_base.zip> <output dir>
 import os, struct, sys, zipfile
 MAGIC = b"\x55\xaa\x5a\xa5"
 BUF = 4 << 20
-WANTED = ("BOOT", "DTBO")
+WANTED = ("BOOT", "DTBO", "RECOVERY", "RECOVERY_VBMETA")
 
 
 class Limited:

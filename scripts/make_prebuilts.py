@@ -5,15 +5,17 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-"""Make the files of prebuilt/ that come from the stock BOOT and DTBO images.
+"""Make the files of prebuilt/ that come from the stock BOOT, DTBO and recovery images.
 
 recovery_dtbo      the stock dtbo image as it is
 dtb.dtb            the stock device trees; the first one gets a ramoops node, for crash logs in pstore, and all
                    get what Dynamic System Updates (DSU) need, see add_dsu()
 boot_ramdisk.gz    the ramdisk of the stock boot image, a part of prebuilt/boot.img
 boot_vbmeta.img    the AVB signature of the stock boot image, for DSU. releasetools.py puts it into boot.img
+recovery_dtb.img   the device trees of the stock recovery image, only for recovery builds (TWRP, OrangeFox)
+recovery_vbmeta.img  the stock recovery_vbmeta image, only for recovery builds, which sign it again
 Every result has a fixed SHA-256. Existing files are never replaced.
-usage: make_prebuilts.py <ANDROID_ROOT> <dir with BOOT.img and DTBO.img> <prebuilt dir>
+usage: make_prebuilts.py <ANDROID_ROOT> <dir with the images of unpack_ota.py> <prebuilt dir>
 """
 import hashlib, os, struct, subprocess, sys
 SHA256 = {
@@ -21,6 +23,8 @@ SHA256 = {
     "dtb.dtb": "063fffb992161afb0673280d61b19621ddaf68f53ae9fe37d68f5f268ee09bfa",
     "boot_ramdisk.gz": "a4b94ff6bb2d9525fa6ad0010d8efa4c6fe2bd49d36956115c26a656b631af3c",
     "boot_vbmeta.img": "8087901ad35c4a921f6a63e00dc26853322217a33635d2908a5c8fe97abcbc34",
+    "recovery_dtb.img": "5824389a4159a4c3b2174ecf4fb7ec3161d1b49f3b3e7642835955698ac4115f",
+    "recovery_vbmeta.img": "6d59e1a5bd489f5e03d16f79c28ce5308f5744b08a240e60cce5a74ff24defb1",
 }
 NODE = """\t\tramoops@b0500000 {
 \t\t\tcompatible = "ramoops";
@@ -105,11 +109,14 @@ def main():
     root, source, prebuilt = sys.argv[1:4]
     boot = open(os.path.join(source, "BOOT.img"), "rb").read()
     ramdisk, dtb = read_boot(boot)
+    _, recovery_dtb = read_boot(open(os.path.join(source, "RECOVERY.img"), "rb").read())
     files = {
         "recovery_dtbo": open(os.path.join(source, "DTBO.img"), "rb").read(),
         "dtb.dtb": patch_dtb(os.path.join(root, "prebuilts/misc/linux-x86/dtc/dtc"), dtb),
         "boot_ramdisk.gz": ramdisk,
         "boot_vbmeta.img": read_vbmeta(boot),
+        "recovery_dtb.img": recovery_dtb,
+        "recovery_vbmeta.img": open(os.path.join(source, "RECOVERY_VBMETA.img"), "rb").read(),
     }
     for name, data in files.items():
         if hashlib.sha256(data).hexdigest() != SHA256[name]:

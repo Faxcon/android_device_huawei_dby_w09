@@ -54,7 +54,7 @@ the tablet. Without the script they are gone after every update: install the pac
 | Path | Repository | Branch |
 |:---|:---|:---|
 | `device/huawei/dby_w09` | `Faxcon/android_device_huawei_dby_w09` | `lineage-19.1` |
-| `kernel/huawei/dby_w09` | [`Faxcon/dby-w09-4.0`](https://github.com/Faxcon/dby-w09-4.0) | `lineage-19.1-4.19.325` |
+| `kernel/huawei/dby_w09` | [`Faxcon/dby-w09-4.0`](https://github.com/Faxcon/dby-w09-4.0) | tag `archive/lineage-19.1-4.19.325` |
 | `vendor/huawei/dby_w09` | [`faxcon/proprietary_vendor_huawei_dby_w09`](https://gitlab.com/faxcon/proprietary_vendor_huawei_dby_w09) on GitLab, or make it with `extract-from-ota.sh`, see [Proprietary files](#proprietary-files) | `lineage-19.1` |
 
 Put this in `.repo/local_manifests/dby_w09.xml`:
@@ -65,7 +65,7 @@ Put this in `.repo/local_manifests/dby_w09.xml`:
   <project name="Faxcon/android_device_huawei_dby_w09" path="device/huawei/dby_w09"
            remote="github" revision="lineage-19.1" />
   <project name="Faxcon/dby-w09-4.0" path="kernel/huawei/dby_w09"
-           remote="github" revision="lineage-19.1-4.19.325" clone-depth="1" />
+           remote="github" revision="refs/tags/archive/lineage-19.1-4.19.325" clone-depth="1" />
 </manifest>
 ```
 
@@ -147,7 +147,7 @@ files in `vendor/huawei/dby_w09`.
    `Image.gz` and the complete `boot.img` into `prebuilt/`. Then the kernel is not built,
    and the ROM has no kernel modules. Nothing we use needs them.
 
-   The tested kernel is 4.19.325, branch `lineage-19.1-4.19.325`. It was built with the same clang 12.0.7, but
+   The tested kernel is 4.19.325, tag `archive/lineage-19.1-4.19.325`. It was built with the same clang 12.0.7, but
    outside the ROM build, and shipped as a tested kernel. Only the older branch `lineage-19.1-4.19.157` was built as
    part of the ROM so far.
 

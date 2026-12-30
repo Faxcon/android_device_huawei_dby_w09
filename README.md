@@ -54,7 +54,7 @@ of the ROM removes the apps.
 | Path | Repository | Branch |
 |:---|:---|:---|
 | `device/huawei/dby_w09` | [`Faxcon/android_device_huawei_dby_w09`](https://github.com/Faxcon/android_device_huawei_dby_w09) | `lineage-22.2` |
-| `kernel/huawei/dby_w09` | [`Faxcon/dby-w09-4.0`](https://github.com/Faxcon/dby-w09-4.0) | `lineage-22.2-4.19.325` |
+| `kernel/huawei/dby_w09` | [`Faxcon/dby-w09-4.0`](https://github.com/Faxcon/dby-w09-4.0) | tag `archive/lineage-22.2-4.19.325` |
 | `vendor/huawei/dby_w09` | [`Faxcon/proprietary_vendor_huawei_dby_w09`](https://gitlab.com/Faxcon/proprietary_vendor_huawei_dby_w09) on GitLab, or make it with `extract-from-ota.sh` | `lineage-22.2` |
 
 Put this in `.repo/local_manifests/dby_w09.xml`. The kernel has to be added by hand, see the table.
@@ -108,7 +108,7 @@ Put this in `.repo/local_manifests/dby_w09.xml`. The kernel has to be added by h
    `Image.gz` and the complete `boot.img` into `prebuilt/`. Then the kernel is not built,
    and the ROM has no kernel modules. Nothing we use needs them.
 
-   The kernel is 4.19.325, branch `lineage-22.2-4.19.325`. So far it was built outside the ROM build with clang 12.0.7
+   The kernel is 4.19.325, tag `archive/lineage-22.2-4.19.325`. So far it was built outside the ROM build with clang 12.0.7
    (r416183b) and put into `prebuilt/` this way.
 
 3. Build:

@@ -1,9 +1,12 @@
 # "Update recovery" in the Updater. Huawei splits recovery into recovery + recovery_ramdisk, but the
 # script the build generates (/vendor/bin/install-recovery.sh) knows a single recovery partition.
-# Run ours instead. vendor_flash_recovery.rc starts the service when persist.vendor.recovery_update
-# is true. Parsed after that file (installed as zz_*.rc).
+# Run ours instead. Older branches got the service and its trigger from vendor_flash_recovery.rc.
+# Android moved that file to bootable/deprecated-ota, and builds no longer install it.
 service vendor_flash_recovery /vendor/bin/dby_update_recovery.sh
     class main
     override
     disabled
     oneshot
+
+on property:persist.vendor.recovery_update=true
+    start vendor_flash_recovery

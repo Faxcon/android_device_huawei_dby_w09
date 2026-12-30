@@ -21,15 +21,16 @@ in [Experimental features](#experimental-features). The branch for a normal inst
 
 ## Status
 
-State of 27 December 2026. **It has only run as a DSU (`system`, `vendor` and `odm`), never as the installed system.** Use
-it only for development.
+State of 30 December 2026. **It is the installed system of one tablet**, with SELinux permissive, a debug kernel and
+test keys. LineageOS 24.0 was installed over LineageOS 22.2 on 27 December, the experimental features were then added
+from recovery, one image at a time.
 
 | | |
 |:---|:---|
 | Kernel 4.19.325 with the BPF code of 5.10 | starts LineageOS 22.2 and 24.0 |
-| ROM | starts as a DSU, the UI, Wi-Fi and USB work |
+| ROM | installed as the main system; the UI, Wi-Fi and USB work |
 | External display | works at 60 Hz, a low saved resolution can give a black screen |
-| Installation over LineageOS 22.2 | not tested |
+| Installation over LineageOS 22.2 | the `lineage-24.0` package works without formatting `/data`; a full OTA of this branch was not installed |
 | SELinux | the test kernel is permissive, enforcing was not tested |
 
 Before the first build, run `scripts/apply_patches.sh`. It keeps an external display at the refresh rate that the user
@@ -48,8 +49,8 @@ of the ROM removes the apps.
 
 | Path | Repository | Branch |
 |:---|:---|:---|
-| `device/huawei/dby_w09` | `Faxcon/android_device_huawei_dby_w09_private`, not public | `lineage-24.0-experimentation` |
-| `kernel/huawei/dby_w09` | `Faxcon/dby-w09-4.0` | `lineage-24.0-4.19.325-experimentation` |
+| `device/huawei/dby_w09` | [`Faxcon/android_device_huawei_dby_w09`](https://github.com/Faxcon/android_device_huawei_dby_w09) | `lineage-24.0-experimentation` |
+| `kernel/huawei/dby_w09` | [`Faxcon/dby-w09-4.0`](https://github.com/Faxcon/dby-w09-4.0) | `lineage-24.0-4.19.325-experimentation` |
 | `vendor/huawei/dby_w09` | [`Faxcon/proprietary_vendor_huawei_dby_w09`](https://gitlab.com/Faxcon/proprietary_vendor_huawei_dby_w09) on GitLab, or make it with `extract-from-ota.sh` | `lineage-24.0` |
 
 Put this in `.repo/local_manifests/dby_w09.xml`. The kernel has to be added by hand, see the table.
@@ -58,7 +59,7 @@ Put this in `.repo/local_manifests/dby_w09.xml`. The kernel has to be added by h
 <?xml version="1.0" encoding="UTF-8"?>
 <manifest>
   <remote name="dby-gitlab" fetch="https://gitlab.com/Faxcon" />
-  <project name="Faxcon/android_device_huawei_dby_w09_private" path="device/huawei/dby_w09"
+  <project name="Faxcon/android_device_huawei_dby_w09" path="device/huawei/dby_w09"
            remote="github" revision="lineage-24.0-experimentation" />
   <project name="proprietary_vendor_huawei_dby_w09" path="vendor/huawei/dby_w09"
            remote="dby-gitlab" revision="lineage-24.0" clone-depth="1">

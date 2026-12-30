@@ -7,7 +7,7 @@
 
 """Make prebuilt/dtbo.img, the stock dtbo image with more refresh rates for the 110_20d panel.
 
-The result is the same as the change of huawei-lcd.dtsi in the kernel, branch lineage-24.0-4.19.325-experimentation-12hz.
+The result is the same as the change of huawei-lcd.dtsi in the kernel, branch lineage-24.0-4.19.325-experimentation.
 It only works with that kernel: an older one sends the command of 60 Hz for a rate it does not know, then the
 picture moves or touch stops. releasetools.py checks this.
 

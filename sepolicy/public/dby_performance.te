@@ -1,0 +1,2 @@
+# Performance profile. Public so that the vendor policy can let vendor_init read it.
+system_restricted_prop(dby_perf_prop)

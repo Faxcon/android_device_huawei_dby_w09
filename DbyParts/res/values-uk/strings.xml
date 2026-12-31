@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 Faxcon
+
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="app_name">Стилус і клавіатура</string>
+    <string name="bt_prompt_pen">Увімкніть Bluetooth, щоб підключити M-Pencil</string>
+    <string name="bt_prompt_keyboard">Увімкніть Bluetooth, щоб підключити клавіатуру</string>
+    <string name="bt_prompt_connect">Підключити</string>
+    <string name="bt_prompt_close">Закрити</string>
+    <string name="cover_sleep_title">Вимикати екран чохлом</string>
+    <string name="cover_sleep_summary">Екран вимикається, коли чохол із клавіатурою закрито</string>
+    <string name="pen_channel">Заряд M-Pencil</string>
+    <string name="pen_battery">Заряд: %1$s</string>
+    <string name="pen_battery_charging">Заряд: %1$s (заряджається)</string>
+    <string name="pairing_accessory">Підключення аксесуара (%1$s)</string>
+    <string name="histen_title">Звук Histen</string>
+    <string name="histen_summary">Насиченіший звук вбудованих динаміків</string>
+    <string name="histen_headphones_title">Histen для навушників</string>
+    <string name="histen_headphones_summary">Навушники в роз’ємі USB-C</string>
+    <string name="histen_mode">Режим відтворення</string>
+    <string name="histen_mode_auto">Авто</string>
+    <string name="histen_mode_3d">Об’ємний звук 3D</string>
+    <string name="histen_mode_standard">Стандартний</string>
+    <string name="histen_field">Звукове поле</string>
+    <string name="histen_field_near">Близьке</string>
+    <string name="histen_field_front">Фронтальне</string>
+    <string name="histen_field_wide">Широке</string>
+    <string name="histen_field_grand">Велике</string>
+    <string name="resolution_title">Роздільна здатність екрана</string>
+    <string name="resolution_default">%1$s (за умовчанням)</string>
+    <string name="resolution_note">Нижча роздільна здатність може заощаджувати заряд у вимогливих іграх. Текст стане менш чітким.</string>
+    <string name="resolution_confirm">Залишити цю роздільну здатність?</string>
+    <string name="resolution_revert_in">Повернення через %1$d с</string>
+    <string name="resolution_keep">Залишити</string>
+    <string name="resolution_revert">Повернути</string>
+    <string name="resolution_internal">Цей екран</string>
+    <string name="resolution_size">Масштаб</string>
+    <string name="resolution_reset">Відновити стандартні налаштування екрана</string>
+    <string name="resolution_reset_summary">%1$s · Стандартний масштаб (100%%)</string>
+    <string name="perf_title">Профіль продуктивності</string>
+    <string name="perf_saving">Енергозбереження</string>
+    <string name="perf_saving_summary">Обмежує найвищу частоту процесора</string>
+    <string name="perf_balanced">Збалансований</string>
+    <string name="perf_balanced_summary">За умовчанням</string>
+    <string name="perf_performance">Продуктивність</string>
+    <string name="perf_performance_summary">Додатки реагують швидше. Витрачається більше заряду, планшет сильніше нагрівається.</string>
+    <string name="tablet_title">Функції планшета</string>
+    <string name="tablet_summary">Продуктивність, екран, звук, клавіатура</string>
+    <string name="tablet_performance">Продуктивність і акумулятор</string>
+    <string name="tablet_display">Екран</string>
+    <string name="tablet_sound">Звук</string>
+    <string name="tablet_keyboard">Клавіатура та чохол</string>
+    <string name="perf_max_rate">Найвища частота оновлення: %1$d Гц</string>
+    <string name="perf_saver">Вмикати й режим енергозбереження</string>
+    <string name="perf_saver_summary">Android вимикає його під час заряджання</string>
+</resources>

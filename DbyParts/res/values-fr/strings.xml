@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 Faxcon
+
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="app_name">Stylet et clavier</string>
+    <string name="bt_prompt_pen">Activez le Bluetooth pour connecter le M-Pencil</string>
+    <string name="bt_prompt_keyboard">Activez le Bluetooth pour connecter le clavier</string>
+    <string name="bt_prompt_connect">Connecter</string>
+    <string name="bt_prompt_close">Fermer</string>
+    <string name="cover_sleep_title">Éteindre l\'écran avec l\'étui</string>
+    <string name="cover_sleep_summary">L\'écran s\'éteint quand l\'étui clavier est fermé</string>
+    <string name="pen_channel">Batterie du M-Pencil</string>
+    <string name="pen_battery">Batterie : %1$s</string>
+    <string name="pen_battery_charging">Batterie : %1$s (en charge)</string>
+    <string name="pairing_accessory">Association de l\'accessoire (%1$s)</string>
+    <string name="histen_title">Son Histen</string>
+    <string name="histen_summary">Un son plus riche sur les haut-parleurs intégrés</string>
+    <string name="histen_headphones_title">Histen pour casque</string>
+    <string name="histen_headphones_summary">Casque sur le port USB-C</string>
+    <string name="histen_mode">Mode de lecture</string>
+    <string name="histen_mode_auto">Automatique</string>
+    <string name="histen_mode_3d">Son 3D</string>
+    <string name="histen_mode_standard">Standard</string>
+    <string name="histen_field">Champ sonore</string>
+    <string name="histen_field_near">Proche</string>
+    <string name="histen_field_front">Avant</string>
+    <string name="histen_field_wide">Large</string>
+    <string name="histen_field_grand">Grand</string>
+    <string name="resolution_title">Résolution d\'écran</string>
+    <string name="resolution_default">%1$s (par défaut)</string>
+    <string name="resolution_note">Une résolution plus basse peut économiser l\'énergie dans les jeux exigeants. Le texte est moins net.</string>
+    <string name="resolution_confirm">Conserver cette résolution ?</string>
+    <string name="resolution_revert_in">Rétablissement dans %1$d s</string>
+    <string name="resolution_keep">Conserver</string>
+    <string name="resolution_revert">Rétablir</string>
+    <string name="resolution_internal">Cet écran</string>
+    <string name="resolution_size">Taille de l\'affichage</string>
+    <string name="resolution_reset">Rétablir l\'affichage par défaut</string>
+    <string name="resolution_reset_summary">%1$s · Taille d\'affichage par défaut (100%%)</string>
+    <string name="perf_title">Profil de performances</string>
+    <string name="perf_saving">Économie d’énergie</string>
+    <string name="perf_saving_summary">Limite la vitesse maximale du processeur</string>
+    <string name="perf_balanced">Équilibré</string>
+    <string name="perf_balanced_summary">Par défaut</string>
+    <string name="perf_performance">Performances</string>
+    <string name="perf_performance_summary">Les applications réagissent plus vite. Consomme plus de batterie et la tablette chauffe davantage.</string>
+    <string name="tablet_title">Fonctionnalités de la tablette</string>
+    <string name="tablet_summary">Performances, écran, son, clavier</string>
+    <string name="tablet_performance">Performances et batterie</string>
+    <string name="tablet_display">Écran</string>
+    <string name="tablet_sound">Son</string>
+    <string name="tablet_keyboard">Clavier et étui</string>
+    <string name="perf_max_rate">Fréquence d’actualisation maximale : %1$d Hz</string>
+    <string name="perf_saver">Activer aussi l’économiseur de batterie</string>
+    <string name="perf_saver_summary">Android le désactive pendant la charge</string>
+</resources>

@@ -1,0 +1,5 @@
+# Performance profiles, see rootdir/etc/dby_performance.rc
+get_prop(vendor_init, dby_perf_prop)
+
+# /proc/sys/kernel/sched_boost has no label of its own; the perf HAL also uses it as proc
+allow vendor_init proc:file w_file_perms;

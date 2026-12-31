@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 Faxcon
+
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="app_name">قلم و صفحه‌کلید</string>
+    <string name="bt_prompt_pen">برای اتصال M-Pencil، بلوتوث را روشن کنید</string>
+    <string name="bt_prompt_keyboard">برای اتصال صفحه‌کلید، بلوتوث را روشن کنید</string>
+    <string name="bt_prompt_connect">اتصال</string>
+    <string name="bt_prompt_close">بستن</string>
+    <string name="cover_sleep_title">خاموش کردن صفحه با کاور</string>
+    <string name="cover_sleep_summary">با بسته شدن کاور صفحه‌کلید، صفحه خاموش می‌شود</string>
+    <string name="pen_channel">باتری M-Pencil</string>
+    <string name="pen_battery">باتری: %1$s</string>
+    <string name="pen_battery_charging">باتری: %1$s (در حال شارژ)</string>
+    <string name="pairing_accessory">در حال مرتبط‌سازی لوازم جانبی (%1$s)</string>
+    <string name="histen_title">صدای Histen</string>
+    <string name="histen_summary">صدای پرتر از بلندگوهای داخلی</string>
+    <string name="histen_headphones_title">Histen برای هدفون</string>
+    <string name="histen_headphones_summary">هدفون متصل به درگاه USB-C</string>
+    <string name="histen_mode">حالت پخش</string>
+    <string name="histen_mode_auto">خودکار</string>
+    <string name="histen_mode_3d">صدای سه‌بعدی</string>
+    <string name="histen_mode_standard">استاندارد</string>
+    <string name="histen_field">میدان صدا</string>
+    <string name="histen_field_near">نزدیک</string>
+    <string name="histen_field_front">جلو</string>
+    <string name="histen_field_wide">گسترده</string>
+    <string name="histen_field_grand">بزرگ</string>
+    <string name="resolution_title">وضوح صفحه</string>
+    <string name="resolution_default">%1$s (پیش‌فرض)</string>
+    <string name="resolution_note">وضوح کمتر می‌تواند در بازی‌های سنگین در مصرف انرژی صرفه‌جویی کند. نوشته‌ها کمتر واضح می‌شوند.</string>
+    <string name="resolution_confirm">این وضوح حفظ شود؟</string>
+    <string name="resolution_revert_in">بازگشت تا %1$d ثانیه دیگر</string>
+    <string name="resolution_keep">حفظ</string>
+    <string name="resolution_revert">بازگشت</string>
+    <string name="resolution_internal">این صفحه</string>
+    <string name="resolution_size">اندازه نمایش</string>
+    <string name="resolution_reset">بازگرداندن تنظیمات پیش‌فرض نمایشگر</string>
+    <string name="resolution_reset_summary">%1$s · اندازه نمایش پیش‌فرض (100%%)</string>
+    <string name="perf_title">نمایهٔ عملکرد</string>
+    <string name="perf_saving">صرفه‌جویی در مصرف</string>
+    <string name="perf_saving_summary">بیشترین سرعت پردازنده را محدود می‌کند</string>
+    <string name="perf_balanced">متعادل</string>
+    <string name="perf_balanced_summary">پیش‌فرض</string>
+    <string name="perf_performance">عملکرد بالا</string>
+    <string name="perf_performance_summary">برنامه‌ها سریع‌تر پاسخ می‌دهند. باتری بیشتری مصرف می‌شود و تبلت گرم‌تر می‌شود.</string>
+    <string name="tablet_title">ویژگی‌های تبلت</string>
+    <string name="tablet_summary">عملکرد، نمایشگر، صدا، صفحه‌کلید</string>
+    <string name="tablet_performance">عملکرد و باتری</string>
+    <string name="tablet_display">نمایشگر</string>
+    <string name="tablet_sound">صدا</string>
+    <string name="tablet_keyboard">صفحه‌کلید و کاور</string>
+    <string name="perf_max_rate">بیشترین نرخ بازخوانی: %1$d هرتز</string>
+    <string name="perf_saver">بهینه‌سازی باتری هم روشن شود</string>
+    <string name="perf_saver_summary">Android هنگام شارژ آن را خاموش می‌کند</string>
+</resources>

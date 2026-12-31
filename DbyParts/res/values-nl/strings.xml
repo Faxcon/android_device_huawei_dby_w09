@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 Faxcon
+
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="app_name">Pen en toetsenbord</string>
+    <string name="bt_prompt_pen">Zet bluetooth aan om de M-Pencil te verbinden</string>
+    <string name="bt_prompt_keyboard">Zet bluetooth aan om het toetsenbord te verbinden</string>
+    <string name="bt_prompt_connect">Verbinden</string>
+    <string name="bt_prompt_close">Sluiten</string>
+    <string name="cover_sleep_title">Scherm uitzetten met hoes</string>
+    <string name="cover_sleep_summary">Het scherm gaat uit als de toetsenbordhoes wordt gesloten</string>
+    <string name="pen_channel">M-Pencil-batterij</string>
+    <string name="pen_battery">Batterij: %1$s</string>
+    <string name="pen_battery_charging">Batterij: %1$s (wordt opgeladen)</string>
+    <string name="pairing_accessory">Accessoire koppelen (%1$s)</string>
+    <string name="histen_title">Histen-geluid</string>
+    <string name="histen_summary">Voller geluid uit de ingebouwde luidsprekers</string>
+    <string name="histen_headphones_title">Histen voor hoofdtelefoon</string>
+    <string name="histen_headphones_summary">Hoofdtelefoon op de USB-C-poort</string>
+    <string name="histen_mode">Afspeelmodus</string>
+    <string name="histen_mode_auto">Automatisch</string>
+    <string name="histen_mode_3d">3D-geluid</string>
+    <string name="histen_mode_standard">Standaard</string>
+    <string name="histen_field">Geluidsveld</string>
+    <string name="histen_field_near">Dichtbij</string>
+    <string name="histen_field_front">Voor</string>
+    <string name="histen_field_wide">Breed</string>
+    <string name="histen_field_grand">Groot</string>
+    <string name="resolution_title">Schermresolutie</string>
+    <string name="resolution_default">%1$s (standaard)</string>
+    <string name="resolution_note">Een lagere resolutie kan stroom besparen bij zware games. Tekst is minder scherp.</string>
+    <string name="resolution_confirm">Deze resolutie behouden?</string>
+    <string name="resolution_revert_in">Terug over %1$d s</string>
+    <string name="resolution_keep">Behouden</string>
+    <string name="resolution_revert">Terugzetten</string>
+    <string name="resolution_internal">Dit scherm</string>
+    <string name="resolution_size">Weergavegrootte</string>
+    <string name="resolution_reset">Standaardweergave herstellen</string>
+    <string name="resolution_reset_summary">%1$s · Standaard weergavegrootte (100%%)</string>
+    <string name="perf_title">Prestatieprofiel</string>
+    <string name="perf_saving">Energiebesparing</string>
+    <string name="perf_saving_summary">Beperkt de hoogste processorsnelheid</string>
+    <string name="perf_balanced">Gebalanceerd</string>
+    <string name="perf_balanced_summary">Standaard</string>
+    <string name="perf_performance">Prestaties</string>
+    <string name="perf_performance_summary">Apps reageren sneller. Verbruikt meer batterij en de tablet wordt warmer.</string>
+    <string name="tablet_title">Tabletfuncties</string>
+    <string name="tablet_summary">Prestaties, scherm, geluid, toetsenbord</string>
+    <string name="tablet_performance">Prestaties en batterij</string>
+    <string name="tablet_display">Scherm</string>
+    <string name="tablet_sound">Geluid</string>
+    <string name="tablet_keyboard">Toetsenbord en hoes</string>
+    <string name="perf_max_rate">Hoogste vernieuwingssnelheid: %1$d Hz</string>
+    <string name="perf_saver">Ook Batterijbesparing aanzetten</string>
+    <string name="perf_saver_summary">Android zet dit uit tijdens het opladen</string>
+</resources>

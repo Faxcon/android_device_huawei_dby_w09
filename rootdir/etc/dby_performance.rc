@@ -1,0 +1,33 @@
+#
+# Copyright (C) 2026 Faxcon
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Performance profiles, chosen in Settings > Tablet extras (DbyParts, PerformanceHelper.java).
+#
+# The limits are steps of the stock frequency table; the thermal protection stays as it is.
+# sched_boost counts its users per type. Type 2 is used here: "2" adds a user, "-2" removes one.
+# Never write 0, that also ends the boosts of the perf HAL. "-2" without a user does nothing, so
+# writing it first keeps the count right if a profile is applied twice.
+#
+# init.qcom.post_boot.sh writes 0 to sched_boost after the boot, so wait until it is done.
+
+on property:vendor.post_boot.parsed=1 && property:persist.sys.dby.perf_profile=saving
+    write /proc/sys/kernel/sched_boost -2
+    write /dev/stune/top-app/schedtune.boost 0
+    write /sys/devices/system/cpu/cpufreq/policy4/scaling_max_freq 1766400
+    write /sys/devices/system/cpu/cpufreq/policy7/scaling_max_freq 2073600
+
+on property:vendor.post_boot.parsed=1 && property:persist.sys.dby.perf_profile=balanced
+    write /proc/sys/kernel/sched_boost -2
+    write /dev/stune/top-app/schedtune.boost 0
+    write /sys/devices/system/cpu/cpufreq/policy4/scaling_max_freq 2419200
+    write /sys/devices/system/cpu/cpufreq/policy7/scaling_max_freq 2841600
+
+on property:vendor.post_boot.parsed=1 && property:persist.sys.dby.perf_profile=performance
+    write /sys/devices/system/cpu/cpufreq/policy4/scaling_max_freq 2419200
+    write /sys/devices/system/cpu/cpufreq/policy7/scaling_max_freq 2841600
+    write /dev/stune/top-app/schedtune.boost 50
+    write /proc/sys/kernel/sched_boost -2
+    write /proc/sys/kernel/sched_boost 2

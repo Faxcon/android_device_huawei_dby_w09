@@ -28,10 +28,11 @@ public final class PluginsProviderImpl implements PluginsProvider {
     public List<Plugin> getPlugins(Context context, PluginStorage storage,
             PluginManager.PluginProviderDependencies dependencies,
             Set<PluginType<?>> enabledTypes) {
+        Plugin refreshRate = new RefreshRateCapPlugin(context);
         if (!enabledTypes.contains(PluginType.MAX_BRIGHTNESS_CAP_OVERRIDE)) {
-            return List.of();
+            return List.of(refreshRate);
         }
-        return List.of(new BrightnessCapPlugin(context, dependencies));
+        return List.of(new BrightnessCapPlugin(context, dependencies), refreshRate);
     }
 
     private static final class BrightnessCapPlugin implements Plugin {

@@ -163,7 +163,10 @@ enough: the APEX modules are no longer flattened and need keys of their own, see
 
 ## Display settings
 
-Settings > Display > Screen resolution, from DbyAccPair, draws the built-in screen at 2560×1600, 1920×1200, 1280×800,
+Settings > Tablet extras, from `DbyParts`, holds the settings that this device adds: performance profile, screen
+resolution, maximum brightness, Histen and the cover.
+
+Screen resolution draws the built-in screen at 2560×1600, 1920×1200, 1280×800,
 1920×1080 or 1280×720. The panel keeps its only mode, the default is 2560×1600. A change that is not confirmed in 15
 seconds is undone. External displays use Android's own settings.
 
@@ -210,7 +213,7 @@ device/huawei/dby_w09/scripts/make_dtbo.py device/huawei/dby_w09/prebuilt/recove
 the build stops with another one. It also stops without `dtbo.img`.
 
 - **12 Hz is optional and off by default** because of flicker: at 12 Hz a slight flicker is visible on the tested tablet,
-  at 24 Hz it is not noticeable. The panel is not specified for 12 Hz, each frame stays for 83 ms. `DbyAccPair` sets the
+  at 24 Hz it is not noticeable. The panel is not specified for 12 Hz, each frame stays for 83 ms. `DbyParts` sets the
   minimum refresh rate to 24 Hz at the first start, if it was never set. Settings has no menu for it.
 
   Turn 12 Hz on:

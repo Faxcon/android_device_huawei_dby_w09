@@ -1,0 +1,2 @@
+# Performance profile, chosen in DbyParts
+set_prop(system_app, dby_perf_prop)

@@ -1,0 +1,2 @@
+# Performance profile
+persist.sys.dby.perf_profile u:object_r:dby_perf_prop:s0 exact enum saving balanced performance

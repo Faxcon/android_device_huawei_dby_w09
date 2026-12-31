@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 Faxcon
+
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="app_name">ペンとキーボード</string>
+    <string name="bt_prompt_pen">M-Pencil を接続するには Bluetooth を ON にしてください</string>
+    <string name="bt_prompt_keyboard">キーボードを接続するには Bluetooth を ON にしてください</string>
+    <string name="bt_prompt_connect">接続</string>
+    <string name="bt_prompt_close">閉じる</string>
+    <string name="cover_sleep_title">カバーで画面を消灯</string>
+    <string name="cover_sleep_summary">キーボードカバーを閉じると画面が消灯します</string>
+    <string name="pen_channel">M-Pencil のバッテリー</string>
+    <string name="pen_battery">バッテリー: %1$s</string>
+    <string name="pen_battery_charging">バッテリー: %1$s（充電中）</string>
+    <string name="pairing_accessory">アクセサリをペア設定しています（%1$s）</string>
+    <string name="histen_title">Histen サウンド</string>
+    <string name="histen_summary">内蔵スピーカーの音をより豊かにします</string>
+    <string name="histen_headphones_title">ヘッドホン用 Histen</string>
+    <string name="histen_headphones_summary">USB-C ポートのヘッドホン</string>
+    <string name="histen_mode">再生モード</string>
+    <string name="histen_mode_auto">自動</string>
+    <string name="histen_mode_3d">3D サウンド</string>
+    <string name="histen_mode_standard">標準</string>
+    <string name="histen_field">音場</string>
+    <string name="histen_field_near">近い</string>
+    <string name="histen_field_front">前方</string>
+    <string name="histen_field_wide">広い</string>
+    <string name="histen_field_grand">大ホール</string>
+    <string name="resolution_title">画面解像度</string>
+    <string name="resolution_default">%1$s（デフォルト）</string>
+    <string name="resolution_note">解像度を下げると、負荷の高いゲームで電力を節約できることがあります。文字の鮮明さは下がります。</string>
+    <string name="resolution_confirm">この解像度を維持しますか？</string>
+    <string name="resolution_revert_in">%1$d 秒後に元に戻ります</string>
+    <string name="resolution_keep">維持</string>
+    <string name="resolution_revert">元に戻す</string>
+    <string name="resolution_internal">この画面</string>
+    <string name="resolution_size">表示サイズ</string>
+    <string name="resolution_reset">画面をデフォルトに戻す</string>
+    <string name="resolution_reset_summary">%1$s · デフォルトの表示サイズ (100%%)</string>
+    <string name="perf_title">パフォーマンス プロファイル</string>
+    <string name="perf_saving">省電力</string>
+    <string name="perf_saving_summary">プロセッサの最高速度を制限します</string>
+    <string name="perf_balanced">バランス</string>
+    <string name="perf_balanced_summary">デフォルト</string>
+    <string name="perf_performance">パフォーマンス</string>
+    <string name="perf_performance_summary">アプリの反応が速くなります。電池の消費が増え、タブレットが熱くなりやすくなります。</string>
+    <string name="tablet_title">タブレットの機能</string>
+    <string name="tablet_summary">パフォーマンス、画面、音、キーボード</string>
+    <string name="tablet_performance">パフォーマンスと電池</string>
+    <string name="tablet_display">画面</string>
+    <string name="tablet_sound">音</string>
+    <string name="tablet_keyboard">キーボードとカバー</string>
+    <string name="perf_max_rate">最大リフレッシュ レート: %1$d Hz</string>
+    <string name="perf_saver">バッテリー セーバーもオンにする</string>
+    <string name="perf_saver_summary">充電中は Android がオフにします</string>
+</resources>

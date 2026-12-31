@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 Faxcon
+
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="app_name">Bút và bàn phím</string>
+    <string name="bt_prompt_pen">Bật Bluetooth để kết nối M-Pencil</string>
+    <string name="bt_prompt_keyboard">Bật Bluetooth để kết nối bàn phím</string>
+    <string name="bt_prompt_connect">Kết nối</string>
+    <string name="bt_prompt_close">Đóng</string>
+    <string name="cover_sleep_title">Tắt màn hình bằng nắp gập</string>
+    <string name="cover_sleep_summary">Màn hình tắt khi đóng nắp bàn phím</string>
+    <string name="pen_channel">Pin M-Pencil</string>
+    <string name="pen_battery">Pin: %1$s</string>
+    <string name="pen_battery_charging">Pin: %1$s (đang sạc)</string>
+    <string name="pairing_accessory">Đang ghép nối phụ kiện (%1$s)</string>
+    <string name="histen_title">Âm thanh Histen</string>
+    <string name="histen_summary">Âm thanh đầy đặn hơn từ loa tích hợp</string>
+    <string name="histen_headphones_title">Histen cho tai nghe</string>
+    <string name="histen_headphones_summary">Tai nghe cắm cổng USB-C</string>
+    <string name="histen_mode">Chế độ phát</string>
+    <string name="histen_mode_auto">Tự động</string>
+    <string name="histen_mode_3d">Âm thanh 3D</string>
+    <string name="histen_mode_standard">Tiêu chuẩn</string>
+    <string name="histen_field">Trường âm</string>
+    <string name="histen_field_near">Gần</string>
+    <string name="histen_field_front">Phía trước</string>
+    <string name="histen_field_wide">Rộng</string>
+    <string name="histen_field_grand">Lớn</string>
+    <string name="resolution_title">Độ phân giải màn hình</string>
+    <string name="resolution_default">%1$s (mặc định)</string>
+    <string name="resolution_note">Độ phân giải thấp hơn có thể tiết kiệm pin khi chơi game nặng. Văn bản kém sắc nét hơn.</string>
+    <string name="resolution_confirm">Giữ độ phân giải này?</string>
+    <string name="resolution_revert_in">Quay lại sau %1$d giây</string>
+    <string name="resolution_keep">Giữ</string>
+    <string name="resolution_revert">Quay lại</string>
+    <string name="resolution_internal">Màn hình này</string>
+    <string name="resolution_size">Kích thước các thành phần trên màn hình</string>
+    <string name="resolution_reset">Khôi phục màn hình mặc định</string>
+    <string name="resolution_reset_summary">%1$s · Kích thước hiển thị mặc định (100%%)</string>
+    <string name="perf_title">Cấu hình hiệu năng</string>
+    <string name="perf_saving">Tiết kiệm pin</string>
+    <string name="perf_saving_summary">Giới hạn tốc độ tối đa của bộ xử lý</string>
+    <string name="perf_balanced">Cân bằng</string>
+    <string name="perf_balanced_summary">Mặc định</string>
+    <string name="perf_performance">Hiệu năng</string>
+    <string name="perf_performance_summary">Ứng dụng phản hồi nhanh hơn. Tốn pin hơn và máy tính bảng nóng hơn.</string>
+    <string name="tablet_title">Tính năng máy tính bảng</string>
+    <string name="tablet_summary">Hiệu năng, màn hình, âm thanh, bàn phím</string>
+    <string name="tablet_performance">Hiệu năng và pin</string>
+    <string name="tablet_display">Màn hình</string>
+    <string name="tablet_sound">Âm thanh</string>
+    <string name="tablet_keyboard">Bàn phím và bao da</string>
+    <string name="perf_max_rate">Tần số làm mới cao nhất: %1$d Hz</string>
+    <string name="perf_saver">Bật cả Trình tiết kiệm pin</string>
+    <string name="perf_saver_summary">Android tắt chế độ này khi đang sạc</string>
+</resources>

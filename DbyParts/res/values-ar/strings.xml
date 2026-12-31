@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 Faxcon
+
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="app_name">القلم ولوحة المفاتيح</string>
+    <string name="bt_prompt_pen">شغِّل البلوتوث لتوصيل M-Pencil</string>
+    <string name="bt_prompt_keyboard">شغِّل البلوتوث لتوصيل لوحة المفاتيح</string>
+    <string name="bt_prompt_connect">توصيل</string>
+    <string name="bt_prompt_close">إغلاق</string>
+    <string name="cover_sleep_title">إيقاف الشاشة عند إغلاق الغطاء</string>
+    <string name="cover_sleep_summary">تنطفئ الشاشة عند إغلاق غطاء لوحة المفاتيح</string>
+    <string name="pen_channel">بطارية M-Pencil</string>
+    <string name="pen_battery">البطارية: %1$s</string>
+    <string name="pen_battery_charging">البطارية: %1$s (جارٍ الشحن)</string>
+    <string name="pairing_accessory">جارٍ إقران الملحق (%1$s)</string>
+    <string name="histen_title">صوت Histen</string>
+    <string name="histen_summary">صوت أغنى من مكبرات الصوت المدمجة</string>
+    <string name="histen_headphones_title">Histen لسماعات الرأس</string>
+    <string name="histen_headphones_summary">سماعات الرأس في منفذ USB-C</string>
+    <string name="histen_mode">وضع التشغيل</string>
+    <string name="histen_mode_auto">تلقائي</string>
+    <string name="histen_mode_3d">صوت ثلاثي الأبعاد</string>
+    <string name="histen_mode_standard">قياسي</string>
+    <string name="histen_field">المجال الصوتي</string>
+    <string name="histen_field_near">قريب</string>
+    <string name="histen_field_front">أمامي</string>
+    <string name="histen_field_wide">واسع</string>
+    <string name="histen_field_grand">كبير</string>
+    <string name="resolution_title">دقة الشاشة</string>
+    <string name="resolution_default">%1$s (تلقائي)</string>
+    <string name="resolution_note">يمكن للدقة الأقل توفير الطاقة في الألعاب الثقيلة. يصبح النص أقل وضوحًا.</string>
+    <string name="resolution_confirm">هل تريد الاحتفاظ بهذه الدقة؟</string>
+    <string name="resolution_revert_in">الرجوع خلال %1$d ث</string>
+    <string name="resolution_keep">احتفاظ</string>
+    <string name="resolution_revert">رجوع</string>
+    <string name="resolution_internal">هذه الشاشة</string>
+    <string name="resolution_size">حجم العرض</string>
+    <string name="resolution_reset">استعادة إعدادات الشاشة الافتراضية</string>
+    <string name="resolution_reset_summary">%1$s · حجم العرض التلقائي (100%%)</string>
+    <string name="perf_title">وضع الأداء</string>
+    <string name="perf_saving">توفير الطاقة</string>
+    <string name="perf_saving_summary">يحدّ من أقصى سرعة للمعالج</string>
+    <string name="perf_balanced">متوازن</string>
+    <string name="perf_balanced_summary">افتراضي</string>
+    <string name="perf_performance">أداء عالٍ</string>
+    <string name="perf_performance_summary">تستجيب التطبيقات بشكل أسرع. يستهلك المزيد من البطارية وترتفع حرارة الجهاز اللوحي.</string>
+    <string name="tablet_title">ميزات الجهاز اللوحي</string>
+    <string name="tablet_summary">الأداء والشاشة والصوت ولوحة المفاتيح</string>
+    <string name="tablet_performance">الأداء والبطارية</string>
+    <string name="tablet_display">الشاشة</string>
+    <string name="tablet_sound">الصوت</string>
+    <string name="tablet_keyboard">لوحة المفاتيح والغطاء</string>
+    <string name="perf_max_rate">أعلى معدّل تحديث: %1$d هرتز</string>
+    <string name="perf_saver">تفعيل توفير شحن البطارية أيضًا</string>
+    <string name="perf_saver_summary">يوقفه Android أثناء الشحن</string>
+</resources>

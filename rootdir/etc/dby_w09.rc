@@ -20,7 +20,7 @@ on property:init.svc.vendor.qcrild2=running
 on property:init.svc.bms_behavior=running
     stop bms_behavior
 
-# Wireless accessory (M-Pencil / Keyboard) uevent listener -> triggers DbyAccPair bond
+# Wireless accessory (M-Pencil / Keyboard) uevent listener -> triggers DbyParts bond
 service dby_acc_pair /system/bin/dby_acc_pair
     class late_start
     user system

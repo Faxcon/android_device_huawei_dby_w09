@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 Faxcon
+
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="app_name">Kalem ve klavye</string>
+    <string name="bt_prompt_pen">M-Pencil bağlantısı için Bluetooth\'u açın</string>
+    <string name="bt_prompt_keyboard">Klavye bağlantısı için Bluetooth\'u açın</string>
+    <string name="bt_prompt_connect">Bağlan</string>
+    <string name="bt_prompt_close">Kapat</string>
+    <string name="cover_sleep_title">Kapakla ekranı kapat</string>
+    <string name="cover_sleep_summary">Klavyeli kapak kapanınca ekran kapanır</string>
+    <string name="pen_channel">M-Pencil pili</string>
+    <string name="pen_battery">Pil: %1$s</string>
+    <string name="pen_battery_charging">Pil: %1$s (şarj oluyor)</string>
+    <string name="pairing_accessory">Aksesuar eşleniyor (%1$s)</string>
+    <string name="histen_title">Histen ses</string>
+    <string name="histen_summary">Dahili hoparlörlerden daha dolgun ses</string>
+    <string name="histen_headphones_title">Kulaklık için Histen</string>
+    <string name="histen_headphones_summary">USB-C bağlantı noktasındaki kulaklıklar</string>
+    <string name="histen_mode">Oynatma modu</string>
+    <string name="histen_mode_auto">Otomatik</string>
+    <string name="histen_mode_3d">3D ses</string>
+    <string name="histen_mode_standard">Standart</string>
+    <string name="histen_field">Ses alanı</string>
+    <string name="histen_field_near">Yakın</string>
+    <string name="histen_field_front">Ön</string>
+    <string name="histen_field_wide">Geniş</string>
+    <string name="histen_field_grand">Büyük</string>
+    <string name="resolution_title">Ekran çözünürlüğü</string>
+    <string name="resolution_default">%1$s (varsayılan)</string>
+    <string name="resolution_note">Düşük çözünürlük ağır oyunlarda güç tasarrufu sağlayabilir. Yazılar daha az net görünür.</string>
+    <string name="resolution_confirm">Bu çözünürlük kalsın mı?</string>
+    <string name="resolution_revert_in">%1$d sn içinde geri dönülecek</string>
+    <string name="resolution_keep">Kalsın</string>
+    <string name="resolution_revert">Geri dön</string>
+    <string name="resolution_internal">Bu ekran</string>
+    <string name="resolution_size">Görüntü boyutu</string>
+    <string name="resolution_reset">Stok ekran ayarlarına dön</string>
+    <string name="resolution_reset_summary">%1$s · Varsayılan görüntü boyutu (%%100)</string>
+    <string name="perf_title">Performans profili</string>
+    <string name="perf_saving">Güç tasarrufu</string>
+    <string name="perf_saving_summary">İşlemcinin en yüksek hızını sınırlar</string>
+    <string name="perf_balanced">Dengeli</string>
+    <string name="perf_balanced_summary">Varsayılan</string>
+    <string name="perf_performance">Performans</string>
+    <string name="perf_performance_summary">Uygulamalar daha hızlı tepki verir. Daha çok pil harcar, tablet daha çok ısınır.</string>
+    <string name="tablet_title">Tablete özel</string>
+    <string name="tablet_summary">Performans, ekran, ses, klavye</string>
+    <string name="tablet_performance">Performans ve pil</string>
+    <string name="tablet_display">Ekran</string>
+    <string name="tablet_sound">Ses</string>
+    <string name="tablet_keyboard">Klavye ve kapak</string>
+    <string name="perf_max_rate">En yüksek yenileme hızı: %1$d Hz</string>
+    <string name="perf_saver">Android pil tasarrufunu da aç</string>
+    <string name="perf_saver_summary">Android, şarj sırasında pil tasarrufunu kapatır</string>
+</resources>

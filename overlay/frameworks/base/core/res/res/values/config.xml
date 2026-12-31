@@ -77,7 +77,7 @@
     <!-- The display hardware (DSPP PCC) applies color matrices: enables Night Light -->
     <bool name="config_setColorTransformAccelerated">true</bool>
 
-    <!-- Double tap to wake: DbyAccPair passes the setting to the THP touch driver -->
+    <!-- Double tap to wake: DbyParts passes the setting to the THP touch driver -->
     <bool name="config_supportDoubleTapWake">true</bool>
 
     <!-- Wi-Fi only: without these com.android.phone waits for a modem and hangs on every boot -->

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 Faxcon
+
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="app_name">قلم اور کی بورڈ</string>
+    <string name="bt_prompt_pen">M-Pencil منسلک کرنے کے لیے بلوٹوتھ آن کریں</string>
+    <string name="bt_prompt_keyboard">کی بورڈ منسلک کرنے کے لیے بلوٹوتھ آن کریں</string>
+    <string name="bt_prompt_connect">منسلک کریں</string>
+    <string name="bt_prompt_close">بند کریں</string>
+    <string name="cover_sleep_title">کور سے اسکرین بند کریں</string>
+    <string name="cover_sleep_summary">کی بورڈ کور بند ہونے پر اسکرین بند ہو جاتی ہے</string>
+    <string name="pen_channel">M-Pencil کی بیٹری</string>
+    <string name="pen_battery">بیٹری: %1$s</string>
+    <string name="pen_battery_charging">بیٹری: %1$s (چارج ہو رہی ہے)</string>
+    <string name="pairing_accessory">لوازم کا جوڑا بنایا جا رہا ہے (%1$s)</string>
+    <string name="histen_title">Histen آواز</string>
+    <string name="histen_summary">بلٹ ان اسپیکرز سے زیادہ بھرپور آواز</string>
+    <string name="histen_headphones_title">ہیڈ فون کے لیے Histen</string>
+    <string name="histen_headphones_summary">USB-C پورٹ پر ہیڈ فون</string>
+    <string name="histen_mode">پلے بیک موڈ</string>
+    <string name="histen_mode_auto">خودکار</string>
+    <string name="histen_mode_3d">3D آواز</string>
+    <string name="histen_mode_standard">معیاری</string>
+    <string name="histen_field">صوتی میدان</string>
+    <string name="histen_field_near">قریب</string>
+    <string name="histen_field_front">سامنے</string>
+    <string name="histen_field_wide">وسیع</string>
+    <string name="histen_field_grand">بڑا</string>
+    <string name="resolution_title">اسکرین ریزولیوشن</string>
+    <string name="resolution_default">%1$s (ڈیفالٹ)</string>
+    <string name="resolution_note">کم ریزولیوشن بھاری گیمز میں توانائی بچا سکتی ہے۔ متن کم واضح ہوتا ہے۔</string>
+    <string name="resolution_confirm">یہ ریزولیوشن برقرار رکھیں؟</string>
+    <string name="resolution_revert_in">%1$d سیکنڈ میں واپسی</string>
+    <string name="resolution_keep">برقرار رکھیں</string>
+    <string name="resolution_revert">واپس جائیں</string>
+    <string name="resolution_internal">یہ اسکرین</string>
+    <string name="resolution_size">ڈسپلے کا سائز</string>
+    <string name="resolution_reset">ڈسپلے کی ڈیفالٹ ترتیبات بحال کریں</string>
+    <string name="resolution_reset_summary">%1$s · ڈسپلے کا ڈیفالٹ سائز (100%%)</string>
+    <string name="perf_title">کارکردگی کا پروفائل</string>
+    <string name="perf_saving">بجلی کی بچت</string>
+    <string name="perf_saving_summary">پروسیسر کی زیادہ سے زیادہ رفتار محدود کرتا ہے</string>
+    <string name="perf_balanced">متوازن</string>
+    <string name="perf_balanced_summary">ڈیفالٹ</string>
+    <string name="perf_performance">کارکردگی</string>
+    <string name="perf_performance_summary">ایپس تیزی سے جواب دیتی ہیں۔ بیٹری زیادہ خرچ ہوتی ہے اور ٹیبلٹ زیادہ گرم ہوتا ہے۔</string>
+    <string name="tablet_title">ٹیبلٹ کی خصوصیات</string>
+    <string name="tablet_summary">کارکردگی، ڈسپلے، آواز، کی بورڈ</string>
+    <string name="tablet_performance">کارکردگی اور بیٹری</string>
+    <string name="tablet_display">ڈسپلے</string>
+    <string name="tablet_sound">آواز</string>
+    <string name="tablet_keyboard">کی بورڈ اور کور</string>
+    <string name="perf_max_rate">زیادہ سے زیادہ ریفریش ریٹ: %1$d Hz</string>
+    <string name="perf_saver">بیٹری سیور بھی آن کریں</string>
+    <string name="perf_saver_summary">Android چارجنگ کے دوران اسے بند کر دیتا ہے</string>
+</resources>

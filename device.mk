@@ -47,16 +47,17 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/rootdir/etc/dby_w09.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/dby_w09.rc \
     $(LOCAL_PATH)/rootdir/etc/dby_camera_provider.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/dby_camera_provider.rc \
     $(LOCAL_PATH)/rootdir/etc/dby_charging.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/dby_charging.rc \
+    $(LOCAL_PATH)/rootdir/etc/dby_performance.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/dby_performance.rc \
     $(LOCAL_PATH)/rootdir/etc/dby_recovery_update.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/zz_dby_recovery_update.rc \
     $(LOCAL_PATH)/rootdir/etc/dby_disabled_services.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/zz_dby_disabled_services.rc \
     $(LOCAL_PATH)/rootdir/etc/displayconfig/display_port_129.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/display_port_129.xml \
     $(LOCAL_PATH)/rootdir/usr/keylayout/input_mt_wrapper.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/input_mt_wrapper.kl \
-    $(LOCAL_PATH)/DbyAccPair/privapp-permissions-dby-accpair.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/privapp-permissions-dby-accpair.xml
+    $(LOCAL_PATH)/DbyParts/privapp-permissions-dby-parts.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/privapp-permissions-dby-parts.xml
 
 PRODUCT_PACKAGES += \
     vendor.lineage.health-service.dby \
     dby_acc_pair \
-    DbyAccPair \
+    DbyParts \
     DbyBrightnessPlugin \
     DbyBrightnessSettings \
     DbyWifiOverlay \

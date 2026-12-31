@@ -1,2 +1,0 @@
-# Loaded by name from system_server (config_deviceKeyHandlerClasses)
--keep class com.dby.accpair.PencilKeyHandler { public *; }

@@ -13,29 +13,7 @@
             android:exported="true"
             android:label="@string/brightness_cap_title"
             android:permission="android.permission.WRITE_SECURE_SETTINGS"
-            android:theme="@android:style/Theme.DeviceDefault.Settings">
-            <intent-filter>
-                <action android:name="com.android.settings.action.IA_SETTINGS" />
-            </intent-filter>
-            <meta-data
-                android:name="com.android.settings.category"
-                android:value="com.android.settings.category.ia.display" />
-            <meta-data
-                android:name="com.android.settings.keyhint"
-                android:value="dby_brightness_cap" />
-            <meta-data
-                android:name="com.android.settings.title"
-                android:resource="@string/brightness_cap_title" />
-            <meta-data
-                android:name="com.android.settings.summary"
-                android:resource="@string/brightness_cap_summary" />
-            <meta-data
-                android:name="com.android.settings.switch_uri"
-                android:value="content://com.dby.brightness.settings" />
-            <meta-data
-                android:name="com.android.settings.summary_uri"
-                android:value="content://com.dby.brightness.settings" />
-        </activity>
+            android:theme="@android:style/Theme.DeviceDefault.Settings" />
         <provider
             android:name=".BrightnessCapActivity$CapSwitchProvider"
             android:authorities="com.dby.brightness.settings"

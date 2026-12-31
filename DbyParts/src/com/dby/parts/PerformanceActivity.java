@@ -90,6 +90,7 @@ public class PerformanceActivity extends Activity {
             group.setTitle(R.string.perf_saving);
             screen.addPreference(group);
             mRate = new SeekBarPreference(activity);
+            mRate.setLayoutResource(R.layout.preference_seekbar);
             mRate.setPersistent(false);
             mRate.setMax(PerformanceHelper.MAX_RATES.length - 1);
             mRate.setOnPreferenceChangeListener((preference, value) -> {

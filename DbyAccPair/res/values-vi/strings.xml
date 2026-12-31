@@ -29,4 +29,17 @@
     <string name="histen_field_front">Phía trước</string>
     <string name="histen_field_wide">Rộng</string>
     <string name="histen_field_grand">Lớn</string>
+    <string name="resolution_title">Độ phân giải màn hình</string>
+    <string name="resolution_default">%1$s (mặc định)</string>
+    <string name="resolution_note">Độ phân giải thấp hơn có thể tiết kiệm pin khi chơi game nặng. Văn bản kém sắc nét hơn.</string>
+    <string name="resolution_confirm">Giữ độ phân giải này?</string>
+    <string name="resolution_revert_in">Quay lại sau %1$d giây</string>
+    <string name="resolution_keep">Giữ</string>
+    <string name="resolution_revert">Quay lại</string>
+    <string name="resolution_internal">Màn hình này</string>
+    <string name="resolution_external">Khi có màn hình ngoài</string>
+    <string name="resolution_same">Giống màn hình này</string>
+    <string name="resolution_fit">Khớp với màn hình ngoài</string>
+    <string name="resolution_fit_summary">Dùng tỷ lệ khung hình của màn hình đó, ví dụ 16:9 hoặc 21:9. Màn hình này khi đó có dải đen. Ứng dụng đang mở có thể khởi động lại.</string>
+    <string name="resolution_size">Kích thước các thành phần trên màn hình</string>
 </resources>

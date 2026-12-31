@@ -29,4 +29,17 @@
     <string name="histen_field_front">前方</string>
     <string name="histen_field_wide">宽广</string>
     <string name="histen_field_grand">宏大</string>
+    <string name="resolution_title">屏幕分辨率</string>
+    <string name="resolution_default">%1$s（默认）</string>
+    <string name="resolution_note">较低的分辨率可在大型游戏中省电，但文字清晰度会降低。</string>
+    <string name="resolution_confirm">保留此分辨率？</string>
+    <string name="resolution_revert_in">%1$d 秒后恢复</string>
+    <string name="resolution_keep">保留</string>
+    <string name="resolution_revert">恢复</string>
+    <string name="resolution_internal">此屏幕</string>
+    <string name="resolution_external">连接外接显示屏时</string>
+    <string name="resolution_same">与此屏幕相同</string>
+    <string name="resolution_fit">适应外接显示屏</string>
+    <string name="resolution_fit_summary">使用其宽高比，例如 16:9 或 21:9。此屏幕会出现黑边。打开的应用可能会重新启动。</string>
+    <string name="resolution_size">显示大小</string>
 </resources>

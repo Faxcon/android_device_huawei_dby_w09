@@ -29,4 +29,17 @@
     <string name="histen_field_front">Ön</string>
     <string name="histen_field_wide">Geniş</string>
     <string name="histen_field_grand">Büyük</string>
+    <string name="resolution_title">Ekran çözünürlüğü</string>
+    <string name="resolution_default">%1$s (varsayılan)</string>
+    <string name="resolution_note">Düşük çözünürlük ağır oyunlarda güç tasarrufu sağlayabilir. Yazılar daha az net görünür.</string>
+    <string name="resolution_confirm">Bu çözünürlük kalsın mı?</string>
+    <string name="resolution_revert_in">%1$d sn içinde geri dönülecek</string>
+    <string name="resolution_keep">Kalsın</string>
+    <string name="resolution_revert">Geri dön</string>
+    <string name="resolution_internal">Bu ekran</string>
+    <string name="resolution_external">Dış ekran bağlıyken</string>
+    <string name="resolution_same">Bu ekranla aynı</string>
+    <string name="resolution_fit">Dış ekrana uydur</string>
+    <string name="resolution_fit_summary">Dış ekranın en-boy oranını kullanır, örneğin 16:9 veya 21:9. Bu ekranda siyah bantlar oluşur. Açık uygulamalar yeniden başlayabilir.</string>
+    <string name="resolution_size">Görüntü boyutu</string>
 </resources>

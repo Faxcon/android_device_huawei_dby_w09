@@ -29,4 +29,17 @@
     <string name="histen_field_front">Фронтальное</string>
     <string name="histen_field_wide">Широкое</string>
     <string name="histen_field_grand">Большое</string>
+    <string name="resolution_title">Разрешение экрана</string>
+    <string name="resolution_default">%1$s (по умолчанию)</string>
+    <string name="resolution_note">Более низкое разрешение может экономить заряд в требовательных играх. Текст станет менее чётким.</string>
+    <string name="resolution_confirm">Сохранить это разрешение?</string>
+    <string name="resolution_revert_in">Возврат через %1$d с</string>
+    <string name="resolution_keep">Сохранить</string>
+    <string name="resolution_revert">Вернуть</string>
+    <string name="resolution_internal">Этот экран</string>
+    <string name="resolution_external">С внешним экраном</string>
+    <string name="resolution_same">Как на этом экране</string>
+    <string name="resolution_fit">Подстраивать под внешний экран</string>
+    <string name="resolution_fit_summary">Используется его соотношение сторон, например 16:9 или 21:9. На этом экране появятся чёрные полосы. Открытые приложения могут перезапуститься.</string>
+    <string name="resolution_size">Масштаб изображения на экране</string>
 </resources>

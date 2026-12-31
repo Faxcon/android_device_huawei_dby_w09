@@ -29,4 +29,17 @@
     <string name="histen_field_front">جلو</string>
     <string name="histen_field_wide">گسترده</string>
     <string name="histen_field_grand">بزرگ</string>
+    <string name="resolution_title">وضوح صفحه</string>
+    <string name="resolution_default">%1$s (پیش‌فرض)</string>
+    <string name="resolution_note">وضوح کمتر می‌تواند در بازی‌های سنگین در مصرف انرژی صرفه‌جویی کند. نوشته‌ها کمتر واضح می‌شوند.</string>
+    <string name="resolution_confirm">این وضوح حفظ شود؟</string>
+    <string name="resolution_revert_in">بازگشت تا %1$d ثانیه دیگر</string>
+    <string name="resolution_keep">حفظ</string>
+    <string name="resolution_revert">بازگشت</string>
+    <string name="resolution_internal">این صفحه</string>
+    <string name="resolution_external">هنگام اتصال نمایشگر خارجی</string>
+    <string name="resolution_same">مانند این صفحه</string>
+    <string name="resolution_fit">تطبیق با نمایشگر خارجی</string>
+    <string name="resolution_fit_summary">از نسبت ابعاد آن استفاده می‌کند، مانند 16:9 یا 21:9. در این حالت این صفحه نوارهای سیاه دارد. ممکن است برنامه‌های باز دوباره راه‌اندازی شوند.</string>
+    <string name="resolution_size">اندازه نمایش</string>
 </resources>

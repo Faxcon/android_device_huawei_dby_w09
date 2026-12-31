@@ -29,4 +29,17 @@
     <string name="histen_field_front">سامنے</string>
     <string name="histen_field_wide">وسیع</string>
     <string name="histen_field_grand">بڑا</string>
+    <string name="resolution_title">اسکرین ریزولیوشن</string>
+    <string name="resolution_default">%1$s (ڈیفالٹ)</string>
+    <string name="resolution_note">کم ریزولیوشن بھاری گیمز میں توانائی بچا سکتی ہے۔ متن کم واضح ہوتا ہے۔</string>
+    <string name="resolution_confirm">یہ ریزولیوشن برقرار رکھیں؟</string>
+    <string name="resolution_revert_in">%1$d سیکنڈ میں واپسی</string>
+    <string name="resolution_keep">برقرار رکھیں</string>
+    <string name="resolution_revert">واپس جائیں</string>
+    <string name="resolution_internal">یہ اسکرین</string>
+    <string name="resolution_external">بیرونی ڈسپلے منسلک ہونے پر</string>
+    <string name="resolution_same">اس اسکرین جیسا</string>
+    <string name="resolution_fit">بیرونی ڈسپلے کے مطابق کریں</string>
+    <string name="resolution_fit_summary">اس کا تناسب استعمال کرتا ہے، مثلاً 16:9 یا 21:9۔ تب اس اسکرین پر سیاہ پٹیاں نظر آتی ہیں۔ کھلی ایپس دوبارہ شروع ہو سکتی ہیں۔</string>
+    <string name="resolution_size">ڈسپلے کا سائز</string>
 </resources>

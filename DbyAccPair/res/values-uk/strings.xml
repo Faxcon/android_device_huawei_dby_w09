@@ -29,4 +29,17 @@
     <string name="histen_field_front">Фронтальне</string>
     <string name="histen_field_wide">Широке</string>
     <string name="histen_field_grand">Велике</string>
+    <string name="resolution_title">Роздільна здатність екрана</string>
+    <string name="resolution_default">%1$s (за умовчанням)</string>
+    <string name="resolution_note">Нижча роздільна здатність може заощаджувати заряд у вимогливих іграх. Текст стане менш чітким.</string>
+    <string name="resolution_confirm">Залишити цю роздільну здатність?</string>
+    <string name="resolution_revert_in">Повернення через %1$d с</string>
+    <string name="resolution_keep">Залишити</string>
+    <string name="resolution_revert">Повернути</string>
+    <string name="resolution_internal">Цей екран</string>
+    <string name="resolution_external">Із зовнішнім екраном</string>
+    <string name="resolution_same">Як на цьому екрані</string>
+    <string name="resolution_fit">Підлаштовувати під зовнішній екран</string>
+    <string name="resolution_fit_summary">Використовується його співвідношення сторін, наприклад 16:9 або 21:9. На цьому екрані з\'являться чорні смуги. Відкриті додатки можуть перезапуститися.</string>
+    <string name="resolution_size">Масштаб</string>
 </resources>

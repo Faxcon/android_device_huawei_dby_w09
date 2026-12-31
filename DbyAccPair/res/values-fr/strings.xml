@@ -29,4 +29,17 @@
     <string name="histen_field_front">Avant</string>
     <string name="histen_field_wide">Large</string>
     <string name="histen_field_grand">Grand</string>
+    <string name="resolution_title">Résolution d\'écran</string>
+    <string name="resolution_default">%1$s (par défaut)</string>
+    <string name="resolution_note">Une résolution plus basse peut économiser l\'énergie dans les jeux exigeants. Le texte est moins net.</string>
+    <string name="resolution_confirm">Conserver cette résolution ?</string>
+    <string name="resolution_revert_in">Rétablissement dans %1$d s</string>
+    <string name="resolution_keep">Conserver</string>
+    <string name="resolution_revert">Rétablir</string>
+    <string name="resolution_internal">Cet écran</string>
+    <string name="resolution_external">Avec un écran externe</string>
+    <string name="resolution_same">Identique à cet écran</string>
+    <string name="resolution_fit">Adapter à l\'écran externe</string>
+    <string name="resolution_fit_summary">Utilise son format, par exemple 16:9 ou 21:9. Cet écran affiche alors des bandes noires. Les applications ouvertes peuvent redémarrer.</string>
+    <string name="resolution_size">Taille de l\'affichage</string>
 </resources>

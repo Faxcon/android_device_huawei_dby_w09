@@ -201,6 +201,64 @@ not tested; lower rendering resolutions may still improve performance or reduce 
 
 These features are specific to the experimental branch. They are not part of the normal LineageOS 24.0 device branch.
 
+### Performance profiles
+
+Settings > Tablet extras > Performance profile. The profiles are our own, they do not use Huawei's services and need no
+change to the common Android source. The choice survives a restart.
+
+| Profile | Middle cores (CPU4-6) | Fastest core (CPU7) | Other changes |
+|:---|---:|---:|:---|
+| Power saving | up to 1766 MHz | up to 2074 MHz | the two options below |
+| Balanced (default) | up to 2419 MHz | up to 2842 MHz | none |
+| Performance | up to 2419 MHz | up to 2842 MHz | the scheduler prefers the fast cores for the app in front (`sched_boost`, `schedtune.boost`) |
+
+The limits are steps of the stock frequency table. Nothing is overclocked and the thermal protection is unchanged.
+
+Options of the power saving profile:
+
+- **Highest refresh rate:** 60, 72, 90, 96 or 120 Hz, the default is 120 Hz. Android's Battery Saver normally limits the
+  screen to 60 Hz. With this profile the selected rate is used instead, also while Battery Saver is on.
+- **Also turn on Battery Saver:** off by default. Android itself turns Battery Saver off while charging.
+
+`rootdir/etc/dby_performance.rc` sets the processor values, `DbyParts` holds the settings, and `RefreshRateCapPlugin`
+in `brightness_plugin` sets the refresh rate limit.
+
+Tested on one tablet by adding the files to an installed build: the processor limits, the refresh rate limits and a
+restart. A full OTA with this feature was not built yet. The Quick Settings tile was not tested.
+
+#### Measured performance and power
+
+Geekbench 7.1.0 CPU, 31 December 2026, running from the battery at 50% brightness. The tablet cooled down for 2 minutes
+before each run. Power is that of the whole tablet, including the screen.
+
+| | Performance | Balanced | Power saving | Power saving + Battery Saver* |
+|:---|---:|---:|---:|---:|
+| Single-core score | 1087 | 1068 | 811 | 808 |
+| Multi-core score | 3382 | 3408 | 2886 | 2854 |
+| Duration of the test | 380 s | 382 s | 454 s | 458 s |
+| Average power during the test | 2.77 W | 2.68 W | 2.13 W | 2.02 W |
+| Highest power | 7.6 W | 7.7 W | 5.3 W | 5.1 W |
+| Energy for one test | 292 mWh | 284 mWh | 268 mWh | 257 mWh |
+| Idle power before the test | 0.95 W | 0.91 W | 0.93 W | 0.92 W |
+| CPU temperature, average / highest | 47 / 83 °C | 47 / 83 °C | 40 / 59 °C | 40 / 58 °C |
+| Battery temperature, start / highest | 23.5 / 27.6 °C | 24.6 / 28.5 °C | 25.4 / 27.5 °C | 25.5 / 27.6 °C |
+
+\* This run was limited to 60 Hz, the others to 120 Hz. The test script did not set the refresh rate option of the
+profile, so a part of the difference to "Power saving" may come from the screen.
+
+- Power saving used about 21% less power than Balanced, for a 24% lower single-core and a 15% lower multi-core score.
+  The same work takes longer, so the energy for one test was only about 6% lower.
+- Performance and Balanced have the same highest frequencies. Their results are too close to tell apart.
+- Each condition was measured once. Do not rely on differences of a few percent. Long loads were not tested.
+
+Performance makes a difference when scrolling. Janky frames in Aurora Store at 120 Hz, 13 rounds with the profiles
+taking turns, measured while charging:
+
+| | Performance | Balanced | Power saving |
+|:---|---:|---:|---:|
+| Janky frames | 0.5% | 9.1% | 10.2% |
+| Frame time, median / 99th percentile | 9.2 / 15.8 ms | 14.6 / 34.0 ms | 14.0 / 37.5 ms |
+
 ### Refresh rates
 
 Huawei only uses 60 and 120 Hz. This branch adds 12, 24, 30, 48, 72, 90 and 96 Hz with a changed `dtbo`:

@@ -24,10 +24,11 @@
 
 namespace {
 
-// Longer than Histen needs and shorter than the shortest mixer period (18 ms).
-constexpr suseconds_t REPLY_TIMEOUT_US = 10000;
-// After an error, play without the effect for this long before the next try. The first try always
-// fails, because the service needs about 50 ms to load the library.
+// Histen needs about 3 ms, sometimes more than 11 ms. The shortest mixer period is 18 ms.
+constexpr suseconds_t REPLY_TIMEOUT_US = 15000;
+// Connect again if a reply is this late. To load the library the service needs about 50 ms.
+constexpr uint32_t MAX_LATE_FRAMES = HISTEN_SAMPLE_RATE / 5;
+// After an error, play without the effect for this long before the next try.
 constexpr uint32_t RETRY_FRAMES = HISTEN_SAMPLE_RATE / 5;
 // Same as in HistenHelper.java. The volume is the one of the music, in 1/100 dB.
 constexpr int32_t PARAM_VOLUME = 0;
@@ -57,6 +58,9 @@ struct HistenContext {
     int32_t output;
     int fd;
     uint32_t retryFrames;
+    // The service still has to answer an older message. lateFrames were played without it since then.
+    bool late;
+    uint32_t lateFrames;
     bool failed;
     std::atomic<float> volume;
     std::atomic<int32_t> mode;
@@ -79,6 +83,7 @@ int32_t outputOf(uint32_t device) {
 void disconnect(HistenContext* ctx) {
     if (ctx->fd >= 0) close(ctx->fd);
     ctx->fd = -1;
+    ctx->late = false;
 }
 
 void fail(HistenContext* ctx, const char* what) {
@@ -100,6 +105,29 @@ bool connect(HistenContext* ctx) {
     return true;
 }
 
+// Returns true if the service is ready for the next message. Never waits: as long as the service is
+// busy, it gets no new samples and the audio goes on without the effect.
+bool dropLateReply(HistenContext* ctx, uint32_t frames) {
+    char byte;
+    // SOCK_SEQPACKET: this removes the whole message
+    const ssize_t size = recv(ctx->fd, &byte, sizeof(byte), MSG_DONTWAIT);
+    if (size > 0) {
+        ctx->late = false;
+        return true;
+    }
+    if (size == 0) {
+        errno = ECONNRESET;
+    } else if (errno == EAGAIN || errno == EINTR) {
+        ctx->lateFrames += frames;
+        if (ctx->lateFrames < MAX_LATE_FRAMES) return false;
+        errno = ETIMEDOUT;
+    }
+    // A late reply is in the log already, but this is worse
+    ctx->failed = false;
+    fail(ctx, "late reply");
+    return false;
+}
+
 // Returns false if the samples must be played as they are.
 bool processChunk(HistenContext* ctx, const float* in, float* out, uint32_t frames) {
     const ssize_t size = frames * HISTEN_FRAME_SIZE;
@@ -109,6 +137,7 @@ bool processChunk(HistenContext* ctx, const float* in, float* out, uint32_t fram
         return false;
     }
     if (ctx->fd < 0 && !connect(ctx)) return false;
+    if (ctx->late && !dropLateReply(ctx, frames)) return false;
     HistenParams params = {ctx->volume, ctx->output, ctx->mode, ctx->field};
     iovec iov[] = {{&params, sizeof(params)},
                    {const_cast<float*>(in), static_cast<size_t>(size)}};
@@ -117,7 +146,17 @@ bool processChunk(HistenContext* ctx, const float* in, float* out, uint32_t fram
         fail(ctx, "send");
         return false;
     }
-    if (recv(ctx->fd, out, size, 0) != size) {
+    const ssize_t received = recv(ctx->fd, out, size, 0);
+    if (received < 0 && (errno == EAGAIN || errno == EINTR)) {
+        // Keep the connection, so that only these samples are played without the effect
+        ALOGW_IF(!ctx->failed, "Late reply");
+        ctx->failed = true;
+        ctx->late = true;
+        ctx->lateFrames = frames;
+        return false;
+    }
+    if (received != size) {
+        if (received >= 0) errno = ECONNRESET;
         fail(ctx, "receive");
         return false;
     }
@@ -249,11 +288,14 @@ int32_t effectCommand(effect_handle_t self, uint32_t cmd, uint32_t cmdSize, void
             if (!intReply) return -EINVAL;
             *static_cast<int32_t*>(replyData) = setParameter(ctx, cmdSize, cmdData);
             break;
-        case EFFECT_CMD_SET_DEVICE:
+        case EFFECT_CMD_SET_DEVICE: {
             if (cmdData == nullptr || cmdSize != sizeof(uint32_t)) return -EINVAL;
-            ctx->output = outputOf(*static_cast<const uint32_t*>(cmdData));
+            const int32_t output = outputOf(*static_cast<const uint32_t*>(cmdData));
+            if (output == ctx->output) break;
+            ctx->output = output;
             disconnect(ctx);
             break;
+        }
         case EFFECT_CMD_SET_VOLUME:
         case EFFECT_CMD_SET_AUDIO_MODE:
             break;
